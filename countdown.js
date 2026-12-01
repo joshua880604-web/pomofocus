@@ -105,3 +105,49 @@ sound.addEventListener("change", () => {
 document.addEventListener("visibilitychange", tick);
 setInterval(tick, 250);
 render();
+
+const fullscreenButton = panel.querySelector("[data-fullscreen]");
+if (fullscreenButton) {
+  // Keep the timer visible on browsers that do not support element fullscreen.
+  const background = [
+    ...document.querySelectorAll("body > header, body > footer"),
+    ...[...panel.parentElement.children].filter((element) => element !== panel),
+  ];
+  let expanded = false;
+
+  function updateFullscreenButton() {
+    fullscreenButton.textContent = document.fullscreenElement === panel ? "Exit fullscreen" :
+      expanded ? "Exit large view" : "Fullscreen";
+  }
+
+  function setExpanded(value) {
+    expanded = value;
+    panel.classList.toggle("clock-expanded", value);
+    document.body.classList.toggle("countdown-expanded", value);
+    for (const element of background) element.inert = value;
+    updateFullscreenButton();
+    fullscreenButton.focus({ preventScroll: true });
+  }
+
+  fullscreenButton.hidden = false;
+  fullscreenButton.addEventListener("click", async () => {
+    if (document.fullscreenElement === panel) {
+      await document.exitFullscreen();
+    } else if (expanded) {
+      setExpanded(false);
+    } else if (document.fullscreenEnabled && panel.requestFullscreen) {
+      try {
+        await panel.requestFullscreen();
+      } catch {
+        setExpanded(true);
+      }
+    } else {
+      setExpanded(true);
+    }
+  });
+
+  document.addEventListener("fullscreenchange", updateFullscreenButton);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && expanded) setExpanded(false);
+  });
+}

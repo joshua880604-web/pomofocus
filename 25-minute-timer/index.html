@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f6f0">
-  <meta name="description" content="Start a free 25-minute countdown with an optional alarm. Pause, resume, or reset in your browser.">
+  <meta name="description" content="Start a free 25-minute countdown in one click. Pause, resume, or reset, turn on the alarm, and switch to a fullscreen display.">
   <title>25-Minute Timer With Alarm | pomofocus.top</title>
   <link rel="canonical" href="https://pomofocus.top/25-minute-timer/">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
@@ -18,21 +18,25 @@
       <nav class="site-links" aria-label="Site navigation"><a href="/">Focus timer</a><a href="/25-minute-timer/">25-minute timer</a><a href="/guides/">Guides</a></nav>
     </div>
   </header>
-  <main class="editorial">
+  <main class="editorial quick-timer-page">
     <h1>25-minute timer</h1>
-    <p class="lede">Start a 25-minute countdown for a task, a study block, or a quick deadline.</p>
+    <p class="lede">Start a single 25-minute countdown with an optional alarm.</p>
     <section class="standalone-clock" data-countdown="25" data-break="0" aria-label="25-minute timer">
-  <div class="timer-dial"><div class="dial-progress" aria-hidden="true"></div><span class="time-display" role="timer" aria-live="off">25:00</span></div>
-  <div class="timer-controls">
-    <button class="start-button" type="button" data-toggle>Start timer</button>
-    <button class="timer-icon" type="button" data-reset>Reset</button>
-  </div>
-  <label><input data-sound type="checkbox" checked> Play an alarm</label>
-  <p class="timer-feedback" role="status"></p>
-</section>    <div class="topic-content">
+      <div class="timer-dial"><div class="dial-progress" aria-hidden="true"></div><span class="time-display" role="timer" aria-live="off">25:00</span></div>
+      <div class="timer-controls">
+        <button class="start-button" type="button" data-toggle>Start timer</button>
+        <button class="timer-icon" type="button" data-reset>Reset</button>
+      </div>
+      <div class="timer-options">
+        <label><input data-sound type="checkbox" checked> Play an alarm</label>
+        <button class="timer-icon" type="button" data-fullscreen hidden>Fullscreen</button>
+      </div>
+      <p class="timer-feedback" role="status"></p>
+    </section>
+    <div class="topic-content">
       <section aria-labelledby="start-countdown">
         <h2 id="start-countdown">How to set a timer for 25 minutes</h2>
-        <p>Select <strong>Start timer</strong> to begin a single countdown. Select <strong>Pause</strong> to hold the remaining time, <strong>Resume</strong> to continue, or <strong>Reset</strong> to return to 25:00. Leave <strong>Play an alarm</strong> checked if you want an audible alert at the end.</p>
+        <p>Select <strong>Start timer</strong> to begin a single countdown. Select <strong>Pause</strong> to hold the remaining time, <strong>Resume</strong> to continue, or <strong>Reset</strong> to return to 25:00. Leave <strong>Play an alarm</strong> checked if you want an audible alert at the end. Choose <strong>Fullscreen</strong> to enlarge the countdown. Exiting that view keeps the timer running.</p>
       </section>
       <section aria-labelledby="countdown-examples">
         <h2 id="countdown-examples">What can you do in 25 minutes?</h2>
