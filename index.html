@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f0">
+  <meta name="description" content="A free online Pomodoro timer with a task list, adjustable focus and break lengths, and a private focus history.">
+  <title>pomofocus.top | Free Online Pomodoro Timer</title>
+  <link rel="canonical" href="https://pomofocus.top/">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-mark" viewBox="0 0 24 24"><path d="M12 7v5l3 2M12 2v2m0 16v2M2 12h2m16 0h2"/><circle cx="12" cy="12" r="8"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 19h16M7 15v-4m5 4V5m5 10V8"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6.5M4 5v6h6"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path d="m6 5 10 7-10 7V5Zm12 0v14"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="icon-task" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="15" rx="2"/><path d="M9 5V3m6 2V3m-6 8h6m-6 4h4"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m14 6 4 4M5 19l1-5L17 3l4 4-11 11-5 1z"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l4 4V6l-4 4H4Zm12-1a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="icon-muted" viewBox="0 0 24 24"><path d="M4 10v4h4l4 4V6l-4 4H4Zm12 0 4 4m0-4-4 4"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="pomofocus.top home">
+        <span class="brand-icon"><svg aria-hidden="true"><use href="#icon-mark"/></svg></span>
+        <span>pomofocus.top<small>POMODORO TIMER</small></span>
+      </a>
+      <nav class="header-actions" aria-label="Workspace tools">
+        <button class="subtle-button" type="button" id="open-records"><svg aria-hidden="true"><use href="#icon-chart"/></svg>Focus history</button>
+        <button class="subtle-button settings-button" type="button" id="open-settings"><svg aria-hidden="true"><use href="#icon-settings"/></svg>Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell workspace">
+    <div class="workspace-heading">
+      <p class="date-line"><span></span><time id="today-date"></time></p>
+      <div class="workspace-title-row">
+        <h1>Online Pomodoro Timer<span>.</span></h1>
+        <nav class="site-links" aria-label="Timers and guides"><a href="/25-minute-timer/">25-minute timer</a><a href="/guides/">Guides</a></nav>
+      </div>
+    </div>
+    <div class="workspace-grid">
+      <section class="timer-panel" id="timer-panel" aria-label="Pomodoro timer">
+        <div class="timer-top">
+          <div class="mode-list" role="group" aria-label="Timer mode">
+            <button type="button" class="mode-button" data-mode="focus" aria-pressed="true">Focus</button>
+            <button type="button" class="mode-button" data-mode="shortBreak" aria-pressed="false">Short break</button>
+            <button type="button" class="mode-button" data-mode="longBreak" aria-pressed="false">Long break</button>
+          </div>
+          <button type="button" class="timer-icon sound-button" id="toggle-sound" aria-label="Timer sound" aria-pressed="true"><svg aria-hidden="true"><use href="#icon-sound"/></svg></button>
+        </div>
+
+        <div class="timer-body">
+          <div class="timer-dial">
+            <div class="dial-progress" id="dial-progress"></div>
+            <div class="dial-content">
+              <span class="round-label" id="round-label"></span>
+              <span class="time-display" id="time-display" role="timer" aria-live="off">25:00</span>
+              <span class="timer-caption" id="timer-caption"></span>
+            </div>
+          </div>
+          <div class="timer-controls">
+            <button type="button" class="timer-icon control-icon" id="reset-timer" aria-label="Reset timer" title="Reset timer"><svg aria-hidden="true"><use href="#icon-reset"/></svg></button>
+            <button type="button" class="start-button" id="toggle-timer"><svg aria-hidden="true"><use href="#icon-play"/></svg><span>Start focus</span></button>
+            <button type="button" class="timer-icon control-icon" id="skip-timer" aria-label="Skip to next phase" title="Skip to next phase"><svg aria-hidden="true"><use href="#icon-next"/></svg></button>
+          </div>
+        </div>
+
+        <div class="timer-footer">
+          <div id="round-dots" class="round-dots" aria-hidden="true"></div>
+          <span id="cycle-label"></span>
+        </div>
+      </section>
+
+      <div class="side-panels">
+        <section class="paper-card tasks-card" aria-labelledby="tasks-heading">
+          <div class="card-heading">
+            <h2 id="tasks-heading">Tasks</h2>
+            <span class="task-count" id="task-count">0 of 0 done</span>
+          </div>
+          <form class="add-form" id="add-task-form">
+            <label class="visually-hidden" for="new-task">New task</label>
+            <input id="new-task" maxlength="100" placeholder="Add a task…" autocomplete="off" required>
+            <button type="submit" aria-label="Add task" title="Add task"><svg aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          </form>
+          <div class="empty-tasks" id="empty-tasks">
+            <span class="empty-icon"><svg aria-hidden="true"><use href="#icon-task"/></svg></span>
+            <p>No tasks yet</p>
+            <span>Add a task and select it to track your focus.</span>
+          </div>
+          <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+        </section>
+
+        <section class="paper-card activity-card" aria-labelledby="activity-heading">
+          <div class="card-heading">
+            <h2 id="activity-heading">Focus today</h2>
+            <button type="button" class="arrow-button" id="activity-records" aria-label="View focus history" title="View focus history"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          </div>
+          <div class="stats">
+            <div><strong id="today-minutes">0</strong><span id="minutes-label">minutes</span></div>
+            <div><strong id="today-sessions">0</strong><span id="sessions-label">sessions</span></div>
+          </div>
+          <div class="week-chart" id="week-chart" role="img" aria-label="Focus minutes over the last seven days"></div>
+        </section>
+      </div>
+    </div>
+    <footer class="workspace-footer">
+      <span><kbd>Space</kbd> Start or pause <span class="footer-divider"></span><kbd>R</kbd> Reset timer</span>
+      <span id="storage-status">Your tasks and focus history are stored in this browser.</span>
+    </footer>
+    <div class="editorial topic-content">
+      <section aria-labelledby="how-to-focus">
+        <h2 id="how-to-focus">How to use the Pomodoro timer</h2>
+        <p>pomofocus.top runs timed focus sessions and breaks. The default rhythm is 25 minutes of focus, a 5-minute short break, and a 15-minute long break after four completed sessions.</p>
+        <ol>
+          <li><strong>Pick one task.</strong> Add it to the task list and select it, or start an open focus session. Edit a task to set its estimated number of sessions.</li>
+          <li><strong>Start focus.</strong> Keep working on the selected task until the timer ends. Completed focus sessions appear in Focus history and count toward the selected task.</li>
+          <li><strong>Take the break.</strong> Start the suggested break when you are ready. Use Settings to change durations or let the next phase start automatically.</li>
+        </ol>
+        <p>For a walkthrough of your first cycle, read the <a href="/guides/pomodoro-technique/">Pomodoro Technique guide</a>.</p>
+      </section>
+      <section aria-labelledby="focus-examples">
+        <h2 id="focus-examples">Two ways to plan your focus sessions</h2>
+        <div class="topic-grid">
+          <div class="paper-card">
+            <h3>Get a draft ready for review</h3>
+            <p>Estimate two sessions. Use the first to write the rough draft and the second to check details and make edits. Check the actual session count before estimating the next draft.</p>
+          </div>
+          <div class="paper-card">
+            <h3>Review for a quiz</h3>
+            <p>Use one block to recall key ideas from memory and the next to correct mistakes. The <a href="/guides/pomodoro-for-studying/">study guide</a> shows how to turn this into a three-block plan.</p>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="focus-comparison">
+        <h2 id="focus-comparison">Compare online focus timers</h2>
+        <table class="comparison">
+          <thead><tr><th scope="col">Tool</th><th scope="col">When to use it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">pomofocus.top</th><td>Use task estimates, configurable breaks, and focus history stored in your browser.</td></tr>
+            <tr><th scope="row"><a href="https://pomofocus.io/">Pomofocus</a></th><td>Explore recurring task templates or more alarm and background sound options.</td></tr>
+            <tr><th scope="row"><a href="/25-minute-timer/">25-minute timer</a></th><td>Run one countdown with an optional alarm for a single task.</td></tr>
+          </tbody>
+        </table>
+        <p class="comparison-note">Pomofocus features checked against its public site on December 1, 2026.</p>
+      </section>
+      <section class="topic-faq" aria-labelledby="focus-faq">
+        <h2 id="focus-faq">Frequently asked questions</h2>
+        <details><summary>Do I need an account?</summary><p>You can start right away. The workspace stores tasks, settings, and focus history in your current browser.</p></details>
+        <details><summary>Can I change the focus and break lengths?</summary><p>Yes. Open Settings and adjust the durations or the number of sessions before a long break. To try a longer block, use the <a href="/guides/50-10-pomodoro/">50/10 timer and guide</a>.</p></details>
+        <details><summary>Can I close the page and keep my progress?</summary><p>A running timer uses its saved end time and restores progress when you reopen the workspace in the same browser. Keep the page open and your device awake if you need to hear the alarm.</p></details>
+      </section>
+      <nav class="related-links site-links" aria-label="Read more">
+        <a href="/guides/">All focus guides</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </main>
+
+  <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-title">
+    <form id="settings-form">
+      <div class="dialog-header">
+        <h2 id="settings-title">Timer settings</h2>
+        <button type="button" class="close-button" data-close aria-label="Close settings"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </div>
+      <div class="duration-fields">
+        <label>Focus (min)<input type="number" name="focus" min="1" max="180" required></label>
+        <label>Short break (min)<input type="number" name="shortBreak" min="1" max="180" required></label>
+        <label>Long break (min)<input type="number" name="longBreak" min="1" max="180" required></label>
+      </div>
+      <label class="setting-row">Focus sessions before a long break<input type="number" name="interval" min="1" max="12" required></label>
+      <label class="setting-row">Auto-start breaks<input type="checkbox" name="autoBreak"></label>
+      <label class="setting-row">Auto-start focus sessions<input type="checkbox" name="autoFocus"></label>
+      <label class="setting-row">Play a sound when the timer ends<input type="checkbox" name="sound"></label>
+      <p class="dialog-hint">New durations apply at the next phase. Reset the timer to apply them immediately.</p>
+      <div class="dialog-actions"><button type="button" class="outline-button" data-close>Cancel</button><button type="submit" class="primary-button">Save settings</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="records-dialog" class="dialog" aria-labelledby="records-title">
+    <div class="dialog-header">
+      <h2 id="records-title">Focus history</h2>
+      <button type="button" class="close-button" data-close aria-label="Close history"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </div>
+    <p class="record-summary" id="record-summary"></p>
+    <ul id="record-list" class="record-list"></ul>
+  </dialog>
+
+  <dialog id="task-dialog" class="dialog" aria-labelledby="task-title">
+    <form id="edit-task-form">
+      <div class="dialog-header">
+        <h2 id="task-title">Edit task</h2>
+        <button type="button" class="close-button" data-close aria-label="Close task editor"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </div>
+      <label class="stacked-field">Task name<input type="text" name="taskTitle" maxlength="100" required></label>
+      <label class="setting-row">Estimated focus sessions<input type="number" name="estimate" min="1" max="99" required></label>
+      <div class="dialog-actions">
+        <button type="button" class="danger-button" id="delete-task">Delete task</button>
+        <button type="submit" class="primary-button">Save task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div role="status" class="toast" id="toast" hidden></div>
+</body>
+</html>

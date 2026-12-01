@@ -1,0 +1,23 @@
+import { cpSync, mkdirSync, rmSync } from "node:fs";
+
+const source = new URL("../", import.meta.url);
+const output = new URL("dist/", source);
+const publicPaths = [
+  "index.html",
+  "style.css",
+  "app.js",
+  "countdown.js",
+  "assets",
+  "25-minute-timer",
+  "guides",
+  "privacy",
+  "robots.txt",
+  "sitemap.xml",
+];
+
+rmSync(output, { recursive: true, force: true });
+mkdirSync(output);
+for (const path of publicPaths) {
+  cpSync(new URL(path, source), new URL(path, output), { recursive: true });
+}
+console.log("Built static site in dist/");
