@@ -12,6 +12,7 @@ const publicPaths = [
   "guides",
   "privacy",
   "robots.txt",
+  "ads.txt",
   "llms.txt",
   "sitemap.xml",
 ];
