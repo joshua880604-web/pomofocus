@@ -31,12 +31,16 @@
     <symbol id="icon-muted" viewBox="0 0 24 24"><path d="M4 10v4h4l4 4V6l-4 4H4Zm12 0 4 4m0-4-4 4"/></symbol>
   </svg>
 
-  <header class="site-header">
+  <header class="site-header workspace-header">
     <div class="shell header-inner">
       <a class="brand" href="./" aria-label="pomofocus.top home">
         <span class="brand-icon"><svg aria-hidden="true"><use href="#icon-mark"/></svg></span>
         <span>pomofocus.top<small>POMODORO TIMER</small></span>
       </a>
+      <nav class="site-links workspace-links" aria-label="Timers and guides">
+        <a href="/25-minute-timer/">25-minute timer</a>
+        <a href="/guides/">Guides</a>
+      </nav>
       <nav class="header-actions" aria-label="Workspace tools">
         <button class="subtle-button" type="button" id="open-records"><svg aria-hidden="true"><use href="#icon-chart"/></svg>Focus history</button>
         <button class="subtle-button settings-button" type="button" id="open-settings"><svg aria-hidden="true"><use href="#icon-settings"/></svg>Settings</button>
@@ -45,13 +49,7 @@
   </header>
 
   <main class="shell workspace">
-    <div class="workspace-heading">
-      <p class="date-line"><span></span><time id="today-date"></time></p>
-      <div class="workspace-title-row">
-        <h1>Online Pomodoro Timer<span>.</span></h1>
-        <nav class="site-links" aria-label="Timers and guides"><a href="/25-minute-timer/">25-minute timer</a><a href="/guides/">Guides</a></nav>
-      </div>
-    </div>
+    <h1 class="workspace-heading">Online Pomodoro Timer.</h1>
     <div class="workspace-grid">
       <section class="timer-panel forest-clock" id="timer-panel" aria-label="Pomodoro timer">
         <div class="timer-top">
@@ -107,7 +105,10 @@
 
         <section class="paper-card activity-card" aria-labelledby="activity-heading">
           <div class="card-heading">
-            <h2 id="activity-heading">Focus today</h2>
+            <div>
+              <h2 id="activity-heading">Focus today</h2>
+              <p class="date-line"><time id="today-date"></time></p>
+            </div>
             <button type="button" class="arrow-button" id="activity-records" aria-label="View focus history" title="View focus history"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
           </div>
           <div class="stats">
