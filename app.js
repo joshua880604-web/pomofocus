@@ -98,9 +98,14 @@ function renderTimer() {
   soundButton.innerHTML = icon(state.preferences.sound ? "sound" : "muted");
 
   byId("round-label").textContent = mode === "focus" ? "Focus session " + round : modes[mode];
-  byId("timer-caption").textContent = mode === "focus"
-    ? selectedTask?.title ?? "Open focus"
-    : quantity(duration / 60_000, "minute");
+  const caption = byId("timer-caption");
+  caption.textContent = selectedTask?.title ?? (mode === "focus" ? "Open focus" : quantity(duration / 60_000, "minute"));
+  caption.title = selectedTask?.title ?? "";
+  const taskProgress = byId("timer-task-progress");
+  taskProgress.hidden = !selectedTask;
+  taskProgress.textContent = selectedTask
+    ? selectedTask.completed + " of " + quantity(selectedTask.estimate, "planned session") + " complete"
+    : "";
   byId("cycle-label").textContent = Math.min(state.cycle, state.preferences.interval) + " of " + state.preferences.interval + " sessions this cycle";
   const dots = document.createDocumentFragment();
   for (let index = 0; index < state.preferences.interval; index += 1) {

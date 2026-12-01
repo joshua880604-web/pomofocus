@@ -416,3 +416,10 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
 .countdown-alarm-settings summary { cursor: pointer; padding: 4px; }
 .countdown-alarm-settings .timer-options { margin-top: 7px; }
 .forest-clock :is(summary, select):focus-visible { outline: 2px solid var(--dial-color); outline-offset: 3px; }
+
+.timer-task-progress {
+  color: var(--dial-color);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
