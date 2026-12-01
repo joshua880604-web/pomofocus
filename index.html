@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f6f0">
+  <meta name="theme-color" content="#f0f3ec">
   <meta name="description" content="A free online Pomodoro timer with a task list, adjustable focus and break lengths, and a private focus history.">
   <title>pomofocus.top | Free Online Pomodoro Timer</title>
   <link rel="canonical" href="https://pomofocus.top/">
@@ -52,7 +52,7 @@
       </div>
     </div>
     <div class="workspace-grid">
-      <section class="timer-panel" id="timer-panel" aria-label="Pomodoro timer">
+      <section class="timer-panel forest-clock" id="timer-panel" aria-label="Pomodoro timer">
         <div class="timer-top">
           <div class="mode-list" role="group" aria-label="Timer mode">
             <button type="button" class="mode-button" data-mode="focus" aria-pressed="true">Focus</button>
@@ -64,7 +64,7 @@
 
         <div class="timer-body">
           <div class="timer-dial">
-            <div class="dial-progress" id="dial-progress"></div>
+            <div class="dial-progress" id="dial-progress" aria-hidden="true"></div>
             <div class="dial-content">
               <span class="round-label" id="round-label"></span>
               <span class="time-display" id="time-display" role="timer" aria-live="off">25:00</span>

@@ -1,12 +1,14 @@
 :root {
   color-scheme: light;
-  --paper: #f7f6f0;
-  --surface: #fffefa;
-  --ink: #22332b;
-  --muted: #656d63;
-  --border: #e6e6dc;
-  --pine: #2c4438;
+  --paper: #f0f3ec;
+  --surface: #f9fbf7;
+  --ink: #112c25;
+  --muted: #586c60;
+  --border: #dce5d9;
+  --pine: #26483b;
   --orange: #f7af88;
+  --forest-action: #d9f28b;
+  --clock-font: ui-monospace, "SF Mono", Consolas, monospace;
   --font: "Inter", system-ui, sans-serif;
   font-family: var(--font);
   background: var(--paper);
@@ -313,4 +315,68 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
   .workspace .timer-panel { min-height: 0; gap: 14px; padding-block: 15px; }
   .workspace .timer-body { gap: 12px; }
   .workspace .timer-dial { width: min(170px, 100%); }
+}
+
+/* The forest timer is shared by the workspace and the single countdown. */
+.forest-clock {
+  --dial-color: var(--forest-action);
+  --clock-size: clamp(58px, 9vw, 116px);
+  color: #f9fbf7;
+  background-color: #112c25;
+  background-image: linear-gradient(180deg, #0d251dc7 0%, #0d251d94 47%, #0a211974 73%, #0a211dd9 100%), url("assets/forest.webp");
+  background-position: center 69%;
+  background-size: cover;
+}
+.timer-panel.forest-clock[data-mode="shortBreak"] { --dial-color: #bfe5c5; }
+.timer-panel.forest-clock[data-mode="longBreak"] { --dial-color: #b9e1e7; }
+.forest-clock .timer-dial {
+  width: min(100%, 440px);
+  min-width: 0;
+  aspect-ratio: auto;
+  padding: 10px 8px 22px;
+}
+.forest-clock .dial-content { width: 100%; }
+.forest-clock .dial-progress {
+  inset: auto 0 0;
+  height: 4px;
+  border-radius: 4px;
+  mask: none;
+  background: linear-gradient(90deg, var(--dial-color) var(--remaining, 100%), #f0f3ec47 0);
+}
+.forest-clock .time-display {
+  padding: 0 .08em 0 0;
+  font-family: var(--clock-font);
+  font-size: var(--clock-size);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -.075em;
+  text-shadow: 0 2px 12px #0b211c85;
+}
+.forest-clock .time-display.long-time { font-size: calc(var(--clock-size) * .79); }
+.forest-clock .start-button { border-radius: 7px; color: #1a2a13; }
+.forest-clock .round-label { margin-bottom: 4px; letter-spacing: .035em; }
+.forest-clock .timer-caption { margin-top: 5px; }
+.forest-clock .timer-icon, .forest-clock .mode-list { background: #112c25b0; }
+.forest-clock .timer-icon:hover, .forest-clock .mode-button:not([aria-pressed="true"]):hover { background: #37534ae0; }
+.forest-clock :is(button, input):focus-visible { outline-color: var(--dial-color); }
+.workspace-heading h1 > span { color: inherit; }
+.standalone-clock.forest-clock { align-content: center; padding-block: 34px 23px; gap: 16px; }
+.standalone-clock.forest-clock:is(:fullscreen, .clock-expanded) {
+  --clock-size: clamp(62px, min(20vw, 28dvh), 235px);
+  padding-block: 18px;
+  background-position: center 68%;
+}
+.standalone-clock.forest-clock:is(:fullscreen, .clock-expanded) .timer-dial { width: min(82vw, 900px); }
+.standalone-clock.forest-clock:is(:fullscreen, .clock-expanded) .time-display { font-size: var(--clock-size); }
+
+@media (max-width: 700px) {
+  .forest-clock { --clock-size: clamp(52px, 15vw, 87px); }
+  .workspace .timer-panel.forest-clock .timer-dial { width: min(91%, 370px); }
+  .quick-timer-page .forest-clock:not(:is(:fullscreen, .clock-expanded)) .timer-dial { width: min(91%, 370px); }
+}
+@media (max-width: 700px) and (max-height: 650px) {
+  .workspace .timer-panel.forest-clock .timer-dial { padding-block: 5px 13px; }
+}
+@media (max-width: 520px) {
+  .standalone-clock.forest-clock { min-height: 253px; padding-block: 20px 14px; gap: 12px; }
 }
