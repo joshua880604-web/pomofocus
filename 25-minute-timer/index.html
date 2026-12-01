@@ -31,6 +31,7 @@
       <div class="timer-options">
         <label><input data-sound type="checkbox" checked> Play an alarm</label>
         <button class="timer-icon" type="button" data-fullscreen hidden>Fullscreen</button>
+        <button class="timer-icon" type="button" data-share-timer hidden>Share timer</button>
         <label hidden>Theme
           <select data-countdown-theme>
             <option value="forest">Forest</option>
@@ -45,6 +46,9 @@
           <button class="timer-icon" type="button" data-preview-alarm>Preview sound</button>
         </div>
       </details>
+      <label class="share-link" hidden>Timer link
+        <input type="url" data-share-link readonly>
+      </label>
       <p class="timer-feedback" role="status"></p>
     </section>
     <div class="topic-content">

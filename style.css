@@ -423,3 +423,15 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
   font-weight: 650;
   line-height: 1.4;
 }
+
+.forest-clock .share-link { width: min(100%, 390px); flex-wrap: wrap; justify-content: center; }
+.share-link input {
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 7px 8px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  color: inherit;
+  background: transparent;
+}
