@@ -20,8 +20,8 @@
   </header>
   <main class="editorial quick-timer-page">
     <h1>25-minute timer</h1>
-    <p class="lede">Start a single 25-minute countdown with an optional alarm.</p>
-    <section class="standalone-clock" data-countdown="25" data-break="0" aria-label="25-minute timer">
+    <p class="lede">Start a single 25-minute countdown with an optional alarm and fullscreen display.</p>
+    <section class="standalone-clock" id="countdown" data-countdown="25" data-break="0" aria-label="25-minute timer">
       <div class="timer-dial"><div class="dial-progress" aria-hidden="true"></div><span class="time-display" role="timer" aria-live="off">25:00</span></div>
       <div class="timer-controls">
         <button class="start-button" type="button" data-toggle>Start timer</button>
@@ -44,10 +44,12 @@
           <div class="paper-card">
             <h3>Send a better first draft</h3>
             <p>Spend five minutes outlining an email, fifteen writing it, and five checking the ask and deadline. Use the alarm as a cue to review what is ready to send.</p>
+            <a href="#countdown">Set a 25-minute timer for your draft</a>
           </div>
           <div class="paper-card">
             <h3>Review one topic</h3>
             <p>Pick a small set of practice questions. Work for 20 minutes, then use the last five to mark errors and note what to review next.</p>
+            <a href="#countdown">Set a 25-minute timer for review</a>
           </div>
         </div>
       </section>
@@ -56,7 +58,7 @@
         <table class="comparison">
           <thead><tr><th scope="col">Tool</th><th scope="col">When to use it</th></tr></thead>
           <tbody>
-            <tr><th scope="row">pomofocus.top</th><td>Start a fixed 25-minute countdown with a pause button and an optional alarm.</td></tr>
+            <tr><th scope="row">pomofocus.top</th><td>Start a fixed 25-minute countdown with pause, reset, an optional alarm, and a fullscreen display.</td></tr>
             <tr><th scope="row"><a href="https://vclock.com/set-timer-for-25-minutes/">vClock</a></th><td>Change the duration in hours, minutes, and seconds, or count down to a date and time.</td></tr>
             <tr><th scope="row"><a href="https://www.online-stopwatch.com/timer/25minute/">Online Stopwatch</a></th><td>Use its 25-minute countdown and fullscreen option for a classroom or meeting display.</td></tr>
             <tr><th scope="row"><a href="/">Pomodoro timer</a></th><td>Run repeated work and break sessions with tasks and focus history.</td></tr>

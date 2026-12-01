@@ -39,3 +39,13 @@ To build locally:
 ```sh
 node scripts/build.mjs
 ```
+
+## Content clusters
+
+Give each tool page one primary task and put the working control first. Follow it with an explanation, instructions, a worked example, a comparison grounded in verified features, and questions that affect how someone uses the tool. Link examples back to the relevant control and link to guides where a reader needs more detail.
+
+| Page | Search intent | Related guide or tool |
+| --- | --- | --- |
+| `/` | Run a full Pomodoro cycle with tasks, breaks, and history | Pomodoro Technique guide and 50/10 timer |
+| `/25-minute-timer/` | Start a single 25-minute countdown with an alarm | Full Pomodoro workspace for repeated cycles and study guide for a plan |
+| `/guides/50-10-pomodoro/` | Try a 50-minute focus block with a 10-minute break | Full Pomodoro workspace for repeated rounds and study guide for a plan |
