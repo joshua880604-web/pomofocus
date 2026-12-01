@@ -1,0 +1,19 @@
+# pomofocus.top
+
+> Free browser-based Pomodoro tools and English guides for planning focus sessions, taking breaks, and tracking tasks.
+
+## Timers
+
+- [Online Pomodoro Timer](https://pomofocus.top/): A full workspace for repeated focus and break sessions, with a task list, adjustable durations, and focus history saved in the browser. Defaults to 25 minutes of focus, a 5-minute short break, and a 15-minute long break after four sessions.
+- [25-Minute Timer With Alarm](https://pomofocus.top/25-minute-timer/): A single 25-minute countdown with pause, resume, reset, an optional alarm, and a fullscreen display.
+- [50/10 Pomodoro](https://pomofocus.top/guides/50-10-pomodoro/): An interactive 50-minute focus timer followed by a 10-minute break, with a comparison to 25/5 and a worked schedule.
+
+## Guides
+
+- [What Is the Pomodoro Technique?](https://pomofocus.top/guides/pomodoro-technique/): A walkthrough of the method with an example of splitting a project update into three focus sessions.
+- [Pomodoro Technique for Studying](https://pomofocus.top/guides/pomodoro-for-studying/): A three-block study plan covering practice, active recall, and review.
+
+## Optional
+
+- [Guide Directory](https://pomofocus.top/guides/): Browse the English guides by topic.
+- [Privacy](https://pomofocus.top/privacy/): Explains how timer settings, tasks, and focus history are stored.
