@@ -42,13 +42,13 @@
         <a href="/guides/">Guides</a>
       </nav>
       <nav class="header-actions" aria-label="Workspace tools">
-        <button class="subtle-button" type="button" id="open-records"><svg aria-hidden="true"><use href="#icon-chart"/></svg>Focus history</button>
+        <button class="subtle-button" type="button" id="open-records"><svg aria-hidden="true"><use href="#icon-chart"/></svg>Focus report</button>
         <button class="subtle-button settings-button" type="button" id="open-settings"><svg aria-hidden="true"><use href="#icon-settings"/></svg>Settings</button>
       </nav>
     </div>
   </header>
 
-  <main class="shell workspace">
+  <main class="shell workspace workspace-stacked">
     <h1 class="workspace-heading">Online Pomodoro Timer.</h1>
     <div class="workspace-grid">
       <section class="timer-panel forest-clock" id="timer-panel" aria-label="Pomodoro timer">
@@ -109,7 +109,7 @@
               <h2 id="activity-heading">Focus today</h2>
               <p class="date-line"><time id="today-date"></time></p>
             </div>
-            <button type="button" class="arrow-button" id="activity-records" aria-label="View focus history" title="View focus history"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <button type="button" class="arrow-button" id="activity-records" aria-label="View focus report" title="View focus report"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
           </div>
           <div class="stats">
             <div><strong id="today-minutes">0</strong><span id="minutes-label">minutes</span></div>
@@ -129,7 +129,7 @@
         <p>pomofocus.top runs timed focus sessions and breaks. The default rhythm is 25 minutes of focus, a 5-minute short break, and a 15-minute long break after four completed sessions.</p>
         <ol>
           <li><strong>Pick one task.</strong> Add it to the task list and select it, or start an open focus session. Edit a task to set its estimated number of sessions.</li>
-          <li><strong>Start focus.</strong> Keep working on the selected task until the timer ends. Completed focus sessions appear in Focus history and count toward the selected task. If you estimated three sessions and finished two, the timer shows “2 of 3 planned sessions complete.”</li>
+          <li><strong>Start focus.</strong> Keep working on the selected task until the timer ends. Completed focus sessions appear in the Focus report and count toward the selected task. If you estimated three sessions and finished two, the timer shows “2 of 3 planned sessions complete.”</li>
           <li><strong>Take the break.</strong> Start the suggested break when you are ready. Use Settings to change durations or let the next phase start automatically.</li>
         </ol>
         <p>For a walkthrough of your first cycle, read the <a href="/guides/pomodoro-technique/">Pomodoro Technique guide</a>.</p>
@@ -199,13 +199,26 @@
     </form>
   </dialog>
 
-  <dialog id="records-dialog" class="dialog" aria-labelledby="records-title">
+  <dialog id="records-dialog" class="dialog report-dialog" aria-labelledby="records-title">
     <div class="dialog-header">
-      <h2 id="records-title">Focus history</h2>
-      <button type="button" class="close-button" data-close aria-label="Close history"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+      <h2 id="records-title">Focus report</h2>
+      <button type="button" class="close-button" data-close aria-label="Close report"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
     </div>
-    <p class="record-summary" id="record-summary"></p>
-    <ul id="record-list" class="record-list"></ul>
+    <div class="report-toolbar">
+      <label>Period <select id="report-period"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label>
+      <p class="record-summary" id="report-summary" role="status"></p>
+    </div>
+    <dl class="report-metrics">
+      <div><dt>Focus time</dt><dd id="report-time"></dd></div>
+      <div><dt>Sessions</dt><dd id="report-sessions"></dd></div>
+      <div><dt>Active days</dt><dd id="report-days"></dd></div>
+      <div><dt>Current streak</dt><dd id="report-streak"></dd></div>
+    </dl>
+    <h3>Daily focus</h3>
+    <div id="report-chart" class="report-chart" role="img" aria-label="Daily focus minutes"></div>
+    <h3>Time by task</h3>
+    <div id="report-tasks"></div>
+    <p class="dialog-hint">Reports use completed focus sessions saved in this browser.</p>
   </dialog>
 
   <dialog id="task-dialog" class="dialog" aria-labelledby="task-title">

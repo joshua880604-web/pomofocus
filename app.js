@@ -281,27 +281,95 @@ function renderActivity() {
 }
 
 function renderRecords() {
-  const minutes = state.sessions.reduce((sum, item) => sum + item.duration / 60_000, 0);
-  byId("record-summary").textContent = quantity(minutes, "minute") + " total · " + quantity(state.sessions.length, "focus session");
-  const list = document.createDocumentFragment();
-  if (state.sessions.length === 0) {
-    const empty = document.createElement("li");
-    empty.className = "empty-records";
-    empty.textContent = "Completed focus sessions will appear here.";
-    list.append(empty);
-  }
+  const period = Number(byId("report-period").value);
+  const now = new Date();
+  const dateAt = (offset) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+  const firstDay = dateAt(1 - period);
+  const tomorrow = dateAt(1);
+  const daily = new Map();
+  const groups = new Map();
+  let minutes = 0;
+  let count = 0;
   for (const session of state.sessions.toReversed()) {
-    const row = document.createElement("li");
-    const label = document.createElement("span");
-    const time = document.createElement("time");
     const date = new Date(session.endedAt);
-    label.textContent = (session.taskTitle || "Open focus") + " · " + quantity(session.duration / 60_000, "minute");
-    time.dateTime = date.toISOString();
-    time.textContent = historyFormatter.format(date);
-    row.append(label, time);
-    list.append(row);
+    if (!Number.isFinite(date.getTime()) || date >= tomorrow) continue;
+    const key = dayKey(date);
+    const sessionMinutes = session.duration / 60_000;
+    daily.set(key, (daily.get(key) ?? 0) + sessionMinutes);
+    if (date < firstDay) continue;
+    minutes += sessionMinutes;
+    count += 1;
+    const task = session.taskTitle || "";
+    const group = groups.get(task) ?? { minutes: 0, sessions: [] };
+    group.minutes += sessionMinutes;
+    group.sessions.push(session);
+    groups.set(task, group);
   }
-  byId("record-list").replaceChildren(list);
+
+  const days = Array.from({ length: period }, (_, index) => dateAt(index + 1 - period));
+  let activeDays = 0;
+  let streak = 0;
+  const streakStart = daily.has(dayKey(now)) ? 0 : -1;
+  while (daily.has(dayKey(dateAt(streakStart - streak)))) streak += 1;
+  const chart = byId("report-chart");
+  const scale = Math.max(1, ...days.map((date) => daily.get(dayKey(date)) ?? 0));
+  const bars = document.createDocumentFragment();
+  const labels = [];
+  for (const [index, date] of days.entries()) {
+    const total = daily.get(dayKey(date)) ?? 0;
+    if (total > 0) activeDays += 1;
+    const label = dateFormatter.format(date) + ": " + quantity(total, "minute");
+    labels.push(label);
+    const bar = document.createElement("div");
+    bar.className = "report-bar";
+    bar.title = label;
+    const fill = document.createElement("span");
+    fill.style.height = total / scale * 100 + "%";
+    bar.append(fill);
+    if (period === 7 || index % 7 === 0 || index === period - 1) bar.dataset.day = date.getDate();
+    bars.append(bar);
+  }
+  chart.style.setProperty("--report-days", period);
+  chart.setAttribute("aria-label", "Daily focus minutes. " + labels.join(". "));
+  chart.replaceChildren(bars);
+  byId("report-summary").textContent = quantity(count, "completed session") + " in the last " + period + " days";
+  byId("report-time").textContent = minutes + " min";
+  byId("report-sessions").textContent = count;
+  byId("report-days").textContent = activeDays;
+  byId("report-streak").textContent = quantity(streak, "day");
+
+  const tasks = byId("report-tasks");
+  const expanded = new Set([...tasks.querySelectorAll("details[open]")].map((item) => item.dataset.task));
+  const entries = document.createDocumentFragment();
+  for (const [task, group] of [...groups].sort((a, b) => b[1].minutes - a[1].minutes)) {
+    const details = document.createElement("details");
+    details.dataset.task = task;
+    details.open = expanded.has(task);
+    const summary = document.createElement("summary");
+    summary.textContent = (task || "Open focus") + " · " + quantity(group.minutes, "minute") + " · " + quantity(group.sessions.length, "session");
+    const list = document.createElement("ul");
+    list.className = "record-list";
+    for (const session of group.sessions) {
+      const row = document.createElement("li");
+      const label = document.createElement("span");
+      const time = document.createElement("time");
+      const date = new Date(session.endedAt);
+      label.textContent = quantity(session.duration / 60_000, "minute");
+      time.dateTime = date.toISOString();
+      time.textContent = historyFormatter.format(date);
+      row.append(label, time);
+      list.append(row);
+    }
+    details.append(summary, list);
+    entries.append(details);
+  }
+  if (!groups.size) {
+    const empty = document.createElement("p");
+    empty.className = "empty-records";
+    empty.textContent = "Completed focus sessions in this period will appear here.";
+    entries.append(empty);
+  }
+  tasks.replaceChildren(entries);
 }
 
 function renderAll() {
@@ -458,6 +526,7 @@ function openRecords() {
   recordsDialog.showModal();
 }
 
+byId("report-period").addEventListener("change", renderRecords);
 byId("open-records").addEventListener("click", openRecords);
 byId("activity-records").addEventListener("click", openRecords);
 for (const control of document.querySelectorAll("[data-close]")) {
