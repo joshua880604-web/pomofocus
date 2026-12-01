@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://pomofocus.top/25-minute-timer/">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
+  <script src="/timer-audio.js" defer></script>
   <script src="/countdown.js" defer></script>
 </head>
 <body>
@@ -30,13 +31,26 @@
       <div class="timer-options">
         <label><input data-sound type="checkbox" checked> Play an alarm</label>
         <button class="timer-icon" type="button" data-fullscreen hidden>Fullscreen</button>
+        <label hidden>Theme
+          <select data-countdown-theme>
+            <option value="forest">Forest</option>
+            <option value="daylight">Daylight</option>
+          </select>
+        </label>
       </div>
+      <details class="countdown-alarm-settings">
+        <summary>Alarm sound</summary>
+        <div class="timer-options">
+          <label>Sound <select data-alarm-tone aria-label="Alarm sound"><option value="single">Classic</option><option value="soft">Soft Chime</option><option value="bell">Clear Bell</option></select></label>
+          <button class="timer-icon" type="button" data-preview-alarm>Preview sound</button>
+        </div>
+      </details>
       <p class="timer-feedback" role="status"></p>
     </section>
     <div class="topic-content">
       <section aria-labelledby="start-countdown">
         <h2 id="start-countdown">How to set a timer for 25 minutes</h2>
-        <p>Select <strong>Start timer</strong> to begin a single countdown. Select <strong>Pause</strong> to hold the remaining time, <strong>Resume</strong> to continue, or <strong>Reset</strong> to return to 25:00. Leave <strong>Play an alarm</strong> checked if you want an audible alert at the end. Choose <strong>Fullscreen</strong> to enlarge the countdown. Exiting that view keeps the timer running.</p>
+        <p>Select <strong>Start timer</strong> to begin a single countdown. Select <strong>Pause</strong> to hold the remaining time, <strong>Resume</strong> to continue, or <strong>Reset</strong> to return to 25:00. Leave <strong>Play an alarm</strong> checked if you want an audible alert at the end. Choose <strong>Fullscreen</strong> to enlarge the countdown. Exiting that view keeps the timer running. Choose Daylight for a bright, high-contrast display. Open Alarm sound to select or preview a chime.</p>
       </section>
       <section aria-labelledby="countdown-examples">
         <h2 id="countdown-examples">What can you do in 25 minutes?</h2>
@@ -70,7 +84,7 @@
         <h2 id="countdown-faq">Frequently asked questions</h2>
         <details><summary>Can I run the timer without sound?</summary><p>Yes. Uncheck Play an alarm. The display still reaches 00:00 and shows a completion message.</p></details>
         <details><summary>Will the alarm play if my device is muted?</summary><p>You will need audible device volume and an unmuted tab. Keep the page open and your device awake if you need to hear the alarm.</p></details>
-        <details><summary>What happens if I refresh the page?</summary><p>Refreshing resets the standalone countdown to 25:00. The <a href="/">Pomodoro workspace</a> saves its timer state in your browser.</p></details>
+        <details><summary>What happens if I refresh the page?</summary><p>Refreshing in the same tab keeps a running timer on schedule and a paused timer at the same time. If time ran out, the page shows 00:00. After refreshing, interact with the timer so your browser can play the alarm.</p></details>
         <details><summary>Can I start another 25-minute countdown when it finishes?</summary><p>Yes. Select Start again when the timer reaches zero. To schedule breaks between rounds, read the <a href="/guides/pomodoro-technique/">Pomodoro Technique guide</a>.</p></details>
       </section>
       <nav class="related-links site-links" aria-label="Related pages">

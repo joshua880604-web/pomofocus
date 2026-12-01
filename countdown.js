@@ -9,12 +9,52 @@ const reset = panel.querySelector("[data-reset]");
 const sound = panel.querySelector("[data-sound]");
 const status = panel.querySelector("[role=status]");
 const idleTitle = document.title;
+const themeSelect = panel.querySelector("[data-countdown-theme]");
+const alarmSelect = panel.querySelector("[data-alarm-tone]");
+const alarmStorageKey = "pomofocus.countdown25.alarm";
+const timerStorageKey = "pomofocus.countdown25.timer";
+const themeStorageKey = "pomofocus.countdown25.theme";
 
 let mode = "focus";
 let remaining = focusMinutes * 60_000;
 let deadline = null;
 let finished = false;
-let audio;
+
+
+function saveTimer() {
+  if (!themeSelect) return;
+  try {
+    sessionStorage.setItem(timerStorageKey, JSON.stringify({ remaining, deadline, sound: sound.checked }));
+  } catch {
+    // The countdown still works when browser storage is blocked.
+  }
+}
+
+function restoreTimer() {
+  if (!themeSelect) return;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(timerStorageKey));
+    if (!saved || !Number.isFinite(saved.remaining) || saved.remaining < 0 || saved.remaining > duration()) return;
+    remaining = saved.remaining;
+    deadline = Number.isFinite(saved.deadline) && saved.deadline > 0 ? saved.deadline : null;
+    finished = remaining === 0 && deadline === null;
+    sound.checked = saved.sound !== false;
+    if (deadline) {
+      status.textContent = "Timer running.";
+      tick();
+    } else if (finished) {
+      status.textContent = "Time is up.";
+    } else if (remaining < duration()) {
+      status.textContent = "Paused.";
+    }
+  } catch {
+    // Start with the default duration if saved data is unreadable.
+  }
+}
+
+function enableAlarm() {
+  if (sound.checked) timerAudio.enable();
+}
 
 function duration() {
   return (mode === "focus" ? focusMinutes : breakMinutes) * 60_000;
@@ -31,26 +71,12 @@ function render() {
   document.title = deadline ? time + " · " + idleTitle : idleTitle;
 }
 
-function playAlert() {
-  if (!sound.checked || audio?.state !== "running") return;
-  const now = audio.currentTime;
-  const tone = audio.createOscillator();
-  const gain = audio.createGain();
-  tone.frequency.value = 660;
-  gain.gain.setValueAtTime(0.001, now);
-  gain.gain.exponentialRampToValueAtTime(0.18, now + 0.04);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-  tone.connect(gain).connect(audio.destination);
-  tone.start(now);
-  tone.stop(now + 0.66);
-}
-
 function tick() {
   if (!deadline) return;
-  remaining = Math.max(0, deadline - Date.now());
+  remaining = Math.min(duration(), Math.max(0, deadline - Date.now()));
   if (!remaining) {
     deadline = null;
-    playAlert();
+    if (sound.checked) timerAudio.play(alarmSelect?.value ?? "single");
     if (mode === "focus" && breakMinutes) {
       mode = "break";
       remaining = duration();
@@ -59,6 +85,7 @@ function tick() {
       finished = true;
       status.textContent = mode === "break" ? "Break complete." : "Time is up.";
     }
+    saveTimer();
   }
   render();
 }
@@ -76,13 +103,11 @@ action.addEventListener("click", () => {
       remaining = duration();
       finished = false;
     }
-    if (window.AudioContext && sound.checked) {
-      audio ??= new AudioContext();
-      audio.resume().catch(() => {});
-    }
+    enableAlarm();
     deadline = Date.now() + remaining;
     status.textContent = mode === "break" ? "Break in progress." : "Timer running.";
   }
+  saveTimer();
   render();
 });
 
@@ -92,16 +117,64 @@ reset.addEventListener("click", () => {
   deadline = null;
   finished = false;
   status.textContent = "Timer reset.";
+  saveTimer();
   render();
 });
 
 sound.addEventListener("change", () => {
-  if (sound.checked && window.AudioContext) {
-    audio ??= new AudioContext();
-    audio.resume().catch(() => {});
-  }
+  enableAlarm();
+  saveTimer();
 });
 
+if (themeSelect) {
+  let theme = "forest";
+  try {
+    if (localStorage.getItem(themeStorageKey) === "daylight") theme = "daylight";
+  } catch {
+    // Use Forest when browser storage is blocked.
+  }
+  panel.dataset.theme = theme;
+  themeSelect.value = theme;
+
+  themeSelect.addEventListener("change", () => {
+    panel.dataset.theme = themeSelect.value;
+    try {
+      localStorage.setItem(themeStorageKey, themeSelect.value);
+    } catch {
+      // The theme remains active for this page.
+    }
+  });
+  themeSelect.parentElement.hidden = false;
+
+  function rearmAlarm() {
+    if (deadline && !timerAudio.ready) enableAlarm();
+  }
+  panel.addEventListener("click", rearmAlarm);
+  panel.addEventListener("keydown", rearmAlarm);
+}
+
+if (alarmSelect) {
+  try {
+    const savedTone = localStorage.getItem(alarmStorageKey);
+    if (Array.from(alarmSelect.options).some((option) => option.value === savedTone)) alarmSelect.value = savedTone;
+  } catch {
+    // Use Classic when browser storage is blocked.
+  }
+  alarmSelect.addEventListener("change", () => {
+    try {
+      localStorage.setItem(alarmStorageKey, alarmSelect.value);
+    } catch {
+      // The selected alarm still works for this page.
+    }
+  });
+  panel.querySelector("[data-preview-alarm]").addEventListener("click", async () => {
+    const selected = alarmSelect.value;
+    if (await timerAudio.enable()) timerAudio.play(selected);
+    else status.textContent = "Sound preview is unavailable in this browser.";
+  });
+}
+
+restoreTimer();
 document.addEventListener("visibilitychange", tick);
 setInterval(tick, 250);
 render();

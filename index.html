@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://pomofocus.top/">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="/timer-audio.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -185,6 +186,11 @@
       <label class="setting-row">Auto-start breaks<input type="checkbox" name="autoBreak"></label>
       <label class="setting-row">Auto-start focus sessions<input type="checkbox" name="autoFocus"></label>
       <label class="setting-row">Play a sound when the timer ends<input type="checkbox" name="sound"></label>
+      <div class="setting-row alarm-settings">
+        <label>Alarm sound <select name="soundTone" aria-label="Alarm sound"><option value="classic">Classic</option><option value="soft">Soft Chime</option><option value="bell">Clear Bell</option></select></label>
+        <button type="button" class="outline-button" id="preview-alarm">Preview sound</button>
+      </div>
+      <p class="dialog-hint" id="alarm-preview-status" role="status" hidden></p>
       <p class="dialog-hint">New durations apply at the next phase. Reset the timer to apply them immediately.</p>
       <div class="dialog-actions"><button type="button" class="outline-button" data-close>Cancel</button><button type="submit" class="primary-button">Save settings</button></div>
     </form>

@@ -3,7 +3,7 @@
 const storageKey = "kejian.workspace.v1";
 const defaults = {
   focus: 25, shortBreak: 5, longBreak: 15, interval: 4,
-  autoBreak: false, autoFocus: false, sound: true,
+  autoBreak: false, autoFocus: false, sound: true, soundTone: "classic",
 };
 const modes = { focus: "Focus", shortBreak: "Short break", longBreak: "Long break" };
 const byId = (id) => document.getElementById(id);
@@ -27,7 +27,6 @@ const editForm = byId("edit-task-form");
 let state = loadState();
 let editingTaskId = null;
 let toastTimeout;
-let audioContext;
 let renderedDay;
 
 function makeTimer(mode, preferences) {
@@ -116,27 +115,8 @@ function renderTimer() {
   renderTime();
 }
 
-function playChime() {
-  if (!audioContext || audioContext.state !== "running") return;
-  const now = audioContext.currentTime;
-  [523.25, 659.25, 783.99].forEach((frequency, index) => {
-    const start = now + 0.14 * index;
-    const tone = audioContext.createOscillator();
-    const volume = audioContext.createGain();
-    tone.frequency.value = frequency;
-    volume.gain.setValueAtTime(0.001, start);
-    volume.gain.exponentialRampToValueAtTime(0.16, start + 0.04);
-    volume.gain.exponentialRampToValueAtTime(0.001, start + 0.52);
-    tone.connect(volume).connect(audioContext.destination);
-    tone.start(start);
-    tone.stop(start + 0.53);
-  });
-}
-
 function enableAudio() {
-  if (!window.AudioContext || !state.preferences.sound) return;
-  audioContext ??= new AudioContext();
-  if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+  if (state.preferences.sound) timerAudio.enable();
 }
 
 function setMode(mode) {
@@ -166,7 +146,7 @@ function advanceTimer(finished) {
   renderAll();
 
   if (finished) {
-    if (state.preferences.sound) playChime();
+    if (state.preferences.sound) timerAudio.play(state.preferences.soundTone);
     const completed = mode === "focus" ? "Focus session logged." : "Break complete.";
     const next = modes[upcoming] + (autoStart ? " started." : " is ready to start.");
     announce(completed + " " + next);
@@ -433,19 +413,30 @@ byId("delete-task").addEventListener("click", () => {
 });
 
 byId("open-settings").addEventListener("click", () => {
-  for (const [key, value] of Object.entries(state.preferences)) {
+  for (const [key, defaultValue] of Object.entries(defaults)) {
+    const value = state.preferences[key] ?? defaultValue;
     const input = settingsForm.elements[key];
     if (input.type === "checkbox") input.checked = value;
     else input.value = value;
   }
+  byId("alarm-preview-status").hidden = true;
   settingsDialog.showModal();
+});
+
+byId("preview-alarm").addEventListener("click", async () => {
+  const feedback = byId("alarm-preview-status");
+  const selected = settingsForm.elements.soundTone.value;
+  const ready = await timerAudio.enable();
+  feedback.hidden = ready;
+  if (ready) timerAudio.play(selected);
+  else feedback.textContent = "Sound preview is unavailable in this browser.";
 });
 
 settingsForm.addEventListener("submit", (event) => {
   event.preventDefault();
   for (const key of Object.keys(defaults)) {
     const input = settingsForm.elements[key];
-    state.preferences[key] = input.type === "checkbox" ? input.checked : Number(input.value);
+    state.preferences[key] = input.type === "checkbox" ? input.checked : input.type === "number" ? Number(input.value) : input.value;
   }
   if (state.timer.deadline === null && state.timer.remaining === state.timer.duration) {
     setMode(state.timer.mode);
