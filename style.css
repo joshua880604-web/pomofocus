@@ -231,6 +231,18 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
 .editorial { width: min(740px, calc(100% - 32px)); margin: 44px auto 0; }
 .editorial h1 { margin: 13px 0 16px; }
 .editorial .lede { font-size: clamp(16px, 2.3vw, 19px); color: var(--muted); line-height: 1.65; }
+.clock-calculation { margin: 20px 0 14px; }
+.clock-results { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; margin: 0; }
+.clock-results > div:first-child { border-inline-end: 1px solid var(--border); padding-inline-end: 12px; }
+.clock-results dt { margin-bottom: 6px; color: var(--muted); font-size: 13px; font-weight: 650; }
+.clock-results dd { margin: 0; }
+.clock-results time { display: block; font: 600 clamp(28px, 5.4vw, 62px)/1.12 var(--clock-font); letter-spacing: -.06em; white-space: nowrap; }
+.clock-results dd span, .editorial .clock-zone { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
+.editorial .clock-zone { margin-top: 16px; padding-top: 9px; border-top: 1px solid var(--border); }
+@media (max-width: 520px) {
+  .clock-results { grid-template-columns: 1fr; }
+  .clock-results > div:first-child { border-inline-end: 0; padding-inline-end: 0; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+}
 .editorial h2 { font-size: clamp(20px, 3vw, 27px); margin: 32px 0 10px; letter-spacing: -.024em; }
 .editorial p, .editorial li { line-height: 1.7; }
 .editorial p + p { margin-top: 11px; }

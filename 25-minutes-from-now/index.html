@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f3ec">
+  <meta name="description" content="What time will it be in 25 minutes? See the result in your local time zone, including the date if the time crosses midnight.">
+  <title>25 Minutes From Now | Local Time Calculator | pomofocus.top</title>
+  <link rel="canonical" href="https://pomofocus.top/25-minutes-from-now/">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/timer-theme.js" defer></script>
+  <script src="clock.js" defer></script>
+</head>
+<body>
+  <header class="site-header editorial-header quick-timer-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="pomofocus.top home"><img class="brand-icon" src="/assets/icon.svg" alt="" width="42" height="42"><span>pomofocus.top<small>POMODORO TIMER</small></span></a>
+      <nav class="site-links" aria-label="Site navigation"><a href="/">Focus timer</a><a href="/25-minute-timer/">25-minute timer</a><a href="/guides/">Guides</a></nav>
+      <label class="theme-control" hidden>Theme
+        <select data-theme-switch aria-label="Theme"><option value="day">Day</option><option value="night">Night</option></select>
+      </label>
+    </div>
+  </header>
+  <main class="editorial">
+    <h1>25 minutes from now</h1>
+    <p class="lede">Find the time and date 25 minutes ahead using your device’s local clock.</p>
+    <section class="clock-calculation paper-card" id="clock-calculation" aria-label="Local time calculation" hidden>
+      <dl class="clock-results">
+        <div>
+          <dt>In 25 minutes</dt>
+          <dd><time id="future-time"></time><span id="future-date"></span></dd>
+        </div>
+        <div>
+          <dt>Current time</dt>
+          <dd><time id="local-time"></time><span id="local-date"></span></dd>
+        </div>
+      </dl>
+      <p class="clock-zone" id="local-zone"></p>
+    </section>
+    <noscript><p>Enable JavaScript to calculate the result from your device’s clock, or use the example below.</p></noscript>
+    <p>Need an alarm when 25 minutes are up? <a href="/25-minute-timer/">Start a 25-minute countdown</a>.</p>
+
+    <section aria-labelledby="calculate-time">
+      <h2 id="calculate-time">How to calculate 25 minutes from now</h2>
+      <p>Add 25 minutes to the current time. If the minutes reach 60, carry one hour into the result. For example, 2:40 PM plus 25 minutes is 3:05 PM. The calculator updates as your local clock advances.</p>
+    </section>
+    <section aria-labelledby="midnight-example">
+      <h2 id="midnight-example">Example across midnight</h2>
+      <p>If it’s 11:45 PM now, 25 minutes later is 12:10 AM the next day. Check the date below the result when you’re planning a late-night pickup or setting a reminder.</p>
+    </section>
+    <section class="topic-faq" aria-labelledby="clock-faq">
+      <h2 id="clock-faq">Frequently asked questions</h2>
+      <details><summary>Which time zone does the calculator use?</summary><p>It uses the time zone set on your device. Check your system time and time zone if the result looks unexpected.</p></details>
+      <details><summary>What happens when the clocks change?</summary><p>The result is 25 elapsed minutes ahead, then displayed in your local time zone. If daylight saving time changes during that interval, the time and offset shown will reflect the change.</p></details>
+    </section>
+  </main>
+  <footer class="shell site-footer"><span>pomofocus.top</span><nav class="site-links" aria-label="Footer"><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a></nav></footer>
+</body>
+</html>

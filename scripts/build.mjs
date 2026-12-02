@@ -11,6 +11,7 @@ const publicPaths = [
   "timer-theme.js",
   "assets",
   "25-minute-timer",
+  "25-minutes-from-now",
   "guides",
   "privacy",
   "robots.txt",
