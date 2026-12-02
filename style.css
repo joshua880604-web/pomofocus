@@ -443,29 +443,44 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
 .workspace-stacked .workspace-grid { max-width: 620px; margin-inline: auto; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .workspace-stacked .timer-panel { min-height: 350px; }
 .workspace-stacked .workspace-footer { max-width: 620px; margin-inline: auto; }
-.workspace-stacked .tasks-card { min-height: auto; }
-.workspace-stacked .empty-tasks { min-height: auto; padding-top: 12px; }
-.workspace-stacked .empty-icon { display: none; }
+.workspace-stacked .tasks-card,
+.workspace-stacked .activity-card { min-height: 0; padding: 14px 4px 8px; }
+.workspace-stacked .activity-card { border-top: 1px solid var(--border); }
+.workspace-stacked .add-form { margin-top: 11px; background: var(--surface); }
+.workspace-stacked .empty-tasks { min-height: 0; justify-items: start; padding: 9px 2px 0; text-align: left; }
+.workspace-stacked .empty-tasks p { color: var(--muted); font-weight: 400; font-size: 12px; }
+.workspace-stacked .activity-card .stats { margin-top: 4px; }
 @media (max-width: 700px) {
   .workspace-stacked .timer-panel { min-height: 295px; }
 }
 
-.report-dialog { width: min(660px, calc(100% - 30px)); }
+.report-dialog { width: min(660px, calc(100% - 30px)); padding: 0; }
+.report-masthead { position: sticky; top: 0; z-index: 1; padding: 19px 22px 15px; color: #f9fbf7; background: #183c30; }
+.report-masthead .dialog-header { margin-bottom: 12px; }
+.report-masthead .close-button { color: inherit; background: #2e5043; }
+.report-masthead .close-button:hover { background: #426356; }
+.report-masthead :is(button, select):focus-visible { outline-color: #d9f28b; }
 .report-toolbar { display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: space-between; align-items: center; }
-.report-toolbar label { font-size: 13px; }
-.report-toolbar select { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px; }
-.report-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.report-metrics div { padding: 12px; background: #e9f0e7; border-radius: 7px; }
+.report-toolbar p { color: #deeadf; font-size: 13px; }
+.report-toolbar select { font: inherit; font-size: 13px; color: inherit; background: #294b3e; border: 1px solid #7c9b88; border-radius: 6px; padding: 6px; }
+.report-body { padding: 18px 22px 20px; }
+.report-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding-block: 0 14px; border-bottom: 1px solid var(--border); }
+.report-metrics div { padding-inline: 9px; border-inline-start: 2px solid #c1d1c5; }
 .report-metrics dt { font-size: 12px; color: var(--muted); }
-.report-metrics dd { font-size: 19px; font-weight: 700; margin: 4px 0 0; }
+.report-metrics dd { font: 700 clamp(17px, 2.7vw, 23px) var(--clock-font); margin: 4px 0 0; }
 .report-dialog h3 { font-size: 16px; margin-block: 18px 10px; }
-.report-chart { display: grid; grid-template-columns: repeat(var(--report-days, 7), minmax(0, 1fr)); gap: 3px; padding-bottom: 18px; }
+.report-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.report-section-heading span { color: var(--muted); font-size: 12px; }
+.report-chart { display: grid; grid-template-columns: repeat(var(--report-days, 7), minmax(0, 1fr)); gap: 4px; padding-bottom: 20px; }
 .report-bar { position: relative; display: flex; align-items: flex-end; height: 88px; background: #e9f0e7; border-radius: 3px; }
 .report-bar span { width: 100%; border-radius: 3px; background: #36724d; }
-.report-bar[data-day]::after { content: attr(data-day); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 10px; }
-#report-tasks details { padding-block: 8px; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.report-bar.is-today { background: #dbe8db; }
+.report-bar[data-day]::after { content: attr(data-day); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 11px; }
+.report-bar.is-today::after { color: var(--ink); font-weight: 700; }
+#report-tasks details { padding-block: 10px; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
 #report-tasks summary { cursor: pointer; font-size: 13px; font-weight: 650; }
 @media (max-width: 480px) {
+  .report-masthead, .report-body { padding-inline: 14px; }
   .report-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .report-chart { gap: 2px; }
 }

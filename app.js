@@ -9,6 +9,7 @@ const modes = { focus: "Focus", shortBreak: "Short break", longBreak: "Long brea
 const byId = (id) => document.getElementById(id);
 const icon = (name) => '<svg aria-hidden="true"><use href="#icon-' + name + '"/></svg>';
 const dateFormatter = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", weekday: "long" });
+const reportRangeFormatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
 const historyFormatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 const weekdayFormatter = new Intl.DateTimeFormat("en-US", { weekday: "short" });
 const idleTitle = document.title;
@@ -312,7 +313,9 @@ function renderRecords() {
   const streakStart = daily.has(dayKey(now)) ? 0 : -1;
   while (daily.has(dayKey(dateAt(streakStart - streak)))) streak += 1;
   const chart = byId("report-chart");
-  const scale = Math.max(1, ...days.map((date) => daily.get(dayKey(date)) ?? 0));
+  const peak = Math.max(0, ...days.map((date) => daily.get(dayKey(date)) ?? 0));
+  byId("report-date-range").textContent = reportRangeFormatter.formatRange(firstDay, now);
+  byId("report-peak").textContent = peak > 0 ? "Peak " + peak + " min" : "";
   const bars = document.createDocumentFragment();
   const labels = [];
   for (const [index, date] of days.entries()) {
@@ -322,11 +325,12 @@ function renderRecords() {
     labels.push(label);
     const bar = document.createElement("div");
     bar.className = "report-bar";
+    bar.classList.toggle("is-today", index === period - 1);
     bar.title = label;
     const fill = document.createElement("span");
-    fill.style.height = total / scale * 100 + "%";
+    fill.style.height = peak ? total / peak * 100 + "%" : "0%";
     bar.append(fill);
-    if (period === 7 || index % 7 === 0 || index === period - 1) bar.dataset.day = date.getDate();
+    if (period === 7 || (index % 7 === 0 && index < period - 4) || index === period - 1) bar.dataset.day = date.getDate();
     bars.append(bar);
   }
   chart.style.setProperty("--report-days", period);

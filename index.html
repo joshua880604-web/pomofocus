@@ -23,7 +23,6 @@
     <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3"/></symbol>
     <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
-    <symbol id="icon-task" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="15" rx="2"/><path d="M9 5V3m6 2V3m-6 8h6m-6 4h4"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
     <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m14 6 4 4M5 19l1-5L17 3l4 4-11 11-5 1z"/></symbol>
     <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
@@ -85,7 +84,7 @@
       </section>
 
       <div class="side-panels">
-        <section class="paper-card tasks-card" aria-labelledby="tasks-heading">
+        <section class="tasks-card" aria-labelledby="tasks-heading">
           <div class="card-heading">
             <h2 id="tasks-heading">Tasks</h2>
             <span class="task-count" id="task-count">0 of 0 done</span>
@@ -96,14 +95,12 @@
             <button type="submit" aria-label="Add task" title="Add task"><svg aria-hidden="true"><use href="#icon-plus"/></svg></button>
           </form>
           <div class="empty-tasks" id="empty-tasks">
-            <span class="empty-icon"><svg aria-hidden="true"><use href="#icon-task"/></svg></span>
-            <p>No tasks yet</p>
-            <span>Add a task and select it to track your focus.</span>
+            <p>Add a task to track how many focus sessions it takes.</p>
           </div>
           <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
         </section>
 
-        <section class="paper-card activity-card" aria-labelledby="activity-heading">
+        <section class="activity-card" aria-labelledby="activity-heading">
           <div class="card-heading">
             <div>
               <h2 id="activity-heading">Focus today</h2>
@@ -200,25 +197,34 @@
   </dialog>
 
   <dialog id="records-dialog" class="dialog report-dialog" aria-labelledby="records-title">
-    <div class="dialog-header">
-      <h2 id="records-title">Focus report</h2>
-      <button type="button" class="close-button" data-close aria-label="Close report"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+    <header class="report-masthead">
+      <div class="dialog-header">
+        <h2 id="records-title">Focus report</h2>
+        <button type="button" class="close-button" data-close aria-label="Close report"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </div>
+      <div class="report-toolbar">
+        <p id="report-date-range"></p>
+        <label class="visually-hidden" for="report-period">Report period</label>
+        <select id="report-period"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+      </div>
+    </header>
+    <div class="report-body">
+      <p class="visually-hidden" id="report-summary" role="status"></p>
+      <dl class="report-metrics">
+        <div><dt>Focus time</dt><dd id="report-time"></dd></div>
+        <div><dt>Sessions</dt><dd id="report-sessions"></dd></div>
+        <div><dt>Active days</dt><dd id="report-days"></dd></div>
+        <div><dt>Current streak</dt><dd id="report-streak"></dd></div>
+      </dl>
+      <div class="report-section-heading">
+        <h3>Daily focus</h3>
+        <span id="report-peak"></span>
+      </div>
+      <div id="report-chart" class="report-chart" role="img" aria-label="Daily focus minutes"></div>
+      <h3>Time by task</h3>
+      <div id="report-tasks"></div>
+      <p class="dialog-hint">Reports use completed focus sessions saved in this browser.</p>
     </div>
-    <div class="report-toolbar">
-      <label>Period <select id="report-period"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label>
-      <p class="record-summary" id="report-summary" role="status"></p>
-    </div>
-    <dl class="report-metrics">
-      <div><dt>Focus time</dt><dd id="report-time"></dd></div>
-      <div><dt>Sessions</dt><dd id="report-sessions"></dd></div>
-      <div><dt>Active days</dt><dd id="report-days"></dd></div>
-      <div><dt>Current streak</dt><dd id="report-streak"></dd></div>
-    </dl>
-    <h3>Daily focus</h3>
-    <div id="report-chart" class="report-chart" role="img" aria-label="Daily focus minutes"></div>
-    <h3>Time by task</h3>
-    <div id="report-tasks"></div>
-    <p class="dialog-hint">Reports use completed focus sessions saved in this browser.</p>
   </dialog>
 
   <dialog id="task-dialog" class="dialog" aria-labelledby="task-title">
