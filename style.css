@@ -546,6 +546,19 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
 /* Stack the timer and tasks around a single reading axis. */
 .workspace-stacked .workspace-heading { max-width: 620px; margin-inline: auto; font-size: clamp(25px, 4vw, 38px); }
 .workspace-stacked .workspace-grid { max-width: 620px; margin-inline: auto; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.aesthetic-shortcut {
+  display: inline-flex;
+  justify-self: end;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 6px;
+  color: var(--pine);
+  font-size: 13px;
+  font-weight: 650;
+  text-underline-offset: .23em;
+}
+.aesthetic-shortcut img { border-radius: 4px; }
 .workspace-stacked .timer-panel { min-height: 350px; }
 .workspace-stacked .timer-panel:is(:fullscreen, .clock-expanded) {
   --clock-size: clamp(64px, min(21vw, 25dvh), 228px);
