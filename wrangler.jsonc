@@ -1,6 +1,7 @@
 {
   "name": "pomofocus-top",
   "compatibility_date": "2026-12-01",
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
     "html_handling": "force-trailing-slash"

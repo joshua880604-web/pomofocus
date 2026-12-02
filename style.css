@@ -249,6 +249,18 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
 .editorial li + li { margin-top: 7px; }
 .editorial .primary-button { display: inline-flex; align-items: center; color: white; text-decoration: none; margin-top: 18px; }
 .editorial .related-links { border-top: 1px solid var(--border); margin-top: 32px; padding-top: 15px; }
+.editorial.guide-page { margin-top: 22px; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
+.breadcrumbs li { display: flex; align-items: center; gap: 10px; }
+.breadcrumbs li + li { margin-top: 0; }
+.breadcrumbs li + li::before {
+  content: "";
+  flex: 0 0 5px;
+  height: 5px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
 .standalone-clock {
   --dial-color: #f8b895;
   min-height: 290px;

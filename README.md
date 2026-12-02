@@ -31,8 +31,8 @@ Cloudflare Workers serves the static build from `dist/`. The build copies only p
 1. Push the site to the GitHub repository's production branch.
 2. In Cloudflare, open **Workers & Pages → Create application → Import a repository**. Connect GitHub and select this repository. Create a Worker named `pomofocus-top`.
 3. Set the production branch to `main`, use the repository root, set **Build command** to `node scripts/build.mjs`, and set **Deploy command** to `npx wrangler deploy`.
-4. Test the deployed `workers.dev` site, including `/25-minute-timer/` and `/sitemap.xml`.
-5. When ready to switch traffic, open the Worker's **Settings → Domains & Routes → Add → Custom Domain** and enter `pomofocus.top`. If Cloudflare reports a conflicting DNS record or another service binding, keep a copy of the old configuration and remove only the conflicting root-host entry as part of the cutover.
+4. In the Worker's **Domains & Routes** settings, confirm that `pomofocus.top` is the production Custom Domain. Add it there when setting up the Worker for the first time.
+5. Verify the deployment at `https://pomofocus.top/`, including `/25-minute-timer/` and `/sitemap.xml`. The Wrangler configuration disables the default `workers.dev` production URL.
 
 To build locally:
 
