@@ -6,6 +6,7 @@
 
 - [Online Pomodoro Timer](https://pomofocus.top/): A full workspace for repeated focus and break sessions, with a task list, adjustable durations, and focus history saved in the browser. Defaults to 25 minutes of focus, a 5-minute short break, and a 15-minute long break after four sessions.
 - [25-Minute Timer With Alarm](https://pomofocus.top/25-minute-timer/): A single 25-minute countdown with pause, resume, reset, an optional alarm, and a fullscreen display.
+- [Aesthetic Pomodoro Timer](https://pomofocus.top/aesthetic-pomodoro-timer/): A fullscreen 25-minute focus and 5-minute break timer with a wallpaper gallery and an optional alarm.
 - [50/10 Pomodoro Timer](https://pomofocus.top/guides/50-10-pomodoro/): An interactive 50-minute focus timer followed by a 10-minute break, with a comparison to 25/5 and a worked schedule.
 
 ## Time calculators

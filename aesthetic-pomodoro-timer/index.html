@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f3ec">
+  <meta name="description" content="Start a free aesthetic Pomodoro timer with 25 minutes of focus and a 5-minute break. Choose a wallpaper for your session and go fullscreen.">
+  <title>Aesthetic Pomodoro Timer | Fullscreen 25/5 Timer | pomofocus.top</title>
+  <link rel="canonical" href="https://pomofocus.top/aesthetic-pomodoro-timer/">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/aesthetic-pomodoro-timer/scene.css">
+  <script src="/timer-theme.js" defer></script>
+  <script src="/timer-fullscreen.js" defer></script>
+  <script src="/timer-audio.js" defer></script>
+  <script src="/countdown.js" defer></script>
+  <script src="/aesthetic-pomodoro-timer/scene.js" defer></script>
+</head>
+<body>
+  <header class="site-header editorial-header quick-timer-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="pomofocus.top home"><img class="brand-icon" src="/assets/icon.svg" alt="" width="42" height="42"><span>pomofocus.top<small>POMODORO TIMER</small></span></a>
+      <nav class="site-links" aria-label="Site navigation"><a href="/">Focus timer</a><a href="/25-minute-timer/">25-minute timer</a><a href="/guides/">Guides</a></nav>
+      <label class="theme-control" hidden>Theme
+        <select data-theme-switch aria-label="Theme"><option value="day">Day</option><option value="night">Night</option></select>
+      </label>
+    </div>
+  </header>
+  <main class="aesthetic-page">
+    <div class="shell aesthetic-hero">
+      <div class="aesthetic-intro">
+        <h1>Aesthetic Pomodoro Timer</h1>
+        <p>25 minutes of focus, then a 5-minute break.</p>
+      </div>
+      <section class="aesthetic-stage" id="aesthetic-timer" data-scene="lake" data-fullscreen-timer data-countdown="25" data-break="5" data-timer-storage-key="pomofocus.aesthetic.timer" aria-label="Aesthetic Pomodoro timer">
+        <div class="aesthetic-toolbar">
+          <button type="button" class="scene-control" data-fullscreen hidden>Fullscreen</button>
+        </div>
+        <div class="aesthetic-readout">
+          <p class="aesthetic-phase" data-countdown-phase>Focus session</p>
+          <span class="aesthetic-time" role="timer" aria-live="off">25:00</span>
+          <div class="aesthetic-progress" aria-hidden="true"></div>
+          <div class="aesthetic-actions">
+            <button type="button" class="start-button" data-toggle>Start 25-minute focus</button>
+            <button type="button" class="scene-control" data-reset>Reset</button>
+          </div>
+          <p class="aesthetic-feedback" role="status"></p>
+        </div>
+        <div class="aesthetic-options">
+          <button type="button" class="scene-control wallpaper-trigger" aria-labelledby="wallpaper-button-label" aria-describedby="current-wallpaper" aria-haspopup="dialog" aria-controls="wallpaper-gallery" data-wallpaper-trigger hidden>
+            <span class="wallpaper-swatch" aria-hidden="true"></span>
+            <span id="wallpaper-button-label">Wallpapers</span>
+            <span class="wallpaper-current" id="current-wallpaper" data-wallpaper-current>Lake at dusk</span>
+          </button>
+          <div class="aesthetic-preferences" data-fullscreen-options>
+            <label><input type="checkbox" data-sound> Play an alarm</label>
+          </div>
+        </div>
+        <dialog class="wallpaper-dialog" id="wallpaper-gallery" aria-labelledby="wallpaper-heading" data-scene-picker>
+          <div class="wallpaper-header">
+            <h2 id="wallpaper-heading">Choose a wallpaper</h2>
+            <button type="button" class="scene-control" data-wallpaper-close>Close</button>
+          </div>
+          <div class="wallpaper-grid">
+            <button type="button" class="wallpaper-card" data-scene-choice="lake" aria-pressed="true">
+              <img src="/assets/wallpaper-previews/lake-dusk.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Lake at dusk</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="forest" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/forest.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Forest</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="cloud-sea" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/cloud-sea.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Sea of clouds</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="quiet-coast" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/quiet-coast.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Quiet coast</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="rainy-window" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/rainy-window.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Rainy window</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="snow-cabin" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/snow-cabin.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Snow cabin</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="moonlit-mountains" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/moonlit-mountains.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Moonlit mountains</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="sand-dunes" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/sand-dunes.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Sand dunes</span>
+            </button>
+          </div>
+        </dialog>
+      </section>
+      <noscript><p class="aesthetic-note">Enable JavaScript to start the timer and choose a wallpaper.</p></noscript>
+    </div>
+    <article class="editorial aesthetic-article">
+      <section aria-labelledby="start-aesthetic">
+        <h2 id="start-aesthetic">How to use the 25/5 timer</h2>
+        <ol>
+          <li>Open <strong>Wallpapers</strong> and pick a background, then select <strong>Start 25-minute focus</strong>.</li>
+          <li>Use <strong>Fullscreen</strong> to make the countdown easier to see. Turn on <strong>Play an alarm</strong> if you want a sound when the time runs out.</li>
+          <li>When focus ends, select <strong>Start 5-minute break</strong>. When the break ends, select <strong>Start again</strong> for the next focus session.</li>
+        </ol>
+      </section>
+      <section aria-labelledby="aesthetic-example">
+        <h2 id="aesthetic-example">Example of a 30-minute reading session</h2>
+        <p>Pick one section to read and one idea you want to explain from memory. Spend 20 minutes reading, then use the final five minutes to write that explanation without looking at the text. Start the five-minute break and step away before deciding what to read next.</p>
+        <p>For a longer study session, see the <a href="/guides/pomodoro-for-studying/">three-block study plan</a>.</p>
+      </section>
+      <section aria-labelledby="aesthetic-comparison">
+        <h2 id="aesthetic-comparison">Which Pomodoro timer fits your session?</h2>
+        <table class="comparison" aria-labelledby="aesthetic-comparison">
+          <thead><tr><th scope="col">Timer</th><th scope="col">When to use it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Aesthetic Pomodoro timer</th><td>Run a fixed 25/5 session with a fullscreen photo and an optional alarm.</td></tr>
+            <tr><th scope="row">Study With Me</th><td>Choose from its aesthetic themes and customize the timer.</td></tr>
+            <tr><th scope="row"><a href="/">Pomodoro workspace</a></th><td>Set your own intervals and track sessions for each task.</td></tr>
+            <tr><th scope="row"><a href="/25-minute-timer/">25-minute timer</a></th><td>Run one countdown with an alarm and choose when to stop.</td></tr>
+          </tbody>
+        </table>
+        <p class="comparison-note">Study With Me features checked on its public tool page on December 2, 2026.</p>
+      </section>
+      <section class="topic-faq" aria-labelledby="aesthetic-faq">
+        <h2 id="aesthetic-faq">Frequently asked questions</h2>
+        <details><summary>Does changing the wallpaper reset the timer?</summary><p>You can change the wallpaper while the countdown runs. The timer keeps its current phase and remaining time. Your browser remembers the last wallpaper you chose.</p></details>
+        <details><summary>Can I use this Pomodoro timer in fullscreen?</summary><p>Select Fullscreen in the timer. If your browser can’t open native fullscreen, the timer expands to fill the page. You can still pause, reset, or choose a wallpaper.</p></details>
+        <details><summary>Will the timer keep running if I refresh?</summary><p>Refreshing in the same tab restores your focus or break phase. A running countdown uses its saved end time and catches up when the page opens.</p></details>
+        <details><summary>Can I use the timer without an alarm?</summary><p>Yes. The alarm starts off. Turn on Play an alarm for a sound at the end of focus or break.</p></details>
+      </section>
+      <nav class="related-links site-links" aria-label="Related tools and guides">
+        <a href="#aesthetic-timer">Back to the timer</a>
+        <a href="/guides/pomodoro-technique/">Pomodoro Technique guide</a>
+        <a href="/guides/50-10-pomodoro/">Try a longer 50/10 session</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="shell site-footer"><span>pomofocus.top</span><nav class="site-links" aria-label="Footer"><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a></nav></footer>
+</body>
+</html>

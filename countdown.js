@@ -8,11 +8,12 @@ const action = panel.querySelector("[data-toggle]");
 const reset = panel.querySelector("[data-reset]");
 const sound = panel.querySelector("[data-sound]");
 const status = panel.querySelector("[role=status]");
+const phaseLabel = panel.querySelector("[data-countdown-phase]");
 const idleTitle = document.title;
 const themeSelect = document.querySelector("[data-theme-switch]");
 const alarmSelect = panel.querySelector("[data-alarm-tone]");
 const alarmStorageKey = "pomofocus.countdown25.alarm";
-const timerStorageKey = "pomofocus.countdown25.timer";
+const timerStorageKey = panel.dataset.timerStorageKey ?? (themeSelect ? "pomofocus.countdown25.timer" : null);
 
 let mode = "focus";
 let remaining = focusMinutes * 60_000;
@@ -21,28 +22,31 @@ let finished = false;
 
 
 function saveTimer() {
-  if (!themeSelect) return;
+  if (!timerStorageKey) return;
   try {
-    sessionStorage.setItem(timerStorageKey, JSON.stringify({ remaining, deadline, sound: sound.checked }));
+    sessionStorage.setItem(timerStorageKey, JSON.stringify({ mode, remaining, deadline, sound: sound.checked }));
   } catch {
     // The countdown still works when browser storage is blocked.
   }
 }
 
 function restoreTimer() {
-  if (!themeSelect) return;
+  if (!timerStorageKey) return;
   try {
     const saved = JSON.parse(sessionStorage.getItem(timerStorageKey));
-    if (!saved || !Number.isFinite(saved.remaining) || saved.remaining < 0 || saved.remaining > duration()) return;
+    if (!saved) return;
+    const savedMode = saved.mode === "break" && breakMinutes ? "break" : "focus";
+    if (!Number.isFinite(saved.remaining) || saved.remaining < 0 || saved.remaining > duration(savedMode)) return;
+    mode = savedMode;
     remaining = saved.remaining;
     deadline = Number.isFinite(saved.deadline) && saved.deadline > 0 ? saved.deadline : null;
     finished = remaining === 0 && deadline === null;
     sound.checked = saved.sound !== false;
     if (deadline) {
-      status.textContent = "Timer running.";
+      status.textContent = mode === "break" ? "Break in progress." : "Timer running.";
       tick();
     } else if (finished) {
-      status.textContent = "Time is up.";
+      status.textContent = mode === "break" ? "Break complete." : "Time is up.";
     } else if (remaining < duration()) {
       status.textContent = "Paused.";
     }
@@ -55,14 +59,16 @@ function enableAlarm() {
   if (sound.checked) timerAudio.enable();
 }
 
-function duration() {
-  return (mode === "focus" ? focusMinutes : breakMinutes) * 60_000;
+function duration(phase = mode) {
+  return (phase === "focus" ? focusMinutes : breakMinutes) * 60_000;
 }
 
 function render() {
   const seconds = Math.ceil(remaining / 1000);
   const time = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
   display.textContent = time;
+  const phase = mode === "break" ? "Short break" : "Focus session";
+  if (phaseLabel && phaseLabel.textContent !== phase) phaseLabel.textContent = phase;
   panel.style.setProperty("--remaining", remaining / duration() * 100 + "%");
   action.textContent = deadline ? "Pause" : finished ? "Start again" :
     remaining < duration() ? "Resume" : mode === "break" ? "Start " + breakMinutes + "-minute break" :
