@@ -528,6 +528,10 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
 .workspace-stacked .add-form { margin-top: 11px; background: var(--surface); }
 .workspace-stacked .empty-tasks { min-height: 0; justify-items: start; padding: 9px 2px 0; text-align: left; }
 .workspace-stacked .empty-tasks p { color: var(--muted); font-weight: 400; font-size: 12px; }
+.task-plan { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.task-plan div { display: flex; align-items: baseline; gap: 6px; }
+.task-plan dt { color: var(--muted); font-size: 12px; }
+.task-plan dd { margin: 0; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .task-templates { margin-top: 12px; border-top: 1px solid var(--border); padding-block: 8px 0; }
 .task-templates summary { cursor: pointer; font-size: 13px; font-weight: 650; }
 .template-list { list-style: none; padding: 0; margin: 0; }

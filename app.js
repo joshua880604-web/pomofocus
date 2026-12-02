@@ -11,6 +11,7 @@ const icon = (name) => '<svg aria-hidden="true"><use href="#icon-' + name + '"/>
 const dateFormatter = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", weekday: "long" });
 const reportRangeFormatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
 const historyFormatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+const finishTimeFormatter = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });
 const weekdayFormatter = new Intl.DateTimeFormat("en-US", { weekday: "short" });
 const idleTitle = document.title;
 const quantity = (amount, unit) => amount + " " + (amount === 1 ? unit : unit + "s");
@@ -30,6 +31,7 @@ let state = loadState();
 let editingTaskId = null;
 let toastTimeout;
 let renderedDay;
+let renderedPlanMinute;
 
 function makeTimer(mode, preferences) {
   const duration = preferences[mode] * 60_000;
@@ -76,8 +78,8 @@ function timeText(remaining) {
   return String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
 }
 
-function remainingTime() {
-  return state.timer.deadline === null ? state.timer.remaining : Math.max(0, state.timer.deadline - Date.now());
+function remainingTime(now = Date.now()) {
+  return state.timer.deadline === null ? state.timer.remaining : Math.max(0, state.timer.deadline - now);
 }
 
 function renderTime() {
@@ -124,6 +126,7 @@ function renderTimer() {
   const action = running ? "Pause" : remaining < duration ? "Resume" : mode === "focus" ? "Start focus" : "Start break";
   toggleTimer.innerHTML = icon(running ? "pause" : "play") + "<span>" + action + "</span>";
   renderTime();
+  renderTaskPlan();
 }
 
 function enableAudio() {
@@ -134,9 +137,56 @@ function setMode(mode) {
   state.timer = makeTimer(mode, state.preferences);
 }
 
+function breakAfterFocus(cycle) {
+  return cycle >= state.preferences.interval ? "longBreak" : "shortBreak";
+}
+
 function nextMode() {
-  if (state.timer.mode !== "focus") return "focus";
-  return state.cycle >= state.preferences.interval ? "longBreak" : "shortBreak";
+  return state.timer.mode === "focus" ? breakAfterFocus(state.cycle) : "focus";
+}
+
+function plannedDuration(now, sessions, hasPlannedTask) {
+  const { timer, preferences } = state;
+  let cycle = state.cycle;
+  let elapsed = remainingTime(now);
+
+  if (timer.mode === "focus") {
+    const isFresh = timer.deadline === null && timer.remaining === timer.duration;
+    if (isFresh || hasPlannedTask) sessions -= 1;
+    if (sessions === 0) return elapsed;
+    cycle += 1;
+    const breakMode = breakAfterFocus(cycle);
+    elapsed += preferences[breakMode] * 60_000;
+    if (breakMode === "longBreak") cycle = 0;
+  } else if (timer.mode === "longBreak") {
+    cycle = 0;
+  }
+
+  // Schedule breaks between the remaining sessions, with no break after the last one.
+  const breaks = sessions - 1;
+  const longBreaks = Math.floor((Math.min(cycle, preferences.interval - 1) + breaks) / preferences.interval);
+  const minutes = sessions * preferences.focus + (breaks - longBreaks) * preferences.shortBreak + longBreaks * preferences.longBreak;
+  return elapsed + minutes * 60_000;
+}
+
+function renderTaskPlan(now = Date.now()) {
+  renderedPlanMinute = Math.floor(now / 60_000);
+  let sessions = 0;
+  let hasPlannedTask = false;
+  for (const task of state.tasks) {
+    if (task.done || task.completed >= task.estimate) continue;
+    sessions += task.estimate - task.completed;
+    if (task.id === state.activeTaskId) hasPlannedTask = true;
+  }
+
+  byId("task-plan").hidden = sessions === 0;
+  if (sessions === 0) return;
+  const finish = new Date(Math.ceil((now + plannedDuration(now, sessions, hasPlannedTask)) / 60_000) * 60_000);
+  const format = dayKey(finish) === dayKey(new Date(now)) ? finishTimeFormatter : historyFormatter;
+  const time = byId("planned-finish");
+  byId("planned-sessions").textContent = sessions;
+  time.dateTime = finish.toISOString();
+  time.textContent = format.format(finish);
 }
 
 function advanceTimer(finished) {
@@ -167,12 +217,14 @@ function advanceTimer(finished) {
 }
 
 function tick() {
-  if (state.timer.deadline !== null && remainingTime() === 0) {
+  const now = Date.now();
+  if (state.timer.deadline !== null && remainingTime(now) === 0) {
     advanceTimer(true);
   } else if (state.timer.deadline !== null) {
     renderTime();
   }
-  if (dayKey(new Date()) !== renderedDay) renderActivity();
+  if (Math.floor(now / 60_000) !== renderedPlanMinute) renderTaskPlan(now);
+  if (dayKey(new Date(now)) !== renderedDay) renderActivity();
 }
 
 function toggleCountdown() {

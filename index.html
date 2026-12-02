@@ -105,6 +105,10 @@
             <p>Add a task to track how many focus sessions it takes.</p>
           </div>
           <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+          <dl class="task-plan" id="task-plan" hidden>
+            <div><dt>Sessions left</dt><dd id="planned-sessions"></dd></div>
+            <div><dt>Estimated finish</dt><dd><time id="planned-finish"></time></dd></div>
+          </dl>
           <details class="task-templates">
             <summary>Task templates</summary>
             <p class="dialog-hint" id="empty-templates">To reuse a task, open its edit menu and choose Save as template.</p>
@@ -141,6 +145,7 @@
           <li><strong>Start focus.</strong> Keep working on the selected task until the timer ends. Completed focus sessions appear in the Focus report and count toward the selected task. If you estimated three sessions and finished two, the timer shows “2 of 3 planned sessions complete.”</li>
           <li><strong>Take the break.</strong> Start the suggested break when you are ready. Use Settings to change durations or let the next phase start automatically.</li>
         </ol>
+        <p>The task list shows when you could finish the remaining planned sessions, including scheduled breaks. The estimate assumes you resume or start now and take each break as scheduled.</p>
         <p>For a walkthrough of your first cycle, read the <a href="/guides/pomodoro-technique/">Pomodoro Technique guide</a>.</p>
       </section>
       <section aria-labelledby="focus-examples">
