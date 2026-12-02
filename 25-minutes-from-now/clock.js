@@ -1,10 +1,11 @@
 "use strict";
 
 const clockCalculation = document.getElementById("clock-calculation");
+const adjustmentMinutes = Number(clockCalculation.dataset.offsetMinutes ?? 25);
 const localTime = document.getElementById("local-time");
 const localDate = document.getElementById("local-date");
-const futureTime = document.getElementById("future-time");
-const futureDate = document.getElementById("future-date");
+const resultTime = clockCalculation.querySelector("[data-clock-result-time], #future-time");
+const resultDate = clockCalculation.querySelector("[data-clock-result-date], #future-date");
 const localZone = document.getElementById("local-zone");
 
 const timeFormat = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });
@@ -26,7 +27,7 @@ function updateTimes() {
   clearTimeout(refresh);
   const now = Date.now();
   showTime(localTime, localDate, new Date(now));
-  showTime(futureTime, futureDate, new Date(now + 25 * minuteMs));
+  showTime(resultTime, resultDate, new Date(now + adjustmentMinutes * minuteMs));
   refresh = setTimeout(updateTimes, minuteMs - now % minuteMs);
 }
 

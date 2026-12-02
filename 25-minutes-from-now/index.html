@@ -25,11 +25,11 @@
   <main class="editorial">
     <h1>25 minutes from now</h1>
     <p class="lede">Find the time and date 25 minutes ahead using your device’s local clock.</p>
-    <section class="clock-calculation paper-card" id="clock-calculation" aria-label="Local time calculation" hidden>
+    <section class="clock-calculation paper-card" id="clock-calculation" data-offset-minutes="25" aria-label="Local time calculation" hidden>
       <dl class="clock-results">
         <div>
           <dt>In 25 minutes</dt>
-          <dd><time id="future-time"></time><span id="future-date"></span></dd>
+          <dd><time id="future-time" data-clock-result-time></time><span id="future-date" data-clock-result-date></span></dd>
         </div>
         <div>
           <dt>Current time</dt>
@@ -54,6 +54,9 @@
       <details><summary>Which time zone does the calculator use?</summary><p>It uses the time zone set on your device. Check your system time and time zone if the result looks unexpected.</p></details>
       <details><summary>What happens when the clocks change?</summary><p>The result is 25 elapsed minutes ahead, then displayed in your local time zone. If daylight saving time changes during that interval, the time and offset shown will reflect the change.</p></details>
     </section>
+    <nav class="related-links site-links" aria-label="Related tools">
+      <a href="/25-minutes-ago/">Find what time it was 25 minutes ago</a>
+    </nav>
   </main>
   <footer class="shell site-footer"><span>pomofocus.top</span><nav class="site-links" aria-label="Footer"><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a></nav></footer>
 </body>

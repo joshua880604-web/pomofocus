@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f3ec">
+  <meta name="description" content="What time was it 25 minutes ago? See the date and time in your local time zone, with examples for crossing the hour or midnight.">
+  <title>25 Minutes Ago | What Time Was It? | pomofocus.top</title>
+  <link rel="canonical" href="https://pomofocus.top/25-minutes-ago/">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/timer-theme.js" defer></script>
+  <script src="/25-minutes-from-now/clock.js" defer></script>
+</head>
+<body>
+  <header class="site-header editorial-header quick-timer-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="pomofocus.top home"><img class="brand-icon" src="/assets/icon.svg" alt="" width="42" height="42"><span>pomofocus.top<small>POMODORO TIMER</small></span></a>
+      <nav class="site-links" aria-label="Site navigation"><a href="/">Focus timer</a><a href="/25-minute-timer/">25-minute timer</a><a href="/guides/">Guides</a></nav>
+      <label class="theme-control" hidden>Theme
+        <select data-theme-switch aria-label="Theme"><option value="day">Day</option><option value="night">Night</option></select>
+      </label>
+    </div>
+  </header>
+  <main class="editorial">
+    <h1>25 minutes ago</h1>
+    <p class="lede">See what time it was 25 minutes ago in your device’s local time zone.</p>
+    <section class="clock-calculation paper-card" id="clock-calculation" data-offset-minutes="-25" aria-label="Local time calculation" hidden>
+      <dl class="clock-results">
+        <div>
+          <dt>25 minutes ago</dt>
+          <dd><time data-clock-result-time></time><span data-clock-result-date></span></dd>
+        </div>
+        <div>
+          <dt>Current time</dt>
+          <dd><time id="local-time"></time><span id="local-date"></span></dd>
+        </div>
+      </dl>
+      <p class="clock-zone" id="local-zone"></p>
+    </section>
+    <noscript><p>Enable JavaScript for the live result, or subtract 25 minutes from your current time using the examples below.</p></noscript>
+
+    <section aria-labelledby="calculate-time">
+      <h2 id="calculate-time">How to calculate 25 minutes ago</h2>
+      <p>Subtract 25 minutes from your current time. If the minute is less than 25, go back one hour and add 60 to the minute before subtracting. If you go back past midnight, use the previous date.</p>
+    </section>
+    <section aria-labelledby="clock-examples">
+      <h2 id="clock-examples">Examples across the hour and midnight</h2>
+      <table class="comparison" aria-labelledby="clock-examples">
+        <thead><tr><th scope="col">Current time</th><th scope="col">25 minutes earlier</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2:45 PM</th><td>2:20 PM on the same day</td></tr>
+          <tr><th scope="row">2:10 PM</th><td>1:45 PM on the same day</td></tr>
+          <tr><th scope="row">12:10 AM</th><td>11:45 PM on the previous day</td></tr>
+        </tbody>
+      </table>
+      <p>If a message says it arrived 25 minutes ago and it’s now 12:10 AM, record the arrival as 11:45 PM on yesterday’s date.</p>
+    </section>
+    <section aria-labelledby="tool-comparison">
+      <h2 id="tool-comparison">Choose a minutes-ago calculator</h2>
+      <table class="comparison" aria-labelledby="tool-comparison">
+        <thead><tr><th scope="col">Tool</th><th scope="col">When to use it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">pomofocus.top</th><td>See the local time and date exactly 25 minutes ago as soon as you open the page.</td></tr>
+          <tr><th scope="row">DQYDJ Minutes Ago Calculator</th><td>Enter a custom number of minutes to look up a different offset.</td></tr>
+        </tbody>
+      </table>
+      <p class="comparison-note">Custom offset checked on DQYDJ’s public calculator on December 2, 2026.</p>
+    </section>
+    <section class="topic-faq" aria-labelledby="clock-faq">
+      <h2 id="clock-faq">Frequently asked questions</h2>
+      <details><summary>Which time zone does the calculator use?</summary><p>It uses your device’s time zone. The calculation shows the date and UTC offset next to each time, so you can check which local date the result belongs to.</p></details>
+      <details><summary>What happens if daylight saving time changed?</summary><p>The calculator goes back 25 elapsed minutes, then displays that instant in your device’s time zone. If the clocks changed in that interval, the two UTC offsets can differ.</p></details>
+      <details><summary>How often does the result update?</summary><p>The displayed times update at the start of each minute and when you return to the tab.</p></details>
+    </section>
+    <nav class="related-links site-links" aria-label="Related tools">
+      <a href="/25-minutes-from-now/">Find what time it will be in 25 minutes</a>
+      <a href="/25-minute-timer/">Start a 25-minute countdown</a>
+    </nav>
+  </main>
+  <footer class="shell site-footer"><span>pomofocus.top</span><nav class="site-links" aria-label="Footer"><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a></nav></footer>
+</body>
+</html>

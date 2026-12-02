@@ -13,6 +13,7 @@ const publicPaths = [
   "assets",
   "25-minute-timer",
   "25-minutes-from-now",
+  "25-minutes-ago",
   "guides",
   "privacy",
   "robots.txt",
