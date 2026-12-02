@@ -126,6 +126,7 @@ h2 { font-size: 19px; line-height: 1.3; font-weight: 720; }
 .task-check svg { width: 14px; height: 14px; }
 .task-item.done .task-check { background: var(--pine); color: #fff; border-color: var(--pine); }
 .task-select { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: left; background: transparent; border: 0; padding: 5px 2px; font-size: 13px; }
+.task-project { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .task-item.done .task-select { color: var(--muted); text-decoration: line-through; }
 .task-progress { white-space: nowrap; font-size: 11px; color: var(--muted); }
 .task-edit { flex: 0 0 28px; height: 28px; background: transparent; color: var(--muted); border: 0; }
@@ -171,6 +172,7 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
 .record-list li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 13px; overflow-wrap: anywhere; }
 .record-list time, .empty-records { color: var(--muted); font-size: 12px; }
 .record-list time { flex-shrink: 0; }
+.report-project-list li > span:last-child { color: var(--muted); text-align: end; flex-shrink: 0; }
 .toast { position: fixed; z-index: 1; bottom: 22px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 30px); padding: 11px 17px; border-radius: 10px; background: var(--pine); color: white; font-size: 13px; box-shadow: 0 6px 24px #17281d42; }
 
 @media (max-width: 920px) {

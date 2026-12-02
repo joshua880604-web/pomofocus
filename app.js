@@ -196,7 +196,7 @@ function advanceTimer(finished) {
   const { mode, deadline, duration } = state.timer;
   if (finished && mode === "focus") {
     const task = state.tasks.find((item) => item.id === state.activeTaskId);
-    state.sessions.push({ endedAt: deadline, duration, taskTitle: task?.title ?? "" });
+    state.sessions.push({ endedAt: deadline, duration, taskTitle: task?.title ?? "", project: task?.project ?? "" });
     if (task) task.completed += 1;
     state.cycle = Math.min(state.cycle + 1, state.preferences.interval);
   }
@@ -282,6 +282,14 @@ function renderTasks() {
     check.setAttribute("aria-label", (task.done ? "Reopen " : "Complete ") + task.title);
     check.setAttribute("aria-pressed", String(task.done));
     select.textContent = task.title;
+    if (task.project) {
+      const project = document.createElement("small");
+      project.className = "task-project";
+      project.textContent = task.project;
+      select.append(project);
+      select.setAttribute("aria-label", task.title);
+      select.setAttribute("aria-description", "Project " + task.project);
+    }
     select.setAttribute("aria-pressed", String(selected));
     select.disabled = task.done;
     progress.textContent = task.completed + " / " + task.estimate;
@@ -311,6 +319,7 @@ function renderTemplates() {
     row.dataset.title = template.title;
     name.textContent = template.title;
     estimate.textContent = quantity(template.estimate, "planned session");
+    if (template.project) estimate.textContent += " · " + template.project;
     name.append(estimate);
     for (const [button, action, label] of [[add, "add", "Add"], [remove, "remove", "Remove"]]) {
       button.type = "button";
@@ -417,6 +426,7 @@ function renderRecords() {
   const daily = new Map();
   const months = new Map();
   const groups = new Map();
+  const projects = new Map();
   let earliest;
   let minutes = 0;
   let count = 0;
@@ -439,6 +449,11 @@ function renderRecords() {
     group.minutes += sessionMinutes;
     group.sessions.push(session);
     groups.set(task, group);
+    const project = session.project || "";
+    const projectTotal = projects.get(project) ?? { minutes: 0, sessions: 0 };
+    projectTotal.minutes += sessionMinutes;
+    projectTotal.sessions += 1;
+    projects.set(project, projectTotal);
   }
 
   const currentMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
@@ -501,21 +516,40 @@ function renderRecords() {
     entries.append(empty);
   }
   tasks.replaceChildren(entries);
+  renderReportProjects(projects);
 }
 
-function csvTaskName(title) {
-  // Spreadsheet apps can interpret some task names as formulas.
-  if (/^[\t\r\n]|^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/u.test(title)) title = "'" + title;
-  return '"' + title.replaceAll('"', '""') + '"';
+function renderReportProjects(projects) {
+  const section = byId("report-projects");
+  section.hidden = ![...projects.keys()].some(Boolean);
+  const rows = document.createDocumentFragment();
+  if (!section.hidden) {
+    for (const [project, { minutes, sessions }] of [...projects].sort((a, b) => b[1].minutes - a[1].minutes)) {
+      const row = document.createElement("li");
+      const name = document.createElement("span");
+      const total = document.createElement("span");
+      name.textContent = project || "No project";
+      total.textContent = quantity(minutes, "minute") + " · " + quantity(sessions, "session");
+      row.append(name, total);
+      rows.append(row);
+    }
+  }
+  byId("report-project-list").replaceChildren(rows);
+}
+
+function csvText(value) {
+  // Spreadsheet apps can interpret text fields as formulas.
+  if (/^[\t\r\n]|^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/u.test(value)) value = "'" + value;
+  return '"' + value.replaceAll('"', '""') + '"';
 }
 
 function downloadReport() {
   const { period, now, firstDay, tomorrow } = reportWindow();
-  const rows = ["Completed at (UTC),Local date,Focus minutes,Task"];
+  const rows = ["Completed at (UTC),Local date,Focus minutes,Task,Project"];
   for (const session of state.sessions.toReversed()) {
     const date = new Date(session.endedAt);
     if (!(date < tomorrow) || (firstDay && date < firstDay)) continue;
-    rows.push([date.toISOString(), dayKey(date), session.duration / 60_000, csvTaskName(session.taskTitle || "Open focus")].join(","));
+    rows.push([date.toISOString(), dayKey(date), session.duration / 60_000, csvText(session.taskTitle || "Open focus"), csvText(session.project || "")].join(","));
   }
   if (rows.length === 1) return;
 
@@ -553,7 +587,8 @@ function validateBackup(data) {
 
   const inRange = (value, min, max) => Number.isSafeInteger(value) && value >= min && value <= max;
   const validTitle = (title) => typeof title === "string" && title.length <= 100 && title.trim().length > 0;
-  const validPlan = (item) => validTitle(item?.title) && inRange(item.estimate, 1, 99);
+  const validProject = (project) => project === undefined || project === "" || validTitle(project);
+  const validPlan = (item) => validTitle(item?.title) && inRange(item.estimate, 1, 99) && validProject(item.project);
   const taskIds = new Set();
   for (const task of tasks) {
     if (!validPlan(task) || typeof task.id !== "string" || !task.id || taskIds.has(task.id) ||
@@ -563,7 +598,8 @@ function validateBackup(data) {
   if (!templates.every(validPlan) || new Set(templates.map(({ title }) => title)).size !== templates.length) return null;
   for (const session of sessions) {
     if (!inRange(session?.endedAt, 0, 8_640_000_000_000_000) || typeof session.duration !== "number" ||
-        !inRange(session.duration / 60_000, 1, 180) || !(session.taskTitle === "" || validTitle(session.taskTitle))) return null;
+        !inRange(session.duration / 60_000, 1, 180) || !(session.taskTitle === "" || validTitle(session.taskTitle)) ||
+        !validProject(session.project)) return null;
   }
 
   const preferences = {};
@@ -656,9 +692,9 @@ for (const button of document.querySelectorAll(".mode-button")) {
   });
 }
 
-function addTask(title, estimate) {
+function addTask(title, estimate, project = "") {
   const id = crypto.randomUUID?.() ?? Math.random().toString(36).slice(2);
-  state.tasks.push({ id, title, estimate, completed: 0, done: false });
+  state.tasks.push({ id, title, estimate, project, completed: 0, done: false });
   state.activeTaskId ??= id;
   save();
   renderTasks();
@@ -686,7 +722,7 @@ templateList.addEventListener("click", (event) => {
   const template = state.templates.find((item) => item.title === title);
   if (!template) return;
   if (button.dataset.templateAction === "add") {
-    addTask(template.title, template.estimate);
+    addTask(template.title, template.estimate, template.project);
     announce("Task added from template.");
   } else {
     state.templates = state.templates.filter((item) => item !== template);
@@ -706,6 +742,13 @@ taskList.addEventListener("click", (event) => {
     editingTaskId = task.id;
     editForm.elements.taskTitle.value = task.title;
     editForm.elements.estimate.value = task.estimate;
+    editForm.elements.project.value = task.project ?? "";
+    const projects = new Set();
+    for (const entries of [state.tasks, state.templates, state.sessions]) {
+      for (const { project } of entries) if (project) projects.add(project);
+    }
+    const options = [...projects].sort((a, b) => a.localeCompare(b)).map((project) => new Option(project, project));
+    byId("project-names").replaceChildren(...options);
     byId("template-feedback").textContent = "";
     taskDialog.showModal();
     return;
@@ -725,14 +768,14 @@ function readTaskDraft() {
   const title = editForm.elements.taskTitle.value.trim();
   if (!title) editForm.elements.taskTitle.value = "";
   if (!editForm.reportValidity()) return null;
-  return { title, estimate: Number(editForm.elements.estimate.value) };
+  return { title, estimate: Number(editForm.elements.estimate.value), project: editForm.elements.project.value.trim() };
 }
 
 byId("save-template").addEventListener("click", () => {
   const draft = readTaskDraft();
   if (!draft) return;
   const existing = state.templates.find((item) => item.title === draft.title);
-  if (existing) existing.estimate = draft.estimate;
+  if (existing) Object.assign(existing, draft);
   else state.templates.push(draft);
   save();
   renderTemplates();

@@ -141,7 +141,7 @@
         <h2 id="how-to-focus">How to use the Pomodoro timer</h2>
         <p>pomofocus.top runs timed focus sessions and breaks. The default rhythm is 25 minutes of focus, a 5-minute short break, and a 15-minute long break after four completed sessions.</p>
         <ol>
-          <li><strong>Pick one task.</strong> Add it to the task list and select it, or start an open focus session. Edit a task to set its estimated number of sessions or save it as a template for next time.</li>
+          <li><strong>Pick one task.</strong> Add it to the task list and select it, or start an open focus session. Edit a task to estimate sessions, assign it to a project, or save it as a template.</li>
           <li><strong>Start focus.</strong> Keep working on the selected task until the timer ends. Completed focus sessions appear in the Focus report and count toward the selected task. If you estimated three sessions and finished two, the timer shows “2 of 3 planned sessions complete.”</li>
           <li><strong>Take the break.</strong> Start the suggested break when you are ready. Use Settings to change durations or let the next phase start automatically.</li>
         </ol>
@@ -254,6 +254,10 @@
       <p class="empty-records" id="report-chart-empty" hidden>Months with completed sessions will appear here.</p>
       <h3>Time by task</h3>
       <div id="report-tasks"></div>
+      <section id="report-projects" aria-labelledby="report-projects-title" hidden>
+        <h3 id="report-projects-title">Time by project</h3>
+        <ul class="record-list report-project-list" id="report-project-list"></ul>
+      </section>
       <p class="dialog-hint">Reports use completed focus sessions saved in this browser.</p>
     </div>
   </dialog>
@@ -265,6 +269,8 @@
         <button type="button" class="close-button" data-close aria-label="Close task editor"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
       </div>
       <label class="stacked-field">Task name<input type="text" name="taskTitle" maxlength="100" required></label>
+      <label class="stacked-field">Project (optional)<input type="text" name="project" list="project-names" maxlength="100" autocomplete="off"></label>
+      <datalist id="project-names"></datalist>
       <label class="setting-row">Estimated focus sessions<input type="number" name="estimate" min="1" max="99" required></label>
       <div class="setting-row">
         <button type="button" class="outline-button" id="save-template">Save as template</button>
