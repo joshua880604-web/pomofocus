@@ -567,13 +567,17 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
 .report-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .report-section-heading span { color: var(--muted); font-size: 12px; }
 .report-chart { display: grid; grid-template-columns: repeat(var(--report-days, 7), minmax(0, 1fr)); gap: 4px; padding-bottom: 20px; }
+.report-chart.is-monthly { grid-template-columns: repeat(var(--report-days, 1), minmax(62px, 1fr)); overflow-x: auto; }
 .report-bar { position: relative; display: flex; align-items: flex-end; height: 88px; background: #e9f0e7; border-radius: 3px; }
 .report-bar span { width: 100%; border-radius: 3px; background: #36724d; }
 .report-bar.is-today { background: #dbe8db; }
-.report-bar[data-day]::after { content: attr(data-day); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 11px; }
+.report-bar[data-day]::after { content: attr(data-day); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 11px; white-space: nowrap; }
 .report-bar.is-today::after { color: var(--ink); font-weight: 700; }
 #report-tasks details { padding-block: 10px; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
 #report-tasks summary { cursor: pointer; font-size: 13px; font-weight: 650; }
+.workspace-backup { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }
+.workspace-backup summary { cursor: pointer; font-size: 13px; font-weight: 650; }
+.backup-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 @media (max-width: 480px) {
   .report-masthead, .report-body { padding-inline: 14px; }
   .report-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }

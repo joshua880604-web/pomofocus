@@ -211,6 +211,16 @@
       <p class="dialog-hint">New durations apply at the next phase. Reset the timer to apply them immediately.</p>
       <div class="dialog-actions"><button type="button" class="outline-button" data-close>Cancel</button><button type="submit" class="primary-button">Save settings</button></div>
     </form>
+    <details class="workspace-backup">
+      <summary>Workspace backup</summary>
+      <p class="dialog-hint">Back up tasks, templates, focus records, and timer settings. Restoring a backup replaces these items in this browser and resets the running timer.</p>
+      <div class="backup-actions">
+        <button class="outline-button" type="button" id="download-backup">Download backup</button>
+        <button class="outline-button" type="button" id="choose-backup">Restore backup</button>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="dialog-hint" id="backup-status" role="status" hidden></p>
+    </details>
   </dialog>
 
   <dialog id="records-dialog" class="dialog report-dialog" aria-labelledby="records-title">
@@ -223,7 +233,7 @@
         <p id="report-date-range"></p>
         <div class="report-actions">
           <label class="visually-hidden" for="report-period">Report period</label>
-          <select id="report-period"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+          <select id="report-period"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="all">All time</option></select>
           <button type="button" class="outline-button" id="download-report" disabled>Download CSV</button>
         </div>
       </div>
@@ -237,10 +247,11 @@
         <div><dt>Current streak</dt><dd id="report-streak"></dd></div>
       </dl>
       <div class="report-section-heading">
-        <h3>Daily focus</h3>
+        <h3 id="report-chart-title">Daily focus</h3>
         <span id="report-peak"></span>
       </div>
       <div id="report-chart" class="report-chart" role="img" aria-label="Daily focus minutes"></div>
+      <p class="empty-records" id="report-chart-empty" hidden>Months with completed sessions will appear here.</p>
       <h3>Time by task</h3>
       <div id="report-tasks"></div>
       <p class="dialog-hint">Reports use completed focus sessions saved in this browser.</p>

@@ -1,6 +1,7 @@
 "use strict";
 
 const storageKey = "kejian.workspace.v1";
+const backupFormat = "pomofocus-workspace";
 const defaults = {
   focus: 25, shortBreak: 5, longBreak: 15, interval: 4,
   autoBreak: false, autoFocus: false, sound: true, soundTone: "classic",
@@ -10,6 +11,8 @@ const byId = (id) => document.getElementById(id);
 const icon = (name) => '<svg aria-hidden="true"><use href="#icon-' + name + '"/></svg>';
 const dateFormatter = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", weekday: "long" });
 const reportRangeFormatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+const reportFullRangeFormatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+const reportMonthFormatter = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" });
 const historyFormatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 const finishTimeFormatter = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });
 const weekdayFormatter = new Intl.DateTimeFormat("en-US", { weekday: "short" });
@@ -372,16 +375,49 @@ function renderActivity() {
 }
 
 function reportWindow() {
-  const period = Number(byId("report-period").value);
+  const selected = byId("report-period").value;
+  const period = selected === "all" ? null : Number(selected);
   const now = new Date();
   const dateAt = (offset) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
-  return { period, now, dateAt, firstDay: dateAt(1 - period), tomorrow: dateAt(1) };
+  return { period, now, dateAt, firstDay: period === null ? null : dateAt(1 - period), tomorrow: dateAt(1) };
+}
+
+function renderReportChart(buckets, monthly) {
+  const chart = byId("report-chart");
+  const peak = buckets.reduce((max, item) => Math.max(max, item.minutes), 0);
+  byId("report-chart-title").textContent = monthly ? "Monthly focus" : "Daily focus";
+  byId("report-peak").textContent = peak > 0 ? "Peak " + peak + " min" : "";
+  byId("report-chart-empty").hidden = buckets.length > 0;
+  chart.hidden = buckets.length === 0;
+  chart.tabIndex = monthly ? 0 : -1;
+  chart.classList.toggle("is-monthly", monthly);
+  chart.style.setProperty("--report-days", Math.max(1, buckets.length));
+  const bars = document.createDocumentFragment();
+  const labels = [];
+  for (const { label, shortLabel, minutes, current } of buckets) {
+    const description = label + ": " + quantity(minutes, "minute");
+    labels.push(description);
+    const bar = document.createElement("div");
+    bar.className = "report-bar";
+    bar.classList.toggle("is-today", current);
+    bar.title = description;
+    const fill = document.createElement("span");
+    fill.style.height = peak ? minutes / peak * 100 + "%" : "0%";
+    bar.append(fill);
+    if (shortLabel) bar.dataset.day = shortLabel;
+    bars.append(bar);
+  }
+  chart.setAttribute("aria-label", (monthly ? "Focus minutes by active month. " : "Daily focus minutes. ") + labels.join(". "));
+  chart.replaceChildren(bars);
 }
 
 function renderRecords() {
   const { period, now, dateAt, firstDay, tomorrow } = reportWindow();
+  const monthly = period === null;
   const daily = new Map();
+  const months = new Map();
   const groups = new Map();
+  let earliest;
   let minutes = 0;
   let count = 0;
   for (const session of state.sessions.toReversed()) {
@@ -390,7 +426,12 @@ function renderRecords() {
     const key = dayKey(date);
     const sessionMinutes = session.duration / 60_000;
     daily.set(key, (daily.get(key) ?? 0) + sessionMinutes);
-    if (date < firstDay) continue;
+    if (firstDay && date < firstDay) continue;
+    if (monthly) {
+      if (!earliest || date < earliest) earliest = date;
+      const month = new Date(date.getFullYear(), date.getMonth(), 1).getTime();
+      months.set(month, (months.get(month) ?? 0) + sessionMinutes);
+    }
     minutes += sessionMinutes;
     count += 1;
     const task = session.taskTitle || "";
@@ -400,36 +441,28 @@ function renderRecords() {
     groups.set(task, group);
   }
 
-  const days = Array.from({ length: period }, (_, index) => dateAt(index + 1 - period));
-  let activeDays = 0;
+  const currentMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const buckets = monthly
+    ? [...months.entries()].sort(([a], [b]) => a - b).map(([month, minutes]) => {
+      const label = reportMonthFormatter.format(month);
+      return { label, shortLabel: label, minutes, current: month === currentMonth };
+    })
+    : Array.from({ length: period }, (_, index) => {
+      const date = dateAt(index + 1 - period);
+      const current = index === period - 1;
+      const showDay = period === 7 || (index % 7 === 0 && index < period - 4) || current;
+      return { label: dateFormatter.format(date), shortLabel: showDay ? date.getDate() : "", minutes: daily.get(dayKey(date)) ?? 0, current };
+    });
+  const activeDays = monthly ? daily.size : buckets.filter(({ minutes }) => minutes > 0).length;
   let streak = 0;
   const streakStart = daily.has(dayKey(now)) ? 0 : -1;
   while (daily.has(dayKey(dateAt(streakStart - streak)))) streak += 1;
-  const chart = byId("report-chart");
-  const peak = Math.max(0, ...days.map((date) => daily.get(dayKey(date)) ?? 0));
-  byId("report-date-range").textContent = reportRangeFormatter.formatRange(firstDay, now);
-  byId("report-peak").textContent = peak > 0 ? "Peak " + peak + " min" : "";
-  const bars = document.createDocumentFragment();
-  const labels = [];
-  for (const [index, date] of days.entries()) {
-    const total = daily.get(dayKey(date)) ?? 0;
-    if (total > 0) activeDays += 1;
-    const label = dateFormatter.format(date) + ": " + quantity(total, "minute");
-    labels.push(label);
-    const bar = document.createElement("div");
-    bar.className = "report-bar";
-    bar.classList.toggle("is-today", index === period - 1);
-    bar.title = label;
-    const fill = document.createElement("span");
-    fill.style.height = peak ? total / peak * 100 + "%" : "0%";
-    bar.append(fill);
-    if (period === 7 || (index % 7 === 0 && index < period - 4) || index === period - 1) bar.dataset.day = date.getDate();
-    bars.append(bar);
-  }
-  chart.style.setProperty("--report-days", period);
-  chart.setAttribute("aria-label", "Daily focus minutes. " + labels.join(". "));
-  chart.replaceChildren(bars);
-  byId("report-summary").textContent = quantity(count, "completed session") + " in the last " + period + " days";
+  const earliestDay = earliest && new Date(earliest.getFullYear(), earliest.getMonth(), earliest.getDate());
+  byId("report-date-range").textContent = monthly
+    ? (earliestDay ? reportFullRangeFormatter.formatRange(earliestDay, now) : "All time")
+    : reportRangeFormatter.formatRange(firstDay, now);
+  renderReportChart(buckets, monthly);
+  byId("report-summary").textContent = quantity(count, "completed session") + (monthly ? " overall" : " in the last " + period + " days");
   byId("report-time").textContent = minutes + " min";
   byId("report-sessions").textContent = count;
   byId("download-report").disabled = count === 0;
@@ -481,20 +514,107 @@ function downloadReport() {
   const rows = ["Completed at (UTC),Local date,Focus minutes,Task"];
   for (const session of state.sessions.toReversed()) {
     const date = new Date(session.endedAt);
-    if (!(date >= firstDay && date < tomorrow)) continue;
+    if (!(date < tomorrow) || (firstDay && date < firstDay)) continue;
     rows.push([date.toISOString(), dayKey(date), session.duration / 60_000, csvTaskName(session.taskTitle || "Open focus")].join(","));
   }
   if (rows.length === 1) return;
 
-  const file = new Blob(["\uFEFF", rows.join("\r\n"), "\r\n"], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(file);
+  const scope = period === null ? "all-time" : period + "-days";
+  downloadFile("pomofocus-" + scope + "-" + dayKey(now) + ".csv", "text/csv", ["\uFEFF", rows.join("\r\n"), "\r\n"]);
+}
+
+function downloadFile(filename, mimeType, parts) {
+  const url = URL.createObjectURL(new Blob(parts, { type: mimeType + ";charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "pomofocus-" + period + "-days-" + dayKey(now) + ".csv";
+  link.download = filename;
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadBackup() {
+  const data = {
+    format: backupFormat,
+    version: 1,
+    tasks: state.tasks,
+    templates: state.templates,
+    sessions: state.sessions,
+    preferences: { ...defaults, ...state.preferences },
+  };
+  downloadFile("pomofocus-backup-" + dayKey(new Date()) + ".json", "application/json", [JSON.stringify(data, null, 2), "\n"]);
+}
+
+function validateBackup(data) {
+  if (data?.format !== backupFormat || data.version !== 1) return null;
+  const { tasks, templates, sessions, preferences: savedPreferences } = data;
+  if (![tasks, templates, sessions].every(Array.isArray) || !savedPreferences) return null;
+
+  const inRange = (value, min, max) => Number.isSafeInteger(value) && value >= min && value <= max;
+  const validTitle = (title) => typeof title === "string" && title.length <= 100 && title.trim().length > 0;
+  const validPlan = (item) => validTitle(item?.title) && inRange(item.estimate, 1, 99);
+  const taskIds = new Set();
+  for (const task of tasks) {
+    if (!validPlan(task) || typeof task.id !== "string" || !task.id || taskIds.has(task.id) ||
+        !inRange(task.completed, 0, Number.MAX_SAFE_INTEGER) || typeof task.done !== "boolean") return null;
+    taskIds.add(task.id);
+  }
+  if (!templates.every(validPlan) || new Set(templates.map(({ title }) => title)).size !== templates.length) return null;
+  for (const session of sessions) {
+    if (!inRange(session?.endedAt, 0, 8_640_000_000_000_000) || typeof session.duration !== "number" ||
+        !inRange(session.duration / 60_000, 1, 180) || !(session.taskTitle === "" || validTitle(session.taskTitle))) return null;
+  }
+
+  const preferences = {};
+  for (const [key, defaultValue] of Object.entries(defaults)) {
+    const value = savedPreferences[key];
+    if (typeof defaultValue === "boolean") {
+      if (typeof value !== "boolean") return null;
+    } else if (typeof defaultValue === "number") {
+      if (!inRange(value, 1, key === "interval" ? 12 : 180)) return null;
+    } else if (!["classic", "soft", "bell"].includes(value)) {
+      return null;
+    }
+    preferences[key] = value;
+  }
+  return { tasks, templates, sessions, preferences, timer: makeTimer("focus", preferences), activeTaskId: null, cycle: 0 };
+}
+
+async function restoreBackup(event) {
+  const input = event.currentTarget;
+  const file = input.files[0];
+  input.value = "";
+  if (!file) return;
+
+  const status = byId("backup-status");
+  let restored;
+  try {
+    restored = validateBackup(JSON.parse(await file.text()));
+  } catch {
+    // An unreadable or malformed file is handled like an invalid backup.
+  }
+  if (!settingsDialog.open) return;
+  status.hidden = false;
+  if (!restored) {
+    status.textContent = "Choose a valid pomofocus.top workspace backup.";
+    return;
+  }
+  if (!window.confirm("Replace your tasks, templates, focus records, and timer settings with this backup? The current timer will reset.")) {
+    status.textContent = "Restore canceled.";
+    return;
+  }
+
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(restored));
+  } catch {
+    status.textContent = "Your browser could not save this backup. Your current workspace is unchanged.";
+    return;
+  }
+  state = restored;
+  settingsDialog.close();
+  renderAll();
+  announce("Workspace restored.");
 }
 
 function renderAll() {
@@ -654,6 +774,7 @@ byId("open-settings").addEventListener("click", () => {
     else input.value = value;
   }
   byId("alarm-preview-status").hidden = true;
+  byId("backup-status").hidden = true;
   settingsDialog.showModal();
 });
 
@@ -689,6 +810,9 @@ function openRecords() {
 
 byId("report-period").addEventListener("change", renderRecords);
 byId("download-report").addEventListener("click", downloadReport);
+byId("download-backup").addEventListener("click", downloadBackup);
+byId("choose-backup").addEventListener("click", () => byId("backup-file").click());
+byId("backup-file").addEventListener("change", restoreBackup);
 byId("open-records").addEventListener("click", openRecords);
 byId("activity-records").addEventListener("click", openRecords);
 for (const control of document.querySelectorAll("[data-close]")) {
