@@ -9,12 +9,11 @@ const reset = panel.querySelector("[data-reset]");
 const sound = panel.querySelector("[data-sound]");
 const status = panel.querySelector("[role=status]");
 const idleTitle = document.title;
-const themeSelect = document.querySelector("select[data-countdown-theme]");
+const themeSelect = document.querySelector("[data-theme-switch]");
 const themeControl = themeSelect?.closest("label");
 const alarmSelect = panel.querySelector("[data-alarm-tone]");
 const alarmStorageKey = "pomofocus.countdown25.alarm";
 const timerStorageKey = "pomofocus.countdown25.timer";
-const themeStorageKey = "pomofocus.countdown25.theme";
 
 let mode = "focus";
 let remaining = focusMinutes * 60_000;
@@ -128,32 +127,6 @@ sound.addEventListener("change", () => {
 });
 
 if (themeSelect) {
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  function applyTheme(theme) {
-    document.documentElement.dataset.countdownTheme = theme;
-    themeColor.content = theme === "night" ? "#080808" : "#f0f3ec";
-  }
-
-  let theme = "day";
-  try {
-    const savedTheme = localStorage.getItem(themeStorageKey);
-    if (savedTheme === "night" || savedTheme === "forest") theme = "night";
-  } catch {
-    // Use Day when browser storage is blocked.
-  }
-  themeSelect.value = theme;
-  applyTheme(theme);
-
-  themeSelect.addEventListener("change", () => {
-    applyTheme(themeSelect.value);
-    try {
-      localStorage.setItem(themeStorageKey, themeSelect.value);
-    } catch {
-      // The theme remains active for this page.
-    }
-  });
-  themeControl.hidden = false;
-
   function rearmAlarm() {
     if (deadline && !timerAudio.ready) enableAlarm();
   }

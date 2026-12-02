@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://pomofocus.top/">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="/timer-theme.js" defer></script>
   <script src="/timer-audio.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -41,9 +42,15 @@
         <a href="/guides/">Guides</a>
       </nav>
       <nav class="header-actions" aria-label="Workspace tools">
-        <button class="subtle-button" type="button" id="open-records"><svg aria-hidden="true"><use href="#icon-chart"/></svg>Focus report</button>
-        <button class="subtle-button settings-button" type="button" id="open-settings"><svg aria-hidden="true"><use href="#icon-settings"/></svg>Settings</button>
+        <button class="subtle-button" type="button" id="open-records" aria-label="Focus report"><svg aria-hidden="true"><use href="#icon-chart"/></svg><span>Focus report</span></button>
+        <button class="subtle-button settings-button" type="button" id="open-settings" aria-label="Settings"><svg aria-hidden="true"><use href="#icon-settings"/></svg><span>Settings</span></button>
       </nav>
+      <label class="theme-control" hidden>Theme
+        <select data-theme-switch aria-label="Theme">
+          <option value="day">Day</option>
+          <option value="night">Night</option>
+        </select>
+      </label>
     </div>
   </header>
 

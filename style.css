@@ -393,7 +393,7 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
   .quick-timer-header .header-inner { flex-wrap: wrap; padding-block: 9px; gap: 7px 12px; }
   .quick-timer-header .site-links { order: 1; flex-basis: 100%; margin: 0; }
 }
-:root[data-countdown-theme="day"] {
+:root[data-theme="day"] {
   --dial-color: #235f40;
   --countdown-track: #bfd1c3;
   --countdown-action-ink: #fff;
@@ -402,7 +402,7 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
   --countdown-control-border: #8ca799;
   --countdown-caption: #365548;
 }
-:root[data-countdown-theme="night"] {
+:root[data-theme="night"] {
   color-scheme: dark;
   --paper: #080808;
   --surface: #171717;
@@ -418,26 +418,54 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
   --countdown-control-border: #6b6b6b;
   --countdown-caption: #b9b9b9;
 }
-:root[data-countdown-theme="night"] .brand-icon { background: #26483b; }
-:root[data-countdown-theme="night"] a:focus-visible { outline-color: var(--pine); }
-:root[data-countdown-theme] .standalone-clock.forest-clock {
+:root[data-theme="night"] .brand-icon { background: #26483b; }
+:root[data-theme="night"] a:focus-visible { outline-color: var(--pine); }
+:root[data-theme] .quick-timer-page .standalone-clock.forest-clock,
+:root[data-theme="night"] .timer-panel.forest-clock {
   --dial-color: inherit;
   color: var(--ink);
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--border);
 }
-:root[data-countdown-theme] .forest-clock .time-display { text-shadow: none; }
-:root[data-countdown-theme] .forest-clock .dial-progress {
+:root[data-theme] .quick-timer-page .forest-clock .time-display,
+:root[data-theme="night"] .timer-panel .time-display { text-shadow: none; }
+:root[data-theme] .quick-timer-page .forest-clock .dial-progress,
+:root[data-theme="night"] .timer-panel .dial-progress {
   background: linear-gradient(90deg, var(--dial-color) var(--remaining, 100%), var(--countdown-track) 0);
 }
-:root[data-countdown-theme] .forest-clock .start-button { color: var(--countdown-action-ink); }
-:root[data-countdown-theme] :is(.forest-clock :is(.timer-icon, select), .theme-control select) {
+:root[data-theme] .quick-timer-page .forest-clock .start-button,
+:root[data-theme="night"] .timer-panel .start-button { color: var(--countdown-action-ink); }
+:root[data-theme] :is(.quick-timer-page .forest-clock :is(.timer-icon, select), .theme-control select),
+:root[data-theme="night"] .timer-panel .timer-icon {
   border-color: var(--countdown-control-border);
   color: var(--ink);
   background: var(--countdown-control);
 }
-:root[data-countdown-theme] .forest-clock .timer-icon:hover { background: var(--countdown-control-hover); }
-:root[data-countdown-theme] .forest-clock :is(.timer-feedback, label) { color: var(--countdown-caption); }
+:root[data-theme] .quick-timer-page .forest-clock .timer-icon:hover,
+:root[data-theme="night"] .timer-panel .timer-icon:hover { background: var(--countdown-control-hover); }
+:root[data-theme] .quick-timer-page .forest-clock :is(.timer-feedback, label) { color: var(--countdown-caption); }
+
+:root[data-theme="night"] :is(button, input, summary):focus-visible { outline-color: var(--pine); }
+:root[data-theme="night"] .workspace-header :is(.settings-button, .subtle-button:hover) { border-color: var(--border); }
+:root[data-theme="night"] .workspace-header .subtle-button:hover { background: var(--countdown-control); }
+:root[data-theme="night"] .timer-panel :is(.mode-list, .mode-button:not([aria-pressed="true"]):hover) { background: var(--countdown-control); }
+:root[data-theme="night"] .timer-panel .mode-button[aria-pressed="true"] { background: var(--dial-color); color: var(--countdown-action-ink); }
+:root[data-theme="night"] :is(.add-form, .dialog input:not([type="checkbox"]), .outline-button, .danger-button, kbd) { border-color: var(--countdown-control-border); }
+:root[data-theme="night"] .add-form input::placeholder { color: var(--muted); }
+:root[data-theme="night"] .add-form:focus-within { border-color: var(--pine); }
+:root[data-theme="night"] :is(.add-form button, .task-item.done .task-check, .primary-button, .toast) { color: var(--countdown-action-ink); }
+:root[data-theme="night"] :is(.add-form button, .primary-button):hover { background: #c0d5c7; }
+:root[data-theme="night"] :is(.task-item.active, .arrow-button, .close-button, .chart-track, .report-bar, .dialog input:not([type="checkbox"]), kbd) {
+  background: var(--countdown-control);
+  border-color: var(--border);
+}
+:root[data-theme="night"] :is(.arrow-button, .close-button, .task-edit, .outline-button, .danger-button):hover { background: var(--countdown-control-hover); }
+:root[data-theme="night"] :is(.chart-column.current, .report-toolbar p) { color: var(--ink); }
+:root[data-theme="night"] :is(.chart-column.current .chart-bar, .report-bar span) { background: var(--dial-color); }
+:root[data-theme="night"] :is(.report-masthead, .report-bar.is-today) { background: #2d2d2d; }
+:root[data-theme="night"] .report-toolbar select { background: var(--surface); border-color: var(--countdown-control-border); }
+:root[data-theme="night"] .report-metrics div { border-color: var(--countdown-control-border); }
+:root[data-theme="night"] .danger-button { color: #efac9f; }
 
 .setting-row select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px; }
 .alarm-settings { gap: 8px; flex-wrap: wrap; padding-block: 6px; }
@@ -469,6 +497,24 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
 @media (max-width: 700px) {
   .workspace-header .header-inner { flex-wrap: wrap; gap: 4px 8px; padding-block: 8px; }
   .workspace-links { order: 1; flex-basis: 100%; margin: 0; gap: 6px 16px; }
+}
+
+@media (max-width: 840px) {
+  .workspace-header .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 8px;
+    padding-block: 8px;
+  }
+  .workspace-header .brand { grid-area: 1 / 1; justify-self: start; }
+  .workspace-header .theme-control { grid-area: 1 / 2; justify-self: end; }
+  .workspace-header .workspace-links { grid-area: 2 / 1; margin: 0; gap: 6px 12px; }
+  .workspace-header .header-actions { grid-area: 2 / 2; justify-self: end; }
+}
+@media (max-width: 390px) {
+  .workspace-header .header-actions .subtle-button { width: 38px; padding: 0; }
+  .workspace-header .header-actions .subtle-button svg { display: block; width: 17px; height: 17px; }
+  .workspace-header .header-actions .subtle-button span { display: none; }
 }
 
 /* Stack the timer and tasks around a single reading axis. */
