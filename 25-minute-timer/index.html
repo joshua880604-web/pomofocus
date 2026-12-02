@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-countdown-theme="day">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,10 +13,16 @@
   <script src="/countdown.js" defer></script>
 </head>
 <body>
-  <header class="site-header editorial-header">
+  <header class="site-header editorial-header quick-timer-header">
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="pomofocus.top home"><img class="brand-icon" src="/assets/icon.svg" alt="" width="42" height="42"><span>pomofocus.top<small>POMODORO TIMER</small></span></a>
       <nav class="site-links" aria-label="Site navigation"><a href="/">Focus timer</a><a href="/25-minute-timer/">25-minute timer</a><a href="/guides/">Guides</a></nav>
+      <label class="theme-control" hidden>Theme
+        <select data-countdown-theme aria-label="Theme">
+          <option value="day">Day</option>
+          <option value="night">Night</option>
+        </select>
+      </label>
     </div>
   </header>
   <main class="editorial quick-timer-page">
@@ -32,12 +38,6 @@
         <label><input data-sound type="checkbox" checked> Play an alarm</label>
         <button class="timer-icon" type="button" data-fullscreen hidden>Fullscreen</button>
         <button class="timer-icon" type="button" data-share-timer hidden>Share timer</button>
-        <label hidden>Theme
-          <select data-countdown-theme>
-            <option value="forest">Forest</option>
-            <option value="daylight">Daylight</option>
-          </select>
-        </label>
       </div>
       <details class="countdown-alarm-settings">
         <summary>Alarm sound</summary>
@@ -54,7 +54,7 @@
     <div class="topic-content">
       <section aria-labelledby="start-countdown">
         <h2 id="start-countdown">How to set a timer for 25 minutes</h2>
-        <p>Select <strong>Start timer</strong> to begin a single countdown. Select <strong>Pause</strong> to hold the remaining time, <strong>Resume</strong> to continue, or <strong>Reset</strong> to return to 25:00. Leave <strong>Play an alarm</strong> checked if you want an audible alert at the end. Choose <strong>Fullscreen</strong> to enlarge the countdown. Exiting that view keeps the timer running. Choose Daylight for a bright, high-contrast display. Open Alarm sound to select or preview a chime.</p>
+        <p>Select <strong>Start timer</strong> to begin a single countdown. Select <strong>Pause</strong> to hold the remaining time, <strong>Resume</strong> to continue, or <strong>Reset</strong> to return to 25:00. Leave <strong>Play an alarm</strong> checked if you want an audible alert at the end. Choose <strong>Fullscreen</strong> to enlarge the countdown. Exiting that view keeps the timer running. Use <strong>Theme</strong> at the top of the page to switch between the light <strong>Day</strong> theme and the black <strong>Night</strong> theme. Open <strong>Alarm sound</strong> to select or preview a chime.</p>
       </section>
       <section aria-labelledby="countdown-examples">
         <h2 id="countdown-examples">What can you do in 25 minutes?</h2>

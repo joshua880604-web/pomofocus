@@ -9,7 +9,8 @@ const reset = panel.querySelector("[data-reset]");
 const sound = panel.querySelector("[data-sound]");
 const status = panel.querySelector("[role=status]");
 const idleTitle = document.title;
-const themeSelect = panel.querySelector("[data-countdown-theme]");
+const themeSelect = document.querySelector("select[data-countdown-theme]");
+const themeControl = themeSelect?.closest("label");
 const alarmSelect = panel.querySelector("[data-alarm-tone]");
 const alarmStorageKey = "pomofocus.countdown25.alarm";
 const timerStorageKey = "pomofocus.countdown25.timer";
@@ -127,24 +128,31 @@ sound.addEventListener("change", () => {
 });
 
 if (themeSelect) {
-  let theme = "forest";
-  try {
-    if (localStorage.getItem(themeStorageKey) === "daylight") theme = "daylight";
-  } catch {
-    // Use Forest when browser storage is blocked.
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(theme) {
+    document.documentElement.dataset.countdownTheme = theme;
+    themeColor.content = theme === "night" ? "#080808" : "#f0f3ec";
   }
-  panel.dataset.theme = theme;
+
+  let theme = "day";
+  try {
+    const savedTheme = localStorage.getItem(themeStorageKey);
+    if (savedTheme === "night" || savedTheme === "forest") theme = "night";
+  } catch {
+    // Use Day when browser storage is blocked.
+  }
   themeSelect.value = theme;
+  applyTheme(theme);
 
   themeSelect.addEventListener("change", () => {
-    panel.dataset.theme = themeSelect.value;
+    applyTheme(themeSelect.value);
     try {
       localStorage.setItem(themeStorageKey, themeSelect.value);
     } catch {
       // The theme remains active for this page.
     }
   });
-  themeSelect.parentElement.hidden = false;
+  themeControl.hidden = false;
 
   function rearmAlarm() {
     if (deadline && !timerAudio.ready) enableAlarm();
@@ -181,6 +189,8 @@ render();
 
 const fullscreenButton = panel.querySelector("[data-fullscreen]");
 if (fullscreenButton) {
+  const themeHome = themeControl?.parentElement;
+  const fullscreenOptions = panel.querySelector(".timer-options");
   // Keep the timer visible on browsers that do not support element fullscreen.
   const background = [
     ...document.querySelectorAll("body > header, body > footer"),
@@ -189,8 +199,17 @@ if (fullscreenButton) {
   let expanded = false;
 
   function updateFullscreenButton() {
-    fullscreenButton.textContent = document.fullscreenElement === panel ? "Exit fullscreen" :
+    const isFullscreen = document.fullscreenElement === panel;
+    fullscreenButton.textContent = isFullscreen ? "Exit fullscreen" :
       expanded ? "Exit large view" : "Fullscreen";
+    if (themeControl) {
+      const destination = isFullscreen || expanded ? fullscreenOptions : themeHome;
+      if (themeControl.parentElement !== destination) {
+        const wasFocused = document.activeElement === themeSelect;
+        destination.append(themeControl);
+        if (wasFocused) themeSelect.focus({ preventScroll: true });
+      }
+    }
   }
 
   function setExpanded(value) {

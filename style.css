@@ -377,7 +377,7 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
   .standalone-clock.forest-clock { min-height: 253px; padding-block: 20px 14px; gap: 12px; }
 }
 
-.timer-options select {
+.timer-options select, .theme-control select {
   min-height: 36px;
   padding: 3px 7px;
   border: 1px solid #eef8ea50;
@@ -386,25 +386,58 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
   background: #112c25;
   font: inherit;
 }
-.timer-options select:focus-visible { outline: 2px solid var(--dial-color); outline-offset: 3px; }
-.standalone-clock.forest-clock[data-theme="daylight"] {
+.timer-options select:focus-visible, .theme-control select:focus-visible { outline: 2px solid var(--dial-color); outline-offset: 3px; }
+.theme-control { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; }
+.quick-timer-header .site-links { margin-inline-start: auto; }
+@media (max-width: 660px) {
+  .quick-timer-header .header-inner { flex-wrap: wrap; padding-block: 9px; gap: 7px 12px; }
+  .quick-timer-header .site-links { order: 1; flex-basis: 100%; margin: 0; }
+}
+:root[data-countdown-theme="day"] {
   --dial-color: #235f40;
-  color: #112c25;
-  background: #f9fbf7;
-  box-shadow: inset 0 0 0 1px #dce5d9;
+  --countdown-track: #bfd1c3;
+  --countdown-action-ink: #fff;
+  --countdown-control: #e9f0e7;
+  --countdown-control-hover: #d4e2d9;
+  --countdown-control-border: #8ca799;
+  --countdown-caption: #365548;
 }
-.forest-clock[data-theme="daylight"] .time-display { text-shadow: none; }
-.forest-clock[data-theme="daylight"] .dial-progress {
-  background: linear-gradient(90deg, var(--dial-color) var(--remaining, 100%), #bfd1c3 0);
+:root[data-countdown-theme="night"] {
+  color-scheme: dark;
+  --paper: #080808;
+  --surface: #171717;
+  --ink: #dadada;
+  --muted: #aaa;
+  --border: #343434;
+  --pine: #acc8b6;
+  --dial-color: #9cb8a6;
+  --countdown-track: #393939;
+  --countdown-action-ink: #16241b;
+  --countdown-control: #242424;
+  --countdown-control-hover: #333;
+  --countdown-control-border: #6b6b6b;
+  --countdown-caption: #b9b9b9;
 }
-.forest-clock[data-theme="daylight"] .start-button { color: #fff; }
-.forest-clock[data-theme="daylight"] :is(.timer-icon, select) {
-  border-color: #8ca799;
-  color: #112c25;
-  background: #e9f0e7;
+:root[data-countdown-theme="night"] .brand-icon { background: #26483b; }
+:root[data-countdown-theme="night"] a:focus-visible { outline-color: var(--pine); }
+:root[data-countdown-theme] .standalone-clock.forest-clock {
+  --dial-color: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
 }
-.forest-clock[data-theme="daylight"] .timer-icon:hover { background: #d4e2d9; }
-.forest-clock[data-theme="daylight"] :is(.timer-feedback, label) { color: #365548; }
+:root[data-countdown-theme] .forest-clock .time-display { text-shadow: none; }
+:root[data-countdown-theme] .forest-clock .dial-progress {
+  background: linear-gradient(90deg, var(--dial-color) var(--remaining, 100%), var(--countdown-track) 0);
+}
+:root[data-countdown-theme] .forest-clock .start-button { color: var(--countdown-action-ink); }
+:root[data-countdown-theme] :is(.forest-clock :is(.timer-icon, select), .theme-control select) {
+  border-color: var(--countdown-control-border);
+  color: var(--ink);
+  background: var(--countdown-control);
+}
+:root[data-countdown-theme] .forest-clock .timer-icon:hover { background: var(--countdown-control-hover); }
+:root[data-countdown-theme] .forest-clock :is(.timer-feedback, label) { color: var(--countdown-caption); }
 
 .setting-row select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px; }
 .alarm-settings { gap: 8px; flex-wrap: wrap; padding-block: 6px; }
