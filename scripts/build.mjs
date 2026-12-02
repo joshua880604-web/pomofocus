@@ -9,6 +9,7 @@ const publicPaths = [
   "countdown.js",
   "timer-audio.js",
   "timer-theme.js",
+  "timer-fullscreen.js",
   "assets",
   "25-minute-timer",
   "25-minutes-from-now",

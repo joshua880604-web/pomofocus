@@ -78,7 +78,7 @@ h1 > span { color: #ba6c4e; }
 .timer-icon { width: 43px; height: 43px; border: 1px solid #eef8ea50; background: #15271e68; color: #f6f7ea; }
 .timer-icon:hover { background: #eef8eb25; }
 .timer-icon:focus-visible, .mode-button:focus-visible, .start-button:focus-visible { outline-color: #ffe5cd; }
-.sound-button { position: absolute; right: 0; }
+.timer-tools { position: absolute; right: 0; display: flex; gap: 6px; }
 
 .timer-body { display: grid; justify-items: center; gap: 21px; text-align: center; }
 .timer-dial { position: relative; width: min(244px, 100%); aspect-ratio: 1; display: grid; place-items: center; }
@@ -179,8 +179,8 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
   .shell { width: calc(100% - 48px); }
   .workspace-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; }
   .timer-panel { padding-inline: 17px; }
-  .timer-top { justify-content: space-between; gap: 8px; }
-  .sound-button { position: static; flex-shrink: 0; }
+  .timer-top { justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .timer-tools { position: static; margin-inline-start: auto; }
   .mode-button { padding-inline: 13px; }
   .paper-card { padding-inline: 15px; }
 }
@@ -299,8 +299,8 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
 .timer-options { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 14px; }
 .timer-options .timer-icon { min-height: 44px; }
 .countdown-expanded { overflow: hidden; }
-.standalone-clock.clock-expanded { position: fixed; inset: 0; z-index: 5; }
-.standalone-clock:is(:fullscreen, .clock-expanded) {
+[data-fullscreen-timer].clock-expanded { position: fixed; inset: 0; z-index: 5; }
+[data-fullscreen-timer]:is(:fullscreen, .clock-expanded) {
   box-sizing: border-box;
   width: 100%;
   height: 100%;
@@ -535,6 +535,21 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
 .workspace-stacked .workspace-heading { max-width: 620px; margin-inline: auto; font-size: clamp(25px, 4vw, 38px); }
 .workspace-stacked .workspace-grid { max-width: 620px; margin-inline: auto; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .workspace-stacked .timer-panel { min-height: 350px; }
+.workspace-stacked .timer-panel:is(:fullscreen, .clock-expanded) {
+  --clock-size: clamp(64px, min(21vw, 25dvh), 228px);
+  display: grid;
+  align-content: safe center;
+  justify-content: stretch;
+  justify-items: center;
+  min-height: 0;
+  padding: clamp(12px, 3dvh, 28px) 17px;
+  gap: clamp(10px, 2dvh, 22px);
+}
+.workspace-stacked .timer-panel:is(:fullscreen, .clock-expanded) .timer-top,
+.workspace-stacked .timer-panel:is(:fullscreen, .clock-expanded) .timer-body,
+.workspace-stacked .timer-panel:is(:fullscreen, .clock-expanded) .timer-footer { width: min(100%, 860px); }
+.workspace-stacked .timer-panel.forest-clock:is(:fullscreen, .clock-expanded) .timer-dial { width: min(100%, 720px); }
+.workspace-stacked .timer-panel:is(:fullscreen, .clock-expanded) .timer-footer { flex-wrap: wrap; }
 .workspace-stacked .workspace-footer { max-width: 620px; margin-inline: auto; }
 .workspace-stacked .tasks-card,
 .workspace-stacked .activity-card { min-height: 0; padding: 14px 4px 8px; }

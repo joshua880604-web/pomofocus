@@ -10,7 +10,6 @@ const sound = panel.querySelector("[data-sound]");
 const status = panel.querySelector("[role=status]");
 const idleTitle = document.title;
 const themeSelect = document.querySelector("[data-theme-switch]");
-const themeControl = themeSelect?.closest("label");
 const alarmSelect = panel.querySelector("[data-alarm-tone]");
 const alarmStorageKey = "pomofocus.countdown25.alarm";
 const timerStorageKey = "pomofocus.countdown25.timer";
@@ -159,63 +158,6 @@ restoreTimer();
 document.addEventListener("visibilitychange", tick);
 setInterval(tick, 250);
 render();
-
-const fullscreenButton = panel.querySelector("[data-fullscreen]");
-if (fullscreenButton) {
-  const themeHome = themeControl?.parentElement;
-  const fullscreenOptions = panel.querySelector(".timer-options");
-  // Keep the timer visible on browsers that do not support element fullscreen.
-  const background = [
-    ...document.querySelectorAll("body > header, body > footer"),
-    ...[...panel.parentElement.children].filter((element) => element !== panel),
-  ];
-  let expanded = false;
-
-  function updateFullscreenButton() {
-    const isFullscreen = document.fullscreenElement === panel;
-    fullscreenButton.textContent = isFullscreen ? "Exit fullscreen" :
-      expanded ? "Exit large view" : "Fullscreen";
-    if (themeControl) {
-      const destination = isFullscreen || expanded ? fullscreenOptions : themeHome;
-      if (themeControl.parentElement !== destination) {
-        const wasFocused = document.activeElement === themeSelect;
-        destination.append(themeControl);
-        if (wasFocused) themeSelect.focus({ preventScroll: true });
-      }
-    }
-  }
-
-  function setExpanded(value) {
-    expanded = value;
-    panel.classList.toggle("clock-expanded", value);
-    document.body.classList.toggle("countdown-expanded", value);
-    for (const element of background) element.inert = value;
-    updateFullscreenButton();
-    fullscreenButton.focus({ preventScroll: true });
-  }
-
-  fullscreenButton.hidden = false;
-  fullscreenButton.addEventListener("click", async () => {
-    if (document.fullscreenElement === panel) {
-      await document.exitFullscreen();
-    } else if (expanded) {
-      setExpanded(false);
-    } else if (document.fullscreenEnabled && panel.requestFullscreen) {
-      try {
-        await panel.requestFullscreen();
-      } catch {
-        setExpanded(true);
-      }
-    } else {
-      setExpanded(true);
-    }
-  });
-
-  document.addEventListener("fullscreenchange", updateFullscreenButton);
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && expanded) setExpanded(false);
-  });
-}
 
 const shareButton = panel.querySelector("[data-share-timer]");
 if (shareButton) {

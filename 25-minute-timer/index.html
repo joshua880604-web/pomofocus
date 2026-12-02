@@ -10,6 +10,7 @@
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script src="/timer-theme.js" defer></script>
+  <script src="/timer-fullscreen.js" defer></script>
   <script src="/timer-audio.js" defer></script>
   <script src="/countdown.js" defer></script>
 </head>
@@ -29,13 +30,13 @@
   <main class="editorial quick-timer-page">
     <h1>25-minute timer</h1>
     <p class="lede">Start a single 25-minute countdown with an optional alarm and fullscreen display.</p>
-    <section class="standalone-clock forest-clock" id="countdown" data-countdown="25" data-break="0" aria-label="25-minute timer">
+    <section class="standalone-clock forest-clock" id="countdown" data-fullscreen-timer data-countdown="25" data-break="0" aria-label="25-minute timer">
       <div class="timer-dial"><div class="dial-progress" aria-hidden="true"></div><span class="time-display" role="timer" aria-live="off">25:00</span></div>
       <div class="timer-controls">
         <button class="start-button" type="button" data-toggle>Start timer</button>
         <button class="timer-icon" type="button" data-reset>Reset</button>
       </div>
-      <div class="timer-options">
+      <div class="timer-options" data-fullscreen-options>
         <label><input data-sound type="checkbox" checked> Play an alarm</label>
         <button class="timer-icon" type="button" data-fullscreen hidden>Fullscreen</button>
         <button class="timer-icon" type="button" data-share-timer hidden>Share timer</button>
