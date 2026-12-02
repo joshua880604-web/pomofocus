@@ -19,6 +19,7 @@ const timerPanel = byId("timer-panel");
 const timeDisplay = byId("time-display");
 const toggleTimer = byId("toggle-timer");
 const taskList = byId("task-list");
+const templateList = byId("template-list");
 const settingsDialog = byId("settings-dialog");
 const settingsForm = byId("settings-form");
 const recordsDialog = byId("records-dialog");
@@ -38,7 +39,10 @@ function makeTimer(mode, preferences) {
 function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved?.timer && saved.preferences && Array.isArray(saved.tasks) && Array.isArray(saved.sessions)) return saved;
+    if (saved?.timer && saved.preferences && Array.isArray(saved.tasks) && Array.isArray(saved.sessions)) {
+      if (!Array.isArray(saved.templates)) saved.templates = [];
+      return saved;
+    }
   } catch {
     // The workspace also works in memory when storage is unavailable.
   }
@@ -46,6 +50,7 @@ function loadState() {
     preferences: { ...defaults },
     timer: makeTimer("focus", defaults),
     tasks: [],
+    templates: [],
     sessions: [],
     activeTaskId: null,
     cycle: 0,
@@ -238,6 +243,39 @@ function renderTasks() {
   byId("task-count").textContent = completed + " of " + state.tasks.length + " done";
 }
 
+function renderTemplates() {
+  const focused = document.activeElement;
+  let replacementFocus;
+  const rows = document.createDocumentFragment();
+  for (const template of state.templates) {
+    const row = document.createElement("li");
+    const name = document.createElement("span");
+    const estimate = document.createElement("small");
+    const add = document.createElement("button");
+    const remove = document.createElement("button");
+    row.dataset.title = template.title;
+    name.textContent = template.title;
+    estimate.textContent = quantity(template.estimate, "planned session");
+    name.append(estimate);
+    for (const [button, action, label] of [[add, "add", "Add"], [remove, "remove", "Remove"]]) {
+      button.type = "button";
+      button.dataset.templateAction = action;
+      button.className = "outline-button";
+      button.textContent = label;
+      button.setAttribute("aria-label", action === "add" ? "Add task from " + template.title + " template" : "Remove template for " + template.title);
+      if (focused?.dataset.templateAction === action && focused.closest("li")?.dataset.title === template.title) {
+        replacementFocus = button;
+      }
+    }
+    row.append(name, add, remove);
+    rows.append(row);
+  }
+  const wasInList = templateList.contains(focused);
+  templateList.replaceChildren(rows);
+  byId("empty-templates").hidden = state.templates.length > 0;
+  if (wasInList) (replacementFocus ?? templateList.closest("details").querySelector("summary")).focus({ preventScroll: true });
+}
+
 function renderActivity() {
   const now = new Date();
   renderedDay = dayKey(now);
@@ -281,12 +319,15 @@ function renderActivity() {
   if (recordsDialog.open) renderRecords();
 }
 
-function renderRecords() {
+function reportWindow() {
   const period = Number(byId("report-period").value);
   const now = new Date();
   const dateAt = (offset) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
-  const firstDay = dateAt(1 - period);
-  const tomorrow = dateAt(1);
+  return { period, now, dateAt, firstDay: dateAt(1 - period), tomorrow: dateAt(1) };
+}
+
+function renderRecords() {
+  const { period, now, dateAt, firstDay, tomorrow } = reportWindow();
   const daily = new Map();
   const groups = new Map();
   let minutes = 0;
@@ -339,6 +380,7 @@ function renderRecords() {
   byId("report-summary").textContent = quantity(count, "completed session") + " in the last " + period + " days";
   byId("report-time").textContent = minutes + " min";
   byId("report-sessions").textContent = count;
+  byId("download-report").disabled = count === 0;
   byId("report-days").textContent = activeDays;
   byId("report-streak").textContent = quantity(streak, "day");
 
@@ -376,9 +418,37 @@ function renderRecords() {
   tasks.replaceChildren(entries);
 }
 
+function csvTaskName(title) {
+  // Spreadsheet apps can interpret some task names as formulas.
+  if (/^[\t\r\n]|^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/u.test(title)) title = "'" + title;
+  return '"' + title.replaceAll('"', '""') + '"';
+}
+
+function downloadReport() {
+  const { period, now, firstDay, tomorrow } = reportWindow();
+  const rows = ["Completed at (UTC),Local date,Focus minutes,Task"];
+  for (const session of state.sessions.toReversed()) {
+    const date = new Date(session.endedAt);
+    if (!(date >= firstDay && date < tomorrow)) continue;
+    rows.push([date.toISOString(), dayKey(date), session.duration / 60_000, csvTaskName(session.taskTitle || "Open focus")].join(","));
+  }
+  if (rows.length === 1) return;
+
+  const file = new Blob(["\uFEFF", rows.join("\r\n"), "\r\n"], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "pomofocus-" + period + "-days-" + dayKey(now) + ".csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function renderAll() {
   renderTimer();
   renderTasks();
+  renderTemplates();
   renderActivity();
 }
 
@@ -414,6 +484,15 @@ for (const button of document.querySelectorAll(".mode-button")) {
   });
 }
 
+function addTask(title, estimate) {
+  const id = crypto.randomUUID?.() ?? Math.random().toString(36).slice(2);
+  state.tasks.push({ id, title, estimate, completed: 0, done: false });
+  state.activeTaskId ??= id;
+  save();
+  renderTasks();
+  renderTimer();
+}
+
 byId("add-task-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const input = byId("new-task");
@@ -423,14 +502,26 @@ byId("add-task-form").addEventListener("submit", (event) => {
     input.reportValidity();
     return;
   }
-  const id = crypto.randomUUID?.() ?? Math.random().toString(36).slice(2);
-  state.tasks.push({ id, title, estimate: 1, completed: 0, done: false });
-  state.activeTaskId ??= id;
+  addTask(title, 1);
   input.value = "";
   input.focus();
-  save();
-  renderTasks();
-  renderTimer();
+});
+
+templateList.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-template-action]");
+  if (!button) return;
+  const title = button.closest("li").dataset.title;
+  const template = state.templates.find((item) => item.title === title);
+  if (!template) return;
+  if (button.dataset.templateAction === "add") {
+    addTask(template.title, template.estimate);
+    announce("Task added from template.");
+  } else {
+    state.templates = state.templates.filter((item) => item !== template);
+    save();
+    renderTemplates();
+    announce("Template removed.");
+  }
 });
 
 taskList.addEventListener("click", (event) => {
@@ -443,6 +534,7 @@ taskList.addEventListener("click", (event) => {
     editingTaskId = task.id;
     editForm.elements.taskTitle.value = task.title;
     editForm.elements.estimate.value = task.estimate;
+    byId("template-feedback").textContent = "";
     taskDialog.showModal();
     return;
   }
@@ -457,6 +549,24 @@ taskList.addEventListener("click", (event) => {
   renderTimer();
 });
 
+function readTaskDraft() {
+  const title = editForm.elements.taskTitle.value.trim();
+  if (!title) editForm.elements.taskTitle.value = "";
+  if (!editForm.reportValidity()) return null;
+  return { title, estimate: Number(editForm.elements.estimate.value) };
+}
+
+byId("save-template").addEventListener("click", () => {
+  const draft = readTaskDraft();
+  if (!draft) return;
+  const existing = state.templates.find((item) => item.title === draft.title);
+  if (existing) existing.estimate = draft.estimate;
+  else state.templates.push(draft);
+  save();
+  renderTemplates();
+  byId("template-feedback").textContent = "Template saved.";
+});
+
 editForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const task = state.tasks.find((item) => item.id === editingTaskId);
@@ -464,14 +574,9 @@ editForm.addEventListener("submit", (event) => {
     taskDialog.close();
     return;
   }
-  const title = editForm.elements.taskTitle.value.trim();
-  if (!title) {
-    editForm.elements.taskTitle.value = "";
-    editForm.elements.taskTitle.reportValidity();
-    return;
-  }
-  task.title = title;
-  task.estimate = Number(editForm.elements.estimate.value);
+  const draft = readTaskDraft();
+  if (!draft) return;
+  Object.assign(task, draft);
   taskDialog.close();
   save();
   renderTasks();
@@ -531,6 +636,7 @@ function openRecords() {
 }
 
 byId("report-period").addEventListener("change", renderRecords);
+byId("download-report").addEventListener("click", downloadReport);
 byId("open-records").addEventListener("click", openRecords);
 byId("activity-records").addEventListener("click", openRecords);
 for (const control of document.querySelectorAll("[data-close]")) {

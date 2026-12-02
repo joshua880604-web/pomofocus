@@ -105,6 +105,11 @@
             <p>Add a task to track how many focus sessions it takes.</p>
           </div>
           <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+          <details class="task-templates">
+            <summary>Task templates</summary>
+            <p class="dialog-hint" id="empty-templates">To reuse a task, open its edit menu and choose Save as template.</p>
+            <ul id="template-list" class="template-list" aria-label="Saved task templates"></ul>
+          </details>
         </section>
 
         <section class="activity-card" aria-labelledby="activity-heading">
@@ -132,7 +137,7 @@
         <h2 id="how-to-focus">How to use the Pomodoro timer</h2>
         <p>pomofocus.top runs timed focus sessions and breaks. The default rhythm is 25 minutes of focus, a 5-minute short break, and a 15-minute long break after four completed sessions.</p>
         <ol>
-          <li><strong>Pick one task.</strong> Add it to the task list and select it, or start an open focus session. Edit a task to set its estimated number of sessions.</li>
+          <li><strong>Pick one task.</strong> Add it to the task list and select it, or start an open focus session. Edit a task to set its estimated number of sessions or save it as a template for next time.</li>
           <li><strong>Start focus.</strong> Keep working on the selected task until the timer ends. Completed focus sessions appear in the Focus report and count toward the selected task. If you estimated three sessions and finished two, the timer shows “2 of 3 planned sessions complete.”</li>
           <li><strong>Take the break.</strong> Start the suggested break when you are ready. Use Settings to change durations or let the next phase start automatically.</li>
         </ol>
@@ -211,8 +216,11 @@
       </div>
       <div class="report-toolbar">
         <p id="report-date-range"></p>
-        <label class="visually-hidden" for="report-period">Report period</label>
-        <select id="report-period"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+        <div class="report-actions">
+          <label class="visually-hidden" for="report-period">Report period</label>
+          <select id="report-period"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+          <button type="button" class="outline-button" id="download-report" disabled>Download CSV</button>
+        </div>
       </div>
     </header>
     <div class="report-body">
@@ -242,6 +250,10 @@
       </div>
       <label class="stacked-field">Task name<input type="text" name="taskTitle" maxlength="100" required></label>
       <label class="setting-row">Estimated focus sessions<input type="number" name="estimate" min="1" max="99" required></label>
+      <div class="setting-row">
+        <button type="button" class="outline-button" id="save-template">Save as template</button>
+        <p class="record-summary" id="template-feedback" role="status"></p>
+      </div>
       <div class="dialog-actions">
         <button type="button" class="danger-button" id="delete-task">Delete task</button>
         <button type="submit" class="primary-button">Save task</button>
