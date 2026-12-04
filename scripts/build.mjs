@@ -1,7 +1,16 @@
-import { cpSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const source = new URL("../", import.meta.url);
 const output = new URL("dist/", source);
+const buildBranch = process.env.WORKERS_CI_BRANCH;
+let ga4MeasurementId;
+if (buildBranch === "main") ga4MeasurementId = "G-RX1DERRRHZ";
+if (!buildBranch) ga4MeasurementId = process.env.GA4_MEASUREMENT_ID?.trim();
+if (ga4MeasurementId && !/^G-[A-Z0-9]+$/.test(ga4MeasurementId)) {
+  throw new Error("GA4_MEASUREMENT_ID must be a web measurement ID starting with G-.");
+}
+
 const publicPaths = [
   "index.html",
   "style.css",
@@ -27,5 +36,28 @@ rmSync(output, { recursive: true, force: true });
 mkdirSync(output);
 for (const path of publicPaths) {
   cpSync(new URL(path, source), new URL(path, output), { recursive: true });
+}
+
+if (ga4MeasurementId) {
+  const googleTag = `  <script async src="https://www.googletagmanager.com/gtag/js?id=${ga4MeasurementId}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "${ga4MeasurementId}", {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+  </script>
+`;
+  const analyticsDisclosure = `    <h2>Site analytics</h2>
+    <p>We use Google Analytics to understand how people find and use pomofocus.top. Google Analytics uses cookies and collects information such as the pages you visit, your referring site, and browser or device details. Learn how Google handles this data in <a href="https://policies.google.com/technologies/partner-sites">Google's explanation of data from sites that use its services</a>.</p>`;
+
+  for (const entry of readdirSync(output, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".html")) continue;
+    const path = join(entry.parentPath, entry.name);
+    const html = readFileSync(path, "utf8");
+    writeFileSync(path, html.replace("</head>", `${googleTag}</head>`).replace("    <!-- analytics-disclosure -->", analyticsDisclosure));
+  }
 }
 console.log("Built static site in dist/");

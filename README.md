@@ -34,6 +34,8 @@ Cloudflare Workers serves the static build from `dist/`. The build copies only p
 4. In the Worker's **Domains & Routes** settings, confirm that `pomofocus.top` is the production Custom Domain. Add it there when setting up the Worker for the first time.
 5. Verify the deployment at `https://pomofocus.top/`, including `/25-minute-timer/` and `/sitemap.xml`. The Wrangler configuration disables the default `workers.dev` production URL.
 
+Workers Builds adds the Google tag and privacy disclosure on `main` using the site's GA4 measurement ID in `scripts/build.mjs`. To test the tag locally, set `GA4_MEASUREMENT_ID` for the build.
+
 To build locally:
 
 ```sh
