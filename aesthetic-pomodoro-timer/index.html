@@ -7,6 +7,16 @@
   <meta name="description" content="Start a free aesthetic Pomodoro timer with 25 minutes of focus and a 5-minute break. Choose a wallpaper for your session and go fullscreen.">
   <title>Aesthetic Pomodoro Timer | Fullscreen 25/5 Timer | pomofocus.top</title>
   <link rel="canonical" href="https://pomofocus.top/aesthetic-pomodoro-timer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="pomofocus.top">
+  <meta property="og:url" content="https://pomofocus.top/aesthetic-pomodoro-timer/">
+  <meta property="og:title" content="Aesthetic Pomodoro Timer">
+  <meta property="og:description" content="Run a 25-minute focus session in fullscreen and choose from eight wallpapers.">
+  <meta property="og:image" content="https://pomofocus.top/assets/social/aesthetic-pomodoro-timer.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="pomofocus.top aesthetic Pomodoro timer over a mountain lake at dusk">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/aesthetic-pomodoro-timer/scene.css">
@@ -15,6 +25,7 @@
   <script src="/timer-audio.js" defer></script>
   <script src="/countdown.js" defer></script>
   <script src="/aesthetic-pomodoro-timer/scene.js" defer></script>
+  <script src="/share.js" defer></script>
 </head>
 <body>
   <header class="site-header editorial-header quick-timer-header">
@@ -54,6 +65,7 @@
           </button>
           <div class="aesthetic-preferences" data-fullscreen-options>
             <label><input type="checkbox" data-sound> Play an alarm</label>
+            <button type="button" class="scene-control" aria-haspopup="dialog" aria-controls="share-dialog" data-share-page hidden>Share timer</button>
           </div>
         </div>
         <dialog class="wallpaper-dialog" id="wallpaper-gallery" aria-labelledby="wallpaper-heading" data-scene-picker>

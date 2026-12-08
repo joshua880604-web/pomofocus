@@ -7,12 +7,23 @@
   <meta name="description" content="Start a free 25-minute countdown in one click. Pause, resume, or reset, turn on the alarm, and switch to a fullscreen display.">
   <title>25-Minute Timer With Alarm | pomofocus.top</title>
   <link rel="canonical" href="https://pomofocus.top/25-minute-timer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="pomofocus.top">
+  <meta property="og:url" content="https://pomofocus.top/25-minute-timer/">
+  <meta property="og:title" content="25-Minute Timer With Alarm">
+  <meta property="og:description" content="Start a single 25-minute countdown with an optional alarm and a fullscreen display.">
+  <meta property="og:image" content="https://pomofocus.top/assets/social/25-minute-timer.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="pomofocus.top 25-minute countdown with an alarm and fullscreen display">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script src="/timer-theme.js" defer></script>
   <script src="/timer-fullscreen.js" defer></script>
   <script src="/timer-audio.js" defer></script>
   <script src="/countdown.js" defer></script>
+  <script src="/share.js" defer></script>
 </head>
 <body>
   <header class="site-header editorial-header quick-timer-header">
@@ -39,7 +50,7 @@
       <div class="timer-options" data-fullscreen-options>
         <label><input data-sound type="checkbox" checked> Play an alarm</label>
         <button class="timer-icon" type="button" data-fullscreen hidden>Fullscreen</button>
-        <button class="timer-icon" type="button" data-share-timer hidden>Share timer</button>
+        <button class="timer-icon" type="button" aria-haspopup="dialog" aria-controls="share-dialog" data-share-page hidden>Share timer</button>
       </div>
       <details class="countdown-alarm-settings">
         <summary>Alarm sound</summary>
@@ -48,9 +59,6 @@
           <button class="timer-icon" type="button" data-preview-alarm>Preview sound</button>
         </div>
       </details>
-      <label class="share-link" hidden>Timer link
-        <input type="url" data-share-link readonly>
-      </label>
       <p class="timer-feedback" role="status"></p>
     </section>
     <div class="topic-content">
@@ -97,7 +105,7 @@
         <details><summary>Will the alarm play if my device is muted?</summary><p>You will need audible device volume and an unmuted tab. Keep the page open and your device awake if you need to hear the alarm.</p></details>
         <details><summary>Will the alarm ring if I switch tabs?</summary><p>It can, but browsers may delay background tabs, and a sleeping device may silence the alarm. Keep the timer tab visible and your device awake when you need the alert on time.</p></details>
         <details><summary>What happens if I refresh the page?</summary><p>Refreshing in the same tab keeps a running timer on schedule and a paused timer at the same time. If time ran out, the page shows 00:00. After refreshing, interact with the timer so your browser can play the alarm.</p></details>
-        <details><summary>What happens when I share the timer?</summary><p>Share timer sends a link to the public 25-minute timer. The recipient can run their own countdown. Your remaining time, theme, and alarm settings stay in your browser.</p></details>
+        <details><summary>What happens when I share the timer?</summary><p>Select Share timer to share the public page on X, WhatsApp, or Facebook, or copy its link. The recipient can run their own countdown. Your remaining time, theme, and alarm settings stay in your browser.</p></details>
         <details><summary>Can I start another 25-minute countdown when it finishes?</summary><p>Yes. Select Start again when the timer reaches zero. To schedule breaks between rounds, read the <a href="/guides/pomodoro-technique/">Pomodoro Technique guide</a>.</p></details>
       </section>
       <nav class="related-links site-links" aria-label="Related pages">

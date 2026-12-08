@@ -507,17 +507,17 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
   line-height: 1.4;
 }
 
-.forest-clock .share-link { width: min(100%, 390px); flex-wrap: wrap; justify-content: center; }
-.share-link input {
-  flex: 1 1 240px;
-  min-width: 0;
-  max-width: 100%;
-  padding: 7px 8px;
-  border: 1px solid currentColor;
-  border-radius: 6px;
-  color: inherit;
-  background: transparent;
-}
+.share-dialog { --dial-color: var(--pine); text-align: start; }
+.share-dialog .dialog-header h2 { margin: 0; font-size: 20px; }
+.share-dialog .outline-button { min-height: 44px; color: inherit; }
+.share-platforms { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 16px; }
+.share-platforms a { flex: 1 0 76px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.share-dialog .share-label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+.share-copy-row { display: flex; align-items: stretch; gap: 8px; }
+.share-copy-row input { font-size: 13px; }
+.share-copy-row button { flex-shrink: 0; }
+.share-native { margin-top: 12px; }
+.share-dialog .share-feedback { min-height: 1.4em; margin-top: 8px; color: var(--muted); font-size: 13px; }
 
 .workspace-links { margin-inline-start: auto; }
 @media (max-width: 700px) {
@@ -546,9 +546,11 @@ kbd { font: inherit; padding: 1px 5px; margin-right: 3px; border-radius: 4px; bo
 /* Stack the timer and tasks around a single reading axis. */
 .workspace-stacked .workspace-heading { max-width: 620px; margin-inline: auto; font-size: clamp(25px, 4vw, 38px); }
 .workspace-stacked .workspace-grid { max-width: 620px; margin-inline: auto; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.workspace-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.workspace-shortcuts .outline-button { min-height: 44px; }
 .aesthetic-shortcut {
   display: inline-flex;
-  justify-self: end;
+  margin-inline-start: auto;
   align-items: center;
   gap: 8px;
   min-height: 44px;

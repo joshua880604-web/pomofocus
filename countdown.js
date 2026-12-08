@@ -164,31 +164,3 @@ restoreTimer();
 document.addEventListener("visibilitychange", tick);
 setInterval(tick, 250);
 render();
-
-const shareButton = panel.querySelector("[data-share-timer]");
-if (shareButton) {
-  const shareLink = panel.querySelector("[data-share-link]");
-  const url = document.querySelector('link[rel="canonical"]').href;
-  shareButton.hidden = false;
-  shareButton.addEventListener("click", async () => {
-    shareLink.parentElement.hidden = true;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: idleTitle, url });
-        return;
-      } catch (error) {
-        if (error.name === "AbortError") return;
-      }
-    }
-
-    try {
-      await navigator.clipboard.writeText(url);
-      status.textContent = "Link copied.";
-    } catch {
-      shareLink.value = url;
-      shareLink.parentElement.hidden = false;
-      shareLink.select();
-      status.textContent = "Copy the timer link to share it.";
-    }
-  });
-}
