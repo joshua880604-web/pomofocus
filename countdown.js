@@ -14,17 +14,19 @@ const themeSelect = document.querySelector("[data-theme-switch]");
 const alarmSelect = panel.querySelector("[data-alarm-tone]");
 const alarmStorageKey = "pomofocus.countdown25.alarm";
 const timerStorageKey = panel.dataset.timerStorageKey ?? (themeSelect ? "pomofocus.countdown25.timer" : null);
+const timerTool = panel.dataset.timerTool;
 
 let mode = "focus";
 let remaining = focusMinutes * 60_000;
 let deadline = null;
 let finished = false;
+let analyticsRound = null;
 
 
 function saveTimer() {
   if (!timerStorageKey) return;
   try {
-    sessionStorage.setItem(timerStorageKey, JSON.stringify({ mode, remaining, deadline, sound: sound.checked }));
+    sessionStorage.setItem(timerStorageKey, JSON.stringify({ mode, remaining, deadline, sound: sound.checked, analyticsRound }));
   } catch {
     // The countdown still works when browser storage is blocked.
   }
@@ -41,6 +43,7 @@ function restoreTimer() {
     remaining = saved.remaining;
     deadline = Number.isFinite(saved.deadline) && saved.deadline > 0 ? saved.deadline : null;
     finished = remaining === 0 && deadline === null;
+    analyticsRound = mode === "focus" && typeof saved.analyticsRound === "string" ? saved.analyticsRound : null;
     sound.checked = saved.sound !== false;
     if (deadline) {
       status.textContent = mode === "break" ? "Break in progress." : "Timer running.";
@@ -81,6 +84,8 @@ function tick() {
   remaining = Math.min(duration(), Math.max(0, deadline - Date.now()));
   if (!remaining) {
     deadline = null;
+    const completedRound = analyticsRound;
+    analyticsRound = null;
     if (sound.checked) timerAudio.play(alarmSelect?.value ?? "single");
     if (mode === "focus" && breakMinutes) {
       mode = "break";
@@ -91,6 +96,7 @@ function tick() {
       status.textContent = mode === "break" ? "Break complete." : "Time is up.";
     }
     saveTimer();
+    window.timerAnalytics?.complete(timerTool, focusMinutes * 60_000, completedRound);
   }
   render();
 }
@@ -110,6 +116,9 @@ action.addEventListener("click", () => {
     }
     enableAlarm();
     deadline = Date.now() + remaining;
+    if (mode === "focus" && remaining === duration() && !analyticsRound) {
+      analyticsRound = window.timerAnalytics?.start(timerTool, duration()) ?? null;
+    }
     status.textContent = mode === "break" ? "Break in progress." : "Timer running.";
   }
   saveTimer();
@@ -121,6 +130,7 @@ reset.addEventListener("click", () => {
   remaining = duration();
   deadline = null;
   finished = false;
+  analyticsRound = null;
   status.textContent = "Timer reset.";
   saveTimer();
   render();

@@ -19,6 +19,7 @@ const publicPaths = [
   "timer-audio.js",
   "timer-theme.js",
   "timer-fullscreen.js",
+  "timer-analytics.js",
   "share.js",
   "assets",
   "25-minute-timer",
@@ -52,7 +53,7 @@ if (ga4MeasurementId) {
   </script>
 `;
   const analyticsDisclosure = `    <h2>Site analytics</h2>
-    <p>We use Google Analytics to understand how people find and use pomofocus.top. Google Analytics uses cookies and collects information such as the pages you visit, your referring site, and browser or device details. Learn how Google handles this data in <a href="https://policies.google.com/technologies/partner-sites">Google's explanation of data from sites that use its services</a>.</p>`;
+    <p>We use Google Analytics to understand how people find and use pomofocus.top. Google Analytics uses cookies and collects information such as the pages you visit, your referring site, and browser or device details. We also count focus timer starts and completions by tool and duration. Your browser keeps recent round IDs locally to avoid counting a completed round twice. Learn how Google handles analytics data in <a href="https://policies.google.com/technologies/partner-sites">Google's explanation of data from sites that use its services</a>.</p>`;
 
   for (const entry of readdirSync(output, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile() || !entry.name.endsWith(".html")) continue;

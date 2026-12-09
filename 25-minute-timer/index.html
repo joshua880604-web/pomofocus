@@ -22,6 +22,7 @@
   <script src="/timer-theme.js" defer></script>
   <script src="/timer-fullscreen.js" defer></script>
   <script src="/timer-audio.js" defer></script>
+  <script src="/timer-analytics.js" defer></script>
   <script src="/countdown.js" defer></script>
   <script src="/share.js" defer></script>
 </head>
@@ -41,7 +42,7 @@
   <main class="editorial quick-timer-page">
     <h1>25-minute timer</h1>
     <p class="lede">Start a single 25-minute countdown with an optional alarm and fullscreen display.</p>
-    <section class="standalone-clock forest-clock" id="countdown" data-fullscreen-timer data-countdown="25" data-break="0" aria-label="25-minute timer">
+    <section class="standalone-clock forest-clock" id="countdown" data-fullscreen-timer data-countdown="25" data-break="0" data-timer-tool="countdown_25" aria-label="25-minute timer">
       <div class="timer-dial"><div class="dial-progress" aria-hidden="true"></div><span class="time-display" role="timer" aria-live="off">25:00</span></div>
       <div class="timer-controls">
         <button class="start-button" type="button" data-toggle>Start timer</button>

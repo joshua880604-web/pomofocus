@@ -140,6 +140,14 @@ function setMode(mode) {
   state.timer = makeTimer(mode, state.preferences);
 }
 
+function startCountdown() {
+  const timer = state.timer;
+  timer.deadline = Date.now() + timer.remaining;
+  if (timer.mode === "focus" && timer.remaining === timer.duration && !timer.analyticsRound) {
+    timer.analyticsRound = window.timerAnalytics?.start("workspace", timer.duration);
+  }
+}
+
 function breakAfterFocus(cycle) {
   return cycle >= state.preferences.interval ? "longBreak" : "shortBreak";
 }
@@ -193,7 +201,7 @@ function renderTaskPlan(now = Date.now()) {
 }
 
 function advanceTimer(finished) {
-  const { mode, deadline, duration } = state.timer;
+  const { mode, deadline, duration, analyticsRound } = state.timer;
   if (finished && mode === "focus") {
     const task = state.tasks.find((item) => item.id === state.activeTaskId);
     state.sessions.push({ endedAt: deadline, duration, taskTitle: task?.title ?? "", project: task?.project ?? "" });
@@ -205,8 +213,9 @@ function advanceTimer(finished) {
   const upcoming = nextMode();
   setMode(upcoming);
   const autoStart = upcoming === "focus" ? state.preferences.autoFocus : state.preferences.autoBreak;
-  if (finished && autoStart) state.timer.deadline = Date.now() + state.timer.duration;
+  if (finished && autoStart) startCountdown();
   save();
+  if (finished && mode === "focus") window.timerAnalytics?.complete("workspace", duration, analyticsRound);
   renderAll();
 
   if (finished) {
@@ -233,7 +242,7 @@ function tick() {
 function toggleCountdown() {
   if (state.timer.deadline === null) {
     enableAudio();
-    state.timer.deadline = Date.now() + state.timer.remaining;
+    startCountdown();
   } else {
     const remaining = remainingTime();
     if (remaining === 0) {
