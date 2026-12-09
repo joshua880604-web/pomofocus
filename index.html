@@ -31,6 +31,7 @@
   <script src="/timer-fullscreen.js" defer></script>
   <script src="/timer-audio.js" defer></script>
   <script src="/timer-analytics.js" defer></script>
+  <script src="/timer-wake-lock.js" defer></script>
   <script src="app.js" defer></script>
   <script src="/share.js" defer></script>
 </head>
@@ -114,6 +115,7 @@
           <div id="round-dots" class="round-dots" aria-hidden="true"></div>
           <span id="cycle-label"></span>
         </div>
+        <p class="wake-lock-feedback" data-wake-lock-feedback aria-live="polite" hidden>Your browser could not keep the screen awake.</p>
       </section>
 
       <div class="workspace-shortcuts">
@@ -180,7 +182,7 @@
           <li><strong>Take the break.</strong> Start the suggested break when you are ready. Use Settings to change durations or let the next phase start automatically.</li>
         </ol>
         <p>The task list shows when you could finish the remaining planned sessions, including scheduled breaks. The estimate assumes you resume or start now and take each break as scheduled.</p>
-        <p>Use <strong>Fullscreen</strong> next to the sound control to enlarge the timer. Your current task and countdown stay visible, and your session continues when you exit.</p>
+        <p>Use <strong>Fullscreen</strong> next to the sound control to enlarge the timer. Your current task and countdown stay visible, and your session continues when you exit. In <strong>Settings</strong>, turn on <strong>Keep screen awake</strong>, if available, to keep your display on during a visible countdown.</p>
         <p>For a walkthrough of your first cycle, read the <a href="/guides/pomodoro-technique/">Pomodoro Technique guide</a>.</p>
       </section>
       <section aria-labelledby="focus-examples">
@@ -238,6 +240,7 @@
       <label class="setting-row">Focus sessions before a long break<input type="number" name="interval" min="1" max="12" required></label>
       <label class="setting-row">Auto-start breaks<input type="checkbox" name="autoBreak"></label>
       <label class="setting-row">Auto-start focus sessions<input type="checkbox" name="autoFocus"></label>
+      <label class="setting-row" data-wake-lock-option hidden>Keep screen awake<input type="checkbox" data-keep-awake></label>
       <label class="setting-row">Play a sound when the timer ends<input type="checkbox" name="sound"></label>
       <div class="setting-row alarm-settings">
         <label>Alarm sound <select name="soundTone" aria-label="Alarm sound"><option value="classic">Classic</option><option value="soft">Soft Chime</option><option value="bell">Clear Bell</option></select></label>

@@ -67,6 +67,7 @@ function duration(phase = mode) {
 }
 
 function render() {
+  window.timerWakeLock?.setDeadline(deadline);
   const seconds = Math.ceil(remaining / 1000);
   const time = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
   display.textContent = time;

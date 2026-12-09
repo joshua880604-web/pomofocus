@@ -24,6 +24,7 @@
   <script src="/timer-fullscreen.js" defer></script>
   <script src="/timer-audio.js" defer></script>
   <script src="/timer-analytics.js" defer></script>
+  <script src="/timer-wake-lock.js" defer></script>
   <script src="/countdown.js" defer></script>
   <script src="/aesthetic-pomodoro-timer/scene.js" defer></script>
   <script src="/share.js" defer></script>
@@ -66,9 +67,11 @@
           </button>
           <div class="aesthetic-preferences" data-fullscreen-options>
             <label><input type="checkbox" data-sound> Play an alarm</label>
+            <label data-wake-lock-option hidden><input type="checkbox" data-keep-awake> Keep screen awake</label>
             <button type="button" class="scene-control" aria-haspopup="dialog" aria-controls="share-dialog" data-share-page hidden>Share timer</button>
           </div>
         </div>
+        <p class="wake-lock-feedback" data-wake-lock-feedback aria-live="polite" hidden>Your browser could not keep the screen awake.</p>
         <dialog class="wallpaper-dialog" id="wallpaper-gallery" aria-labelledby="wallpaper-heading" data-scene-picker>
           <div class="wallpaper-header">
             <h2 id="wallpaper-heading">Choose a wallpaper</h2>
@@ -117,7 +120,7 @@
         <h2 id="start-aesthetic">How to use the 25/5 timer</h2>
         <ol>
           <li>Open <strong>Wallpapers</strong> and pick a background, then select <strong>Start 25-minute focus</strong>.</li>
-          <li>Use <strong>Fullscreen</strong> to make the countdown easier to see. Turn on <strong>Play an alarm</strong> if you want a sound when the time runs out.</li>
+          <li>Use <strong>Fullscreen</strong> to make the countdown easier to see. Turn on <strong>Keep screen awake</strong>, if available, to keep your wallpaper and timer visible during the countdown. Turn on <strong>Play an alarm</strong> for a sound when the time runs out.</li>
           <li>When focus ends, select <strong>Start 5-minute break</strong>. When the break ends, select <strong>Start again</strong> for the next focus session.</li>
         </ol>
       </section>

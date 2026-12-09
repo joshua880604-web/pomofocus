@@ -97,6 +97,7 @@ function renderTime() {
 function renderTimer() {
   const { mode, deadline, duration, remaining } = state.timer;
   const running = deadline !== null;
+  window.timerWakeLock?.setDeadline(deadline);
   const selectedTask = state.tasks.find((task) => task.id === state.activeTaskId);
   const round = Math.min(state.cycle + (mode === "focus" ? 1 : 0), state.preferences.interval);
   timerPanel.dataset.mode = mode;
@@ -827,6 +828,7 @@ byId("open-settings").addEventListener("click", () => {
   }
   byId("alarm-preview-status").hidden = true;
   byId("backup-status").hidden = true;
+  window.timerWakeLock?.syncControl();
   settingsDialog.showModal();
 });
 

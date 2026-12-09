@@ -97,7 +97,7 @@
   border-top: 1px solid #f9f5eb50;
   font-size: 13px;
 }
-.aesthetic-preferences label { display: inline-flex; align-items: center; min-height: 40px; gap: 6px; }
+.aesthetic-preferences label { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; }
 .aesthetic-preferences input { accent-color: var(--dial-color); }
 .scene-control {
   min-height: 40px;

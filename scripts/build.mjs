@@ -19,6 +19,7 @@ const publicPaths = [
   "timer-audio.js",
   "timer-theme.js",
   "timer-fullscreen.js",
+  "timer-wake-lock.js",
   "timer-analytics.js",
   "share.js",
   "assets",

@@ -10,6 +10,7 @@
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script src="/timer-audio.js" defer></script>
+  <script src="/timer-wake-lock.js" defer></script>
   <script src="/countdown.js" defer></script>
 </head>
 <body>
@@ -44,8 +45,12 @@
     <button class="start-button" type="button" data-toggle>Start 50-minute focus</button>
     <button class="timer-icon" type="button" data-reset>Reset</button>
   </div>
-  <label><input data-sound type="checkbox" checked> Play an alarm</label>
+  <div class="timer-options">
+    <label><input data-sound type="checkbox" checked> Play an alarm</label>
+    <label data-wake-lock-option hidden><input type="checkbox" data-keep-awake> Keep screen awake</label>
+  </div>
   <p class="timer-feedback" role="status"></p>
+  <p class="wake-lock-feedback" data-wake-lock-feedback aria-live="polite" hidden>Your browser could not keep the screen awake.</p>
 </section><article>
   <h2>How to run a 50/10 session</h2>
   <p>Choose one result for the next 50 minutes, then select Start 50-minute focus. When the timer finishes, select Start 10-minute break. For example, outline two sections of a report, write one, and mark the next paragraph before taking your break.</p>
