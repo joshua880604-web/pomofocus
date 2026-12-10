@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f3ec">
+  <title>Aesthetic Stopwatch with Fullscreen &amp; Laps | pomofocus.top</title>
+  <meta name="description" content="Use a free online aesthetic stopwatch to count up from zero and record lap times. Choose a wallpaper, go fullscreen, and see how long each study or work block takes.">
+  <link rel="canonical" href="https://pomofocus.top/aesthetic-stopwatch/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="pomofocus.top">
+  <meta property="og:url" content="https://pomofocus.top/aesthetic-stopwatch/">
+  <meta property="og:title" content="Aesthetic Stopwatch with Fullscreen and Laps">
+  <meta property="og:description" content="Count up from zero, record lap times, and choose a fullscreen wallpaper for studying or working.">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/aesthetic-pomodoro-timer/scene.css">
+  <link rel="stylesheet" href="/aesthetic-stopwatch/stopwatch.css">
+  <script src="/timer-theme.js" defer></script>
+  <script src="/timer-fullscreen.js" defer></script>
+  <script src="/timer-wake-lock.js" defer></script>
+  <script src="/aesthetic-pomodoro-timer/scene.js" defer></script>
+  <script src="/aesthetic-stopwatch/stopwatch.js" defer></script>
+</head>
+<body>
+  <header class="site-header editorial-header quick-timer-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="pomofocus.top home"><img class="brand-icon" src="/assets/icon.svg" alt="" width="42" height="42"><span>pomofocus.top<small>POMODORO TIMER</small></span></a>
+      <nav class="site-links" aria-label="Site navigation">
+        <a href="/">Focus timer</a>
+        <a href="/aesthetic-pomodoro-timer/">Aesthetic Pomodoro</a>
+        <a href="/guides/">Guides</a>
+      </nav>
+      <label class="theme-control" hidden>Theme
+        <select data-theme-switch aria-label="Theme"><option value="day">Day</option><option value="night">Night</option></select>
+      </label>
+    </div>
+  </header>
+  <main>
+    <div class="shell aesthetic-hero">
+      <div class="aesthetic-intro stopwatch-intro">
+        <h1>Aesthetic Stopwatch</h1>
+        <p>Count up from zero and record split times as you study or work.</p>
+      </div>
+      <section class="aesthetic-stage stopwatch-stage" id="stopwatch" data-scene="quiet-coast" data-fullscreen-timer aria-label="Stopwatch">
+        <div class="stopwatch-toolbar">
+          <button type="button" class="scene-control wallpaper-trigger" aria-labelledby="wallpaper-button-label" aria-describedby="current-wallpaper" aria-haspopup="dialog" aria-controls="wallpaper-gallery" data-wallpaper-trigger hidden>
+            <span class="wallpaper-swatch" aria-hidden="true"></span>
+            <span id="wallpaper-button-label">Wallpapers</span>
+            <span class="wallpaper-current" id="current-wallpaper" data-wallpaper-current>Quiet coast</span>
+          </button>
+          <button type="button" class="scene-control" data-fullscreen hidden>Fullscreen</button>
+        </div>
+        <div class="stopwatch-body">
+          <div class="stopwatch-readout">
+            <p id="elapsed-label">Elapsed time</p>
+            <div class="stopwatch-time" role="timer" aria-labelledby="elapsed-label" aria-live="off"><span data-elapsed>00:00:00</span><span data-fraction>.00</span></div>
+            <div class="aesthetic-actions stopwatch-actions">
+              <button type="button" class="start-button" data-stopwatch-toggle disabled>Start</button>
+              <button type="button" class="scene-control" data-stopwatch-lap disabled>Lap</button>
+              <button type="button" class="scene-control" data-stopwatch-reset disabled>Reset</button>
+            </div>
+            <p class="visually-hidden" data-stopwatch-status role="status"></p>
+          </div>
+          <section class="stopwatch-laps" aria-labelledby="laps-heading">
+            <h2 id="laps-heading">Laps</h2>
+            <p data-laps-empty>Tap Lap at the end of a section to record its split time.</p>
+            <div class="stopwatch-lap-scroll" role="region" aria-label="Recorded lap times" tabindex="0" data-lap-scroll hidden>
+              <table aria-labelledby="laps-heading">
+                <thead><tr><th scope="col">Lap</th><th scope="col">Split</th><th scope="col">Total</th></tr></thead>
+                <tbody data-lap-list></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <div class="aesthetic-preferences stopwatch-options" data-fullscreen-options>
+          <label data-wake-lock-option hidden><input type="checkbox" data-keep-awake> Keep screen awake</label>
+          <p class="wake-lock-feedback" data-wake-lock-feedback aria-live="polite" hidden>Your browser could not keep the screen awake.</p>
+        </div>
+        <dialog class="wallpaper-dialog" id="wallpaper-gallery" aria-labelledby="wallpaper-heading" data-scene-picker>
+          <div class="wallpaper-header">
+            <h2 id="wallpaper-heading">Choose a wallpaper</h2>
+            <button type="button" class="scene-control" data-wallpaper-close>Close</button>
+          </div>
+          <div class="wallpaper-grid">
+            <button type="button" class="wallpaper-card" data-scene-choice="lake" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/lake-dusk.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Lake at dusk</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="forest" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/forest.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Forest</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="cloud-sea" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/cloud-sea.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Sea of clouds</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="quiet-coast" aria-pressed="true">
+              <img src="/assets/wallpaper-previews/quiet-coast.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Quiet coast</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="rainy-window" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/rainy-window.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Rainy window</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="snow-cabin" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/snow-cabin.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Snow cabin</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="moonlit-mountains" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/moonlit-mountains.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Moonlit mountains</span>
+            </button>
+            <button type="button" class="wallpaper-card" data-scene-choice="sand-dunes" aria-pressed="false">
+              <img src="/assets/wallpaper-previews/sand-dunes.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <span>Sand dunes</span>
+            </button>
+          </div>
+        </dialog>
+      </section>
+      <noscript><p class="aesthetic-note">Enable JavaScript to run the stopwatch and record lap times.</p></noscript>
+    </div>
+    <article class="editorial aesthetic-article stopwatch-article">
+      <section aria-labelledby="study-stopwatch">
+        <h2 id="study-stopwatch">How to use a stopwatch for studying</h2>
+        <p>An aesthetic stopwatch measures elapsed time from zero. Use it to see how long a chapter, problem set, or practice test takes when you can work at your own pace.</p>
+        <ol>
+          <li>Choose a wallpaper and select <strong>Start</strong> when you begin.</li>
+          <li>Select <strong>Lap</strong> after each section. <strong>Split</strong> shows time since the last lap, and <strong>Total</strong> shows time since you started.</li>
+          <li>Use <strong>Pause</strong> when you step away and <strong>Resume</strong> when you return. Select <strong>Reset</strong> when you are ready to clear the elapsed time and laps.</li>
+        </ol>
+      </section>
+      <section aria-labelledby="stopwatch-example">
+        <h2 id="stopwatch-example">Example of timing three practice sets</h2>
+        <p>Start at the first question. Press Lap after each set of 10 questions. If you take a break, pause the stopwatch before you step away.</p>
+        <table class="comparison" aria-labelledby="stopwatch-example">
+          <thead><tr><th scope="col">Practice set</th><th scope="col">Split</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Set 1</th><td>6:40</td><td>6:40</td></tr>
+            <tr><th scope="row">Set 2</th><td>8:15</td><td>14:55</td></tr>
+            <tr><th scope="row">Set 3</th><td>7:05</td><td>22:00</td></tr>
+          </tbody>
+        </table>
+        <p>Set 2 took the longest. Review its hardest questions before repeating the exercise. If you prefer a study plan with fixed work blocks, try the <a href="/guides/pomodoro-for-studying/">Pomodoro study guide</a>.</p>
+      </section>
+      <section aria-labelledby="stopwatch-comparison">
+        <h2 id="stopwatch-comparison">Which timer fits your session?</h2>
+        <table class="comparison" aria-labelledby="stopwatch-comparison">
+          <thead><tr><th scope="col">Tool</th><th scope="col">When to use it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Aesthetic Stopwatch</th><td>Measure time from zero and record splits with a wallpaper and fullscreen display.</td></tr>
+            <tr><th scope="row">Focero Aesthetic Stopwatch</th><td>Count up with a wallpaper and optional ambient sounds.</td></tr>
+            <tr><th scope="row"><a href="/aesthetic-pomodoro-timer/">Aesthetic Pomodoro timer</a></th><td>Use a wallpaper with 25 minutes of focus followed by a 5-minute break.</td></tr>
+            <tr><th scope="row"><a href="/25-minute-timer/">25-minute timer</a></th><td>Set one 25-minute time limit and play an alarm when it ends.</td></tr>
+          </tbody>
+        </table>
+        <p class="comparison-note">Focero features checked on its public stopwatch page on December 10, 2026.</p>
+      </section>
+      <section class="topic-faq" aria-labelledby="stopwatch-faq">
+        <h2 id="stopwatch-faq">Frequently asked questions</h2>
+        <details><summary>How do I use the stopwatch in fullscreen?</summary><p>Select Fullscreen above the time display. If your browser cannot switch to native fullscreen, the stopwatch expands to fill the current page. You can still pause, record laps, and change the wallpaper.</p></details>
+        <details><summary>What is the difference between a lap and the total?</summary><p>A lap saves a checkpoint. Its split is the active time since the previous checkpoint, or since you started for the first lap. The total is the active time since the stopwatch started. Time spent paused is excluded from both.</p></details>
+        <details><summary>What happens if I refresh the page?</summary><p>With browser storage available, refreshing the same tab restores the elapsed time, laps, and running or paused state. Use Reset to clear the session.</p></details>
+        <details><summary>Will the screen stay on while I study?</summary><p>Turn on Keep screen awake if your browser offers it. The setting applies while the stopwatch runs and the page is visible. Pausing the stopwatch releases it.</p></details>
+      </section>
+      <nav class="related-links site-links" aria-label="Related tools and guides">
+        <a href="#stopwatch">Back to the stopwatch</a>
+        <a href="/">Pomodoro workspace</a>
+        <a href="/aesthetic-pomodoro-timer/">Aesthetic 25/5 timer</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="shell site-footer"><span>pomofocus.top</span><nav class="site-links" aria-label="Footer"><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a></nav></footer>
+</body>
+</html>

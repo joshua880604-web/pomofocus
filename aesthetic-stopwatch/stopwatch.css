@@ -1,0 +1,113 @@
+.stopwatch-intro p { max-width: 31ch; }
+
+.stopwatch-stage {
+  min-height: 432px;
+  padding: 22px clamp(16px, 3vw, 36px) 12px;
+  background-image:
+    linear-gradient(90deg, #101f28e8, #101f2866 68%, #101f2840),
+    linear-gradient(0deg, #101f28e6, transparent 60%),
+    var(--scene-photo);
+}
+
+.stopwatch-toolbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stopwatch-toolbar .scene-control { min-height: 44px; }
+
+.stopwatch-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(235px, 26vw, 324px);
+  align-items: end;
+  gap: 16px clamp(14px, 3vw, 38px);
+}
+
+.stopwatch-readout { align-self: center; padding-block: 18px; }
+.stopwatch-readout > p:first-child { font-size: 14px; font-weight: 650; }
+
+.stopwatch-time {
+  display: flex;
+  align-items: baseline;
+  gap: .06em;
+  margin-block: 8px 19px;
+  font: 500 clamp(32px, min(7.1vw, 11cqi), 98px)/1 var(--clock-font);
+  letter-spacing: -.075em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 14px #101f28b0;
+}
+
+.stopwatch-readout { container-type: inline-size; }
+.stopwatch-time [data-fraction] { font-size: .41em; color: #f2ebe0; letter-spacing: -.04em; }
+.stopwatch-actions .start-button { min-width: 110px; }
+.stopwatch-actions button:disabled { opacity: .58; cursor: default; }
+.stopwatch-actions .scene-control { min-width: 58px; }
+.stopwatch-actions .scene-control:disabled:hover { background: #172629cc; }
+
+.stopwatch-laps {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #d4e3e64d;
+  border-radius: 12px;
+  background: #10222eda;
+}
+.stopwatch-laps h2 { margin-bottom: 8px; font-size: 16px; }
+.stopwatch-laps p { max-width: 28ch; color: #dde7e9; font-size: 13px; line-height: 1.5; }
+.stopwatch-lap-scroll { max-height: min(31dvh, 180px); overflow: auto; }
+.stopwatch-lap-scroll:focus-visible { outline: 2px solid var(--dial-color); outline-offset: 3px; }
+.stopwatch-lap-scroll table { width: 100%; border-collapse: collapse; text-align: right; font-size: 13px; }
+.stopwatch-lap-scroll :is(th, td) { padding: 7px 5px; }
+.stopwatch-lap-scroll th:first-child { text-align: left; }
+.stopwatch-lap-scroll thead { position: sticky; top: 0; background: #172d39; }
+.stopwatch-lap-scroll tbody tr { border-bottom: 1px solid #d4e3e633; }
+.stopwatch-lap-scroll td { font: 400 12px/1.3 var(--clock-font); white-space: nowrap; }
+
+.stopwatch-options { min-height: 45px; border-top: 1px solid #d4e3e650; }
+.stopwatch-options label { font-size: 13px; }
+.stopwatch-options .wake-lock-feedback { text-align: start; }
+.stopwatch-article .comparison { margin-bottom: 12px; }
+
+.stopwatch-stage:is(:fullscreen, .clock-expanded) {
+  align-content: safe center;
+  background-color: #101f28;
+}
+.stopwatch-stage:is(:fullscreen, .clock-expanded) .stopwatch-time { font-size: clamp(32px, 11.7cqi, 140px); }
+
+@media (max-width: 720px) {
+  .stopwatch-stage {
+    min-height: 0;
+    background-image: linear-gradient(0deg, #101f28f0, #101f2880 68%, #101f2899), var(--scene-photo);
+  }
+  .stopwatch-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .stopwatch-readout { padding-block: 14px 8px; text-align: center; }
+  .stopwatch-time { justify-content: center; font-size: clamp(32px, 15cqi, 80px); margin-bottom: 16px; }
+  .stopwatch-stage:is(:fullscreen, .clock-expanded) .stopwatch-time { font-size: clamp(32px, 15cqi, 100px); }
+  .stopwatch-laps { padding: 11px 12px; }
+  .stopwatch-laps p { max-width: none; }
+  .stopwatch-options { justify-content: center; }
+  .stopwatch-options .wake-lock-feedback { text-align: center; }
+}
+
+@media (max-width: 420px) {
+  .stopwatch-toolbar .wallpaper-current { display: none; }
+}
+
+@media (max-height: 535px) {
+  .stopwatch-stage:is(:fullscreen, .clock-expanded) { padding-block: 10px; gap: 7px; }
+  .stopwatch-stage:is(:fullscreen, .clock-expanded) .stopwatch-readout { padding-block: 5px; }
+  .stopwatch-stage:is(:fullscreen, .clock-expanded) .stopwatch-time {
+    font-size: clamp(30px, min(11.7cqi, 15dvh), 80px);
+    margin-block: 6px 10px;
+  }
+}
+
+@media (max-height: 535px) and (orientation: landscape) {
+  .stopwatch-intro { padding-block: 14px 10px; }
+  .stopwatch-stage { min-height: 0; padding-block: 10px; gap: 7px; }
+  .stopwatch-body { align-items: center; }
+  .stopwatch-readout { padding-block: 5px; }
+  .stopwatch-time { margin-block: 6px 10px; }
+}

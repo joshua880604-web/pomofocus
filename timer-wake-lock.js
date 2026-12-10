@@ -92,12 +92,17 @@
     updateLock();
   });
 
+  function setDeadline(nextDeadline) {
+    if (deadline === nextDeadline) return;
+    deadline = nextDeadline;
+    updateLock();
+  }
+
   window.timerWakeLock = {
     syncControl,
-    setDeadline(nextDeadline) {
-      if (deadline === nextDeadline) return;
-      deadline = nextDeadline;
-      updateLock();
+    setDeadline,
+    setRunning(running) {
+      setDeadline(running ? Infinity : null);
     }
   };
   syncControl();

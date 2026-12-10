@@ -27,6 +27,7 @@ const publicPaths = [
   "25-minutes-from-now",
   "25-minutes-ago",
   "aesthetic-pomodoro-timer",
+  "aesthetic-stopwatch",
   "guides",
   "privacy",
   "robots.txt",
