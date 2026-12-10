@@ -63,7 +63,10 @@
             <p class="visually-hidden" data-stopwatch-status role="status"></p>
           </div>
           <section class="stopwatch-laps" aria-labelledby="laps-heading">
-            <h2 id="laps-heading">Laps</h2>
+            <div class="stopwatch-laps-heading">
+              <h2 id="laps-heading">Laps</h2>
+              <button type="button" class="scene-control" data-copy-laps hidden>Copy laps</button>
+            </div>
             <p data-laps-empty>Tap Lap at the end of a section to record its split time.</p>
             <div class="stopwatch-lap-scroll" role="region" aria-label="Recorded lap times" tabindex="0" data-lap-scroll hidden>
               <table aria-labelledby="laps-heading">
@@ -71,6 +74,8 @@
                 <tbody data-lap-list></tbody>
               </table>
             </div>
+            <p class="stopwatch-copy-feedback" role="status" data-copy-laps-feedback></p>
+            <textarea class="stopwatch-copy-value" aria-label="Lap records to copy" data-copy-laps-value rows="4" readonly hidden></textarea>
           </section>
         </div>
         <div class="aesthetic-preferences stopwatch-options" data-fullscreen-options>
@@ -141,7 +146,7 @@
             <tr><th scope="row">Set 3</th><td>7:05</td><td>22:00</td></tr>
           </tbody>
         </table>
-        <p>Set 2 took the longest. Review its hardest questions before repeating the exercise. If you prefer a study plan with fixed work blocks, try the <a href="/guides/pomodoro-for-studying/">Pomodoro study guide</a>.</p>
+        <p>Set 2 took the longest. Select <strong>Copy laps</strong> and paste the results into a note or spreadsheet to track them. Review the hardest questions before repeating the exercise. If you prefer fixed work blocks, try the <a href="/guides/pomodoro-for-studying/">Pomodoro study guide</a>.</p>
       </section>
       <section aria-labelledby="stopwatch-comparison">
         <h2 id="stopwatch-comparison">Which timer fits your session?</h2>

@@ -11,9 +11,13 @@
   const empty = stopwatch.querySelector("[data-laps-empty]");
   const lapScroll = stopwatch.querySelector("[data-lap-scroll]");
   const lapList = stopwatch.querySelector("[data-lap-list]");
+  const copyButton = stopwatch.querySelector("[data-copy-laps]");
+  const copyFeedback = stopwatch.querySelector("[data-copy-laps-feedback]");
+  const copyValue = stopwatch.querySelector("[data-copy-laps-value]");
   const storageKey = "pomofocus.stopwatch.session";
   let { elapsed, startedAt, laps } = load();
   let refreshInterval;
+  let copying = false;
 
   function load() {
     try {
@@ -76,15 +80,19 @@
     refreshDisplay();
   }
 
+  function lapValues(total, index) {
+    return [String(index + 1), timeText(total - (laps[index - 1] ?? 0)), timeText(total)];
+  }
+
   function addLapRow(total, index) {
-    const split = total - (laps[index - 1] ?? 0);
+    const [number, split, elapsedText] = lapValues(total, index);
     const row = document.createElement("tr");
     const heading = document.createElement("th");
     heading.scope = "row";
-    heading.textContent = String(index + 1);
+    heading.textContent = number;
     row.append(heading);
-    row.insertCell().textContent = timeText(split);
-    row.insertCell().textContent = timeText(total);
+    row.insertCell().textContent = split;
+    row.insertCell().textContent = elapsedText;
     lapList.prepend(row);
     return split;
   }
@@ -92,6 +100,7 @@
   function showLapList() {
     empty.hidden = laps.length !== 0;
     lapScroll.hidden = laps.length === 0;
+    copyButton.hidden = laps.length === 0;
   }
 
   toggle.addEventListener("click", () => {
@@ -114,8 +123,39 @@
     const split = addLapRow(total, laps.length - 1);
     showLapList();
     lapScroll.scrollTop = 0;
-    status.textContent = "Lap " + laps.length + " recorded. Split time " + timeText(split) + ".";
+    status.textContent = "Lap " + laps.length + " recorded. Split time " + split + ".";
     save();
+  });
+
+  copyButton.addEventListener("click", async () => {
+    if (copying || laps.length === 0) return;
+    const session = laps;
+    const count = laps.length;
+    const text = ["Lap\tSplit\tTotal", ...laps.map((total, index) => lapValues(total, index).join("\t"))].join("\n");
+    copying = true;
+    copyButton.setAttribute("aria-disabled", "true");
+    copyFeedback.textContent = "";
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {
+      // Select the same snapshot so the user can copy it manually.
+    } finally {
+      copying = false;
+      copyButton.removeAttribute("aria-disabled");
+    }
+
+    if (session !== laps) return;
+    copyValue.hidden = copied;
+    if (copied) {
+      copyFeedback.textContent = count === 1 ? "1 lap copied." : count + " laps copied.";
+    } else {
+      copyValue.value = text;
+      copyValue.focus();
+      copyValue.select();
+      copyFeedback.textContent = "Copy the selected lap times.";
+    }
   });
 
   reset.addEventListener("click", () => {
@@ -123,6 +163,9 @@
     elapsed = 0;
     laps = [];
     lapList.replaceChildren();
+    copyFeedback.textContent = "";
+    copyValue.value = "";
+    copyValue.hidden = true;
     showLapList();
     toggle.focus();
     status.textContent = "Stopwatch reset.";
