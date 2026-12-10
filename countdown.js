@@ -9,6 +9,9 @@ const reset = panel.querySelector("[data-reset]");
 const sound = panel.querySelector("[data-sound]");
 const status = panel.querySelector("[role=status]");
 const phaseLabel = panel.querySelector("[data-countdown-phase]");
+const roundLabel = panel.querySelector("[data-round-label]");
+const roundCountInput = panel.querySelector("[data-round-count]");
+const autoAdvance = panel.querySelector("[data-auto-advance]");
 const idleTitle = document.title;
 const themeSelect = document.querySelector("[data-theme-switch]");
 const alarmSelect = panel.querySelector("[data-alarm-tone]");
@@ -20,13 +23,19 @@ let mode = "focus";
 let remaining = focusMinutes * 60_000;
 let deadline = null;
 let finished = false;
+let round = 1;
 let analyticsRound = null;
 
+function roundCount() {
+  return Number(roundCountInput?.value ?? 1);
+}
 
 function saveTimer() {
   if (!timerStorageKey) return;
   try {
-    sessionStorage.setItem(timerStorageKey, JSON.stringify({ mode, remaining, deadline, sound: sound.checked, analyticsRound }));
+    const saved = { mode, remaining, deadline, sound: sound.checked, analyticsRound };
+    if (roundCountInput) Object.assign(saved, { round, roundCount: roundCount(), autoAdvance: autoAdvance.checked });
+    sessionStorage.setItem(timerStorageKey, JSON.stringify(saved));
   } catch {
     // The countdown still works when browser storage is blocked.
   }
@@ -45,11 +54,18 @@ function restoreTimer() {
     finished = remaining === 0 && deadline === null;
     analyticsRound = mode === "focus" && typeof saved.analyticsRound === "string" ? saved.analyticsRound : null;
     sound.checked = saved.sound !== false;
+    if (roundCountInput) {
+      if (Array.from(roundCountInput.options).some((option) => Number(option.value) === saved.roundCount)) {
+        roundCountInput.value = String(saved.roundCount);
+      }
+      if (Number.isInteger(saved.round) && saved.round >= 1 && saved.round <= roundCount()) round = saved.round;
+      autoAdvance.checked = saved.autoAdvance === true;
+    }
     if (deadline) {
       status.textContent = mode === "break" ? "Break in progress." : "Timer running.";
       tick();
     } else if (finished) {
-      status.textContent = mode === "break" ? "Break complete." : "Time is up.";
+      status.textContent = completionMessage();
     } else if (remaining < duration()) {
       status.textContent = "Paused.";
     }
@@ -66,6 +82,11 @@ function duration(phase = mode) {
   return (phase === "focus" ? focusMinutes : breakMinutes) * 60_000;
 }
 
+function completionMessage() {
+  if (mode === "focus") return "Time is up.";
+  return round > 1 ? "All " + round + " rounds complete." : "Break complete.";
+}
+
 function render() {
   window.timerWakeLock?.setDeadline(deadline);
   const seconds = Math.ceil(remaining / 1000);
@@ -73,6 +94,12 @@ function render() {
   display.textContent = time;
   const phase = mode === "break" ? "Short break" : "Focus session";
   if (phaseLabel && phaseLabel.textContent !== phase) phaseLabel.textContent = phase;
+  if (roundLabel) {
+    const label = finished ? "Session complete" : "Round " + round + " of " + roundCount();
+    if (roundLabel.textContent !== label) roundLabel.textContent = label;
+    phaseLabel.hidden = finished;
+    roundCountInput.disabled = !finished && (deadline !== null || mode === "break" || round > 1 || remaining < duration());
+  }
   panel.style.setProperty("--remaining", remaining / duration() * 100 + "%");
   action.textContent = deadline ? "Pause" : finished ? "Start again" :
     remaining < duration() ? "Resume" : mode === "break" ? "Start " + breakMinutes + "-minute break" :
@@ -80,24 +107,43 @@ function render() {
   document.title = deadline ? time + " · " + idleTitle : idleTitle;
 }
 
+function completePhase() {
+  const endedAt = deadline;
+  const completedRound = analyticsRound;
+  analyticsRound = null;
+  deadline = null;
+
+  if (mode === "focus" && breakMinutes) {
+    mode = "break";
+    status.textContent = autoAdvance?.checked ? "Break in progress." : "Focus complete. Your break is ready.";
+  } else if (mode === "break" && round < roundCount()) {
+    round += 1;
+    mode = "focus";
+    status.textContent = autoAdvance?.checked ? "Timer running." : "Break complete. Your next focus round is ready.";
+  } else {
+    finished = true;
+    status.textContent = completionMessage();
+  }
+
+  remaining = finished ? 0 : duration();
+  if (autoAdvance?.checked && !finished) deadline = endedAt + remaining;
+  if (completedRound) {
+    window.timerAnalytics?.complete(timerTool, focusMinutes * 60_000, completedRound);
+  }
+}
+
 function tick() {
   if (!deadline) return;
-  remaining = Math.min(duration(), Math.max(0, deadline - Date.now()));
-  if (!remaining) {
-    deadline = null;
-    const completedRound = analyticsRound;
-    analyticsRound = null;
+  const now = Date.now();
+  if (deadline <= now) {
+    do {
+      completePhase();
+    } while (deadline && deadline <= now);
+    if (deadline) remaining = deadline - now;
     if (sound.checked) timerAudio.play(alarmSelect?.value ?? "single");
-    if (mode === "focus" && breakMinutes) {
-      mode = "break";
-      remaining = duration();
-      status.textContent = "Focus complete. Your break is ready.";
-    } else {
-      finished = true;
-      status.textContent = mode === "break" ? "Break complete." : "Time is up.";
-    }
     saveTimer();
-    window.timerAnalytics?.complete(timerTool, focusMinutes * 60_000, completedRound);
+  } else {
+    remaining = Math.min(duration(), deadline - now);
   }
   render();
 }
@@ -114,6 +160,7 @@ action.addEventListener("click", () => {
       mode = "focus";
       remaining = duration();
       finished = false;
+      round = 1;
     }
     enableAlarm();
     deadline = Date.now() + remaining;
@@ -131,6 +178,7 @@ reset.addEventListener("click", () => {
   remaining = duration();
   deadline = null;
   finished = false;
+  round = 1;
   analyticsRound = null;
   status.textContent = "Timer reset.";
   saveTimer();
@@ -142,7 +190,13 @@ sound.addEventListener("change", () => {
   saveTimer();
 });
 
-if (themeSelect) {
+roundCountInput?.addEventListener("change", () => {
+  saveTimer();
+  render();
+});
+autoAdvance?.addEventListener("change", saveTimer);
+
+if (themeSelect || roundCountInput) {
   function rearmAlarm() {
     if (deadline && !timerAudio.ready) enableAlarm();
   }

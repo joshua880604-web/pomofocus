@@ -20,7 +20,7 @@
       <nav class="site-links" aria-label="Site navigation"><a href="/">Focus timer</a><a href="/25-minute-timer/">25-minute timer</a><a href="/guides/">Guides</a></nav>
     </div>
   </header>
-  <main class="editorial guide-page">
+  <main class="editorial guide-page fifty-page">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol role="list" itemscope itemtype="https://schema.org/BreadcrumbList">
         <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
@@ -38,22 +38,28 @@
       </ol>
     </nav>
     <h1>50/10 Pomodoro timer</h1>
-    <p class="lede">The 50/10 Pomodoro is a variation with 50 minutes of focus followed by a 10-minute break. Try it when a shorter session ends just as you are getting into the work.</p>
-    <section class="standalone-clock" id="fifty-timer" data-countdown="50" data-break="10" aria-label="50-minute timer">
-  <div class="timer-dial"><div class="dial-progress" aria-hidden="true"></div><span class="time-display" role="timer" aria-live="off">50:00</span></div>
-  <div class="timer-controls">
-    <button class="start-button" type="button" data-toggle>Start 50-minute focus</button>
-    <button class="timer-icon" type="button" data-reset>Reset</button>
-  </div>
-  <div class="timer-options">
-    <label><input data-sound type="checkbox" checked> Play an alarm</label>
-    <label data-wake-lock-option hidden><input type="checkbox" data-keep-awake> Keep screen awake</label>
-  </div>
-  <p class="timer-feedback" role="status"></p>
-  <p class="wake-lock-feedback" data-wake-lock-feedback aria-live="polite" hidden>Your browser could not keep the screen awake.</p>
-</section><article>
+    <p class="lede">Focus for 50 minutes, take a 10-minute break, and repeat for up to four rounds.</p>
+    <section class="standalone-clock multi-round-clock" id="fifty-timer" data-countdown="50" data-break="10" data-timer-storage-key="pomofocus.fifty.timer" aria-label="50/10 Pomodoro timer">
+      <p class="round-progress"><span data-round-label>Round 1 of 1</span> <span data-countdown-phase>Focus session</span></p>
+      <div class="timer-dial"><div class="dial-progress" aria-hidden="true"></div><span class="time-display" role="timer" aria-live="off">50:00</span></div>
+      <div class="timer-controls">
+        <button class="start-button" type="button" data-toggle>Start 50-minute focus</button>
+        <button class="timer-icon" type="button" data-reset>Reset</button>
+      </div>
+      <div class="timer-options round-settings">
+        <label>Rounds <select data-round-count><option value="1">1</option><option value="2">2</option><option value="4">4</option></select></label>
+        <label><input data-auto-advance type="checkbox"> Auto-start next phase</label>
+      </div>
+      <div class="timer-options">
+        <label><input data-sound type="checkbox" checked> Play an alarm</label>
+        <label data-wake-lock-option hidden><input type="checkbox" data-keep-awake> Keep screen awake</label>
+      </div>
+      <p class="timer-feedback" role="status"></p>
+      <p class="wake-lock-feedback" data-wake-lock-feedback aria-live="polite" hidden>Your browser could not keep the screen awake.</p>
+    </section>
+    <article>
   <h2>How to run a 50/10 session</h2>
-  <p>Choose one result for the next 50 minutes, then select Start 50-minute focus. When the timer finishes, select Start 10-minute break. For example, outline two sections of a report, write one, and mark the next paragraph before taking your break.</p>
+  <p>Choose one result for the next 50 minutes. Set <strong>Rounds</strong> to 1, 2, or 4 and select <strong>Start 50-minute focus</strong>. A round includes one 50-minute focus block and one 10-minute break. Select the next phase when you are ready, or turn on <strong>Auto-start next phase</strong> to follow the schedule automatically.</p>
   <h2>When should I choose 50/10 over 25/5?</h2>
   <p>Try 50/10 when a task takes time to get into, such as drafting a report or working through a problem set. Start with 25/5 when you’re tackling a short review or need a smaller first step.</p>
   <table class="comparison">
@@ -72,13 +78,15 @@
   <h2>How to tell which rhythm works for you</h2>
   <p>Pick similar tasks on two days. On the first day, try two 25-minute blocks. On the second day, try one 50-minute block. Compare how much you finished, how often you got distracted, and how ready you felt to return after the break.</p>
   <h2>Where to run a 50/10 timer</h2>
-  <p>Use the preset above for one focus block and break. If you want repeated sessions tied to a task, use the <a href="/">pomofocus.top workspace</a> and set the durations in Settings. <a href="https://pomofocus.io/">Pomofocus</a> also offers customizable focus and break lengths, as documented on its public site on December 1, 2026.</p>
+  <p>Use the preset above for one or more 50/10 rounds. If you want to record rounds against a task, use the <a href="/">pomofocus.top workspace</a> and set the durations in Settings. <a href="https://pomofocus.io/">Pomofocus</a> also offers customizable focus and break lengths, as documented on its public site on December 1, 2026.</p>
   <section class="topic-faq" aria-labelledby="fifty-faq">
     <h2 id="fifty-faq">Frequently asked questions</h2>
-    <details><summary>Does the 10-minute break start automatically?</summary><p>The break is ready when the focus block ends. Select Start 10-minute break when you are ready.</p></details>
-    <details><summary>Can I repeat 50/10 rounds and track a task?</summary><p>Yes. In the <a href="/">full Pomodoro workspace</a>, set focus to 50 minutes and short break to 10 minutes, then select a task. The timer on this guide runs one focus and break pair at a time.</p></details>
+    <details><summary>Does the 10-minute break start automatically?</summary><p>Turn on Auto-start next phase to start breaks and subsequent focus blocks on schedule. With the option off, the timer waits for you at each transition. It stops at the end of your last break.</p></details>
+    <details><summary>Can I repeat 50/10 rounds and track a task?</summary><p>Use the Rounds menu above to run up to four focus and break pairs in a row. To tie the time to a task, open the <a href="/">full Pomodoro workspace</a>, set focus to 50 minutes and short break to 10 minutes, then select your task.</p></details>
+    <details><summary>What happens if I refresh the timer?</summary><p>With browser storage available, the same tab restores your round and the current focus or break phase. After reloading, interact with the timer to let your browser play alerts again.</p></details>
   </section>
-</article><nav class="related-links site-links" aria-label="Related pages"><a href="/guides/pomodoro-technique/">Pomodoro technique</a><a href="/guides/pomodoro-for-studying/">Pomodoro for studying</a><a href="/25-minute-timer/">25-minute timer</a></nav>
+    </article>
+    <nav class="related-links site-links" aria-label="Related pages"><a href="/guides/pomodoro-technique/">Pomodoro technique</a><a href="/guides/pomodoro-for-studying/">Pomodoro for studying</a><a href="/25-minute-timer/">25-minute timer</a></nav>
   </main>
   <footer class="shell site-footer"><span>pomofocus.top</span><nav class="site-links" aria-label="Footer"><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a></nav></footer>
 </body>

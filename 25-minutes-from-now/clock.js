@@ -7,6 +7,7 @@ const localDate = document.getElementById("local-date");
 const resultTime = clockCalculation.querySelector("[data-clock-result-time], #future-time");
 const resultDate = clockCalculation.querySelector("[data-clock-result-date], #future-date");
 const localZone = document.getElementById("local-zone");
+const copyResult = clockCalculation.querySelector("[data-copy-result]");
 
 const timeFormat = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });
 const dateFormat = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
@@ -39,3 +40,23 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) updateTimes();
 });
 window.addEventListener("pageshow", updateTimes);
+
+if (copyResult) {
+  const feedback = clockCalculation.querySelector("[data-copy-feedback]");
+  const copyValue = clockCalculation.querySelector("[data-copy-value]");
+  copyResult.addEventListener("click", async () => {
+    updateTimes();
+    const result = resultTime.textContent + " " + resultDate.textContent;
+    try {
+      await navigator.clipboard.writeText(result);
+      copyValue.hidden = true;
+      feedback.textContent = "Result copied.";
+    } catch {
+      copyValue.value = result;
+      copyValue.hidden = false;
+      copyValue.focus({ preventScroll: true });
+      copyValue.select();
+      feedback.textContent = "Copy the selected result.";
+    }
+  });
+}
