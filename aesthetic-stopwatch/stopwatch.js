@@ -15,7 +15,7 @@
   const copyFeedback = stopwatch.querySelector("[data-copy-laps-feedback]");
   const copyValue = stopwatch.querySelector("[data-copy-laps-value]");
   const storageKey = "pomofocus.stopwatch.session";
-  let { elapsed, startedAt, laps } = load();
+  let { elapsed, startedAt, laps, hasStarted } = load();
   let refreshInterval;
   let copying = false;
 
@@ -26,17 +26,20 @@
           (saved.startedAt === null || Number.isSafeInteger(saved.startedAt) && saved.startedAt > 0) &&
           Array.isArray(saved.laps) && saved.laps.every((time, index) =>
             Number.isSafeInteger(time) && time >= (saved.laps[index - 1] ?? 0))) {
-        return saved;
+        return {
+          ...saved,
+          hasStarted: saved.hasStarted === true || saved.startedAt !== null || saved.elapsed > 0 || saved.laps.length > 0
+        };
       }
     } catch {
       // Start fresh when browser storage is unavailable or the record is unreadable.
     }
-    return { elapsed: 0, startedAt: null, laps: [] };
+    return { elapsed: 0, startedAt: null, laps: [], hasStarted: false };
   }
 
   function save() {
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify({ elapsed, startedAt, laps }));
+      sessionStorage.setItem(storageKey, JSON.stringify({ elapsed, startedAt, laps, hasStarted }));
     } catch {
       // The current session still works while the page stays open.
     }
@@ -72,10 +75,10 @@
 
   function renderControls() {
     const running = startedAt !== null;
-    toggle.textContent = running ? "Pause" : elapsed > 0 || laps.length > 0 ? "Resume" : "Start";
+    toggle.textContent = running ? "Pause" : hasStarted ? "Resume" : "Start";
     toggle.disabled = false;
     lap.disabled = !running;
-    reset.disabled = !running && elapsed === 0 && laps.length === 0;
+    reset.disabled = !hasStarted;
     window.timerWakeLock?.setRunning(running);
     refreshDisplay();
   }
@@ -104,8 +107,10 @@
   }
 
   toggle.addEventListener("click", () => {
+    const startingSession = !hasStarted;
     if (startedAt === null) {
       startedAt = Date.now();
+      hasStarted = true;
       status.textContent = "Stopwatch running.";
     } else {
       elapsed = elapsedTime();
@@ -114,6 +119,7 @@
     }
     save();
     renderControls();
+    if (startingSession) window.timerAnalytics?.startStopwatch?.();
   });
 
   lap.addEventListener("click", () => {
@@ -125,6 +131,7 @@
     lapScroll.scrollTop = 0;
     status.textContent = "Lap " + laps.length + " recorded. Split time " + split + ".";
     save();
+    if (laps.length === 1) window.timerAnalytics?.recordFirstLap?.();
   });
 
   copyButton.addEventListener("click", async () => {
@@ -139,6 +146,7 @@
     try {
       await navigator.clipboard.writeText(text);
       copied = true;
+      window.timerAnalytics?.copyStopwatchLaps?.();
     } catch {
       // Select the same snapshot so the user can copy it manually.
     } finally {
@@ -162,6 +170,7 @@
     startedAt = null;
     elapsed = 0;
     laps = [];
+    hasStarted = false;
     lapList.replaceChildren();
     copyFeedback.textContent = "";
     copyValue.value = "";

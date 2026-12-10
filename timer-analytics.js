@@ -5,18 +5,22 @@ window.timerAnalytics = (() => {
   const databaseName = "pomofocus.analytics";
   const storeName = "completedRounds";
 
-  function send(event, tool, duration) {
-    if (!tool || typeof window.gtag !== "function") return false;
+  function send(event, parameters = {}) {
+    if (typeof window.gtag !== "function") return false;
     try {
-      window.gtag("event", event, { timer_tool: tool, timer_duration_minutes: duration / 60_000 });
+      window.gtag("event", event, parameters);
       return true;
     } catch {
       return false;
     }
   }
 
+  function sendTimer(event, tool, duration) {
+    return Boolean(tool) && send(event, { timer_tool: tool, timer_duration_minutes: duration / 60_000 });
+  }
+
   function start(tool, duration) {
-    if (!send("timer_start", tool, duration)) return null;
+    if (!sendTimer("timer_start", tool, duration)) return null;
     return crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   }
 
@@ -67,16 +71,22 @@ window.timerAnalytics = (() => {
       } catch {
         // Analytics can still run when storage is unavailable.
       }
-      send("timer_complete", tool, duration);
+      sendTimer("timer_complete", tool, duration);
     }
 
     claimCompletion(round).then((claimed) => {
-      if (claimed) send("timer_complete", tool, duration);
+      if (claimed) sendTimer("timer_complete", tool, duration);
     }, () => {
       if (navigator.locks) navigator.locks.request(completedKey, sendFromFallback).catch(sendFromFallback);
       else sendFromFallback();
     });
   }
 
-  return { start, complete };
+  return {
+    start,
+    complete,
+    startStopwatch: () => send("stopwatch_start"),
+    recordFirstLap: () => send("stopwatch_first_lap"),
+    copyStopwatchLaps: () => send("stopwatch_copy_laps")
+  };
 })();
