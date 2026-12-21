@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/style.css">
   <script src="/timer-audio.js" defer></script>
   <script src="/timer-wake-lock.js" defer></script>
+  <script src="/timer-analytics.js" defer></script>
   <script src="/countdown.js" defer></script>
 </head>
 <body>
@@ -39,7 +40,7 @@
     </nav>
     <h1>50/10 Pomodoro timer</h1>
     <p class="lede">Focus for 50 minutes, take a 10-minute break, and repeat for up to four rounds.</p>
-    <section class="standalone-clock multi-round-clock" id="fifty-timer" data-countdown="50" data-break="10" data-timer-storage-key="pomofocus.fifty.timer" aria-label="50/10 Pomodoro timer">
+    <section class="standalone-clock multi-round-clock" id="fifty-timer" data-countdown="50" data-break="10" data-timer-tool="pomodoro_50_10" data-timer-storage-key="pomofocus.fifty.timer" aria-label="50/10 Pomodoro timer">
       <p class="round-progress"><span data-round-label>Round 1 of 1</span> <span data-countdown-phase>Focus session</span></p>
       <div class="timer-dial"><div class="dial-progress" aria-hidden="true"></div><span class="time-display" role="timer" aria-live="off">50:00</span></div>
       <div class="timer-controls">

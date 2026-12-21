@@ -1,7 +1,7 @@
 "use strict";
 
 window.timerAnalytics = (() => {
-  const completedKey = "pomofocus.analytics.completedRounds";
+  const eventHistoryKey = "pomofocus.analytics.completedRounds";
   const databaseName = "pomofocus.analytics";
   const storeName = "completedRounds";
 
@@ -24,7 +24,7 @@ window.timerAnalytics = (() => {
     return crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   }
 
-  function claimCompletion(round) {
+  function claimEvent(key) {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open(databaseName, 1);
       request.onupgradeneeded = () => request.result.createObjectStore(storeName);
@@ -35,13 +35,13 @@ window.timerAnalytics = (() => {
           // A read-write transaction makes the claim atomic across tabs.
           const transaction = database.transaction(storeName, "readwrite");
           const store = transaction.objectStore(storeName);
-          const read = store.get(completedKey);
+          const read = store.get(eventHistoryKey);
           let claimed = false;
           read.onsuccess = () => {
-            const rounds = read.result ?? [];
-            if (rounds.includes(round)) return;
+            const eventKeys = read.result ?? [];
+            if (eventKeys.includes(key)) return;
             claimed = true;
-            store.put([...rounds.slice(-63), round], completedKey);
+            store.put([...eventKeys.slice(-63), key], eventHistoryKey);
           };
           transaction.oncomplete = () => {
             database.close();
@@ -59,31 +59,41 @@ window.timerAnalytics = (() => {
     });
   }
 
-  function complete(tool, duration, round) {
-    if (!round || typeof window.gtag !== "function") return;
-
+  function sendOnce(key, event, tool, duration) {
     function sendFromFallback() {
       try {
-        const saved = JSON.parse(localStorage.getItem(completedKey));
-        const rounds = Array.isArray(saved) ? saved : [];
-        if (rounds.includes(round)) return;
-        localStorage.setItem(completedKey, JSON.stringify([...rounds.slice(-63), round]));
+        const saved = JSON.parse(localStorage.getItem(eventHistoryKey));
+        const eventKeys = Array.isArray(saved) ? saved : [];
+        if (eventKeys.includes(key)) return;
+        localStorage.setItem(eventHistoryKey, JSON.stringify([...eventKeys.slice(-63), key]));
       } catch {
         // Analytics can still run when storage is unavailable.
       }
-      sendTimer("timer_complete", tool, duration);
+      sendTimer(event, tool, duration);
     }
 
-    claimCompletion(round).then((claimed) => {
-      if (claimed) sendTimer("timer_complete", tool, duration);
+    claimEvent(key).then((claimed) => {
+      if (claimed) sendTimer(event, tool, duration);
     }, () => {
-      if (navigator.locks) navigator.locks.request(completedKey, sendFromFallback).catch(sendFromFallback);
+      if (navigator.locks) navigator.locks.request(eventHistoryKey, sendFromFallback).catch(sendFromFallback);
       else sendFromFallback();
     });
   }
 
+  function startAutomatic(tool, duration, round) {
+    if (!tool || typeof window.gtag !== "function") return null;
+    sendOnce("start:" + round, "timer_start", tool, duration);
+    return round;
+  }
+
+  function complete(tool, duration, round) {
+    if (!round || typeof window.gtag !== "function") return;
+    sendOnce(round, "timer_complete", tool, duration);
+  }
+
   return {
     start,
+    startAutomatic,
     complete,
     startStopwatch: () => send("stopwatch_start"),
     recordFirstLap: () => send("stopwatch_first_lap"),
